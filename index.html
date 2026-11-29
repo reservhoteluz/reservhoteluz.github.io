@@ -1571,37 +1571,37 @@
     <!-- MAIN WORKSPACE (Logo rangiga mos yorqin indigo-oq muhit) -->
     <div class="flex-1 flex flex-col min-w-0 bg-gradient-to-br from-[#eef0ff] via-[#f4f5fc] to-[#e7ebff]">
       
-      <header class="h-14 bg-gradient-to-r from-white via-[#f8f9ff] to-[#eef1ff] border-b border-[#d8defa] px-3.5 lg:px-5 flex items-center justify-between gap-2.5 shrink-0">
-        <div class="flex items-center gap-2 min-w-0 shrink-0">
+      <header class="h-14 bg-gradient-to-r from-white via-[#f8f9ff] to-[#eef1ff] border-b border-[#d8defa] px-3 lg:px-4 flex items-center justify-between gap-2 shrink-0 overflow-hidden">
+        <div class="flex items-center gap-2 min-w-0 shrink">
           <button id="headerMenuBtn" onclick="toggleSidebar()" class="md:hidden p-1.5 rounded-lg border border-[#d8defa] text-[#131b3a] shrink-0 items-center justify-center">☰</button>
-          <h2 id="pageTitle" class="text-sm lg:text-base font-bold text-[#131b3a] whitespace-nowrap">Bronlar kalendari</h2>
-          <span id="headerCapacityBadge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#5b54e6]/10 text-[#5b54e6] border border-[#5b54e6]/25 whitespace-nowrap shrink-0">
+          <h2 id="pageTitle" class="text-sm lg:text-base font-bold text-[#131b3a] whitespace-nowrap truncate">Bronlar kalendari</h2>
+          <span id="headerCapacityBadge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-semibold bg-[#5b54e6]/10 text-[#5b54e6] border border-[#5b54e6]/25 whitespace-nowrap shrink-0">
             0 xona • 0 o‘rin
           </span>
         </div>
 
-        <div id="headerKpiGroup" class="hidden xl:flex items-center gap-1.5 text-[11px] font-semibold shrink-0">
-          <div class="px-2.5 py-1.5 rounded-lg bg-[#5b54e6]/10 text-[#131b3a] border border-[#5b54e6]/25 whitespace-nowrap">
+        <div id="headerKpiGroup" class="hidden 2xl:flex items-center gap-1.5 text-[11px] font-semibold shrink-0">
+          <div class="px-2 py-1 rounded-lg bg-[#5b54e6]/10 text-[#131b3a] border border-[#5b54e6]/25 whitespace-nowrap">
             🛏️ Yashamoqda: <span id="kpiStaying" class="text-[#5b54e6] font-extrabold">0</span>
           </div>
-          <div class="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">
+          <div class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">
             📥 Bugun keladi: <span id="kpiArrivals" class="font-extrabold">0</span>
           </div>
-          <div class="px-2.5 py-1.5 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap">
+          <div class="px-2 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap">
             📤 Bugun ketadi: <span id="kpiDepartures" class="font-extrabold">0</span>
           </div>
-          <div class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 whitespace-nowrap">
+          <div class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 whitespace-nowrap">
             ⚠️ Qarzdorlar: <span id="kpiDebtors" class="font-extrabold">0</span>
           </div>
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" id="headerCleaningQueueBtn" onclick="openCleaningQueueModal()" title="Tozalanishi kerak bo‘lgan xonalar" class="hidden px-2.5 py-1.5 rounded-lg border border-sky-300 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-extrabold items-center gap-1 whitespace-nowrap shrink-0 transition">
+          <button type="button" id="headerCleaningQueueBtn" onclick="openCleaningQueueModal()" title="Tozalanishi kerak bo‘lgan xonalar" class="hidden px-2 py-1.5 rounded-lg border border-sky-300 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-extrabold items-center gap-1 whitespace-nowrap shrink-0 transition">
             <span>🧹</span><span id="headerCleaningCount">0</span>
           </button>
-          <button type="button" id="headerSearchBtn" onclick="openGlobalSearch()" title="Tezkor qidiruv (Ctrl + K)" class="px-2.5 py-1.5 rounded-lg border border-[#d8defa] bg-white hover:bg-[#eef0ff] text-[#131b3a] text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition">
+          <button type="button" id="headerSearchBtn" onclick="openGlobalSearch()" title="Tezkor qidiruv (Ctrl + K)" class="px-2 py-1.5 rounded-lg border border-[#d8defa] bg-white hover:bg-[#eef0ff] text-[#131b3a] text-xs font-semibold flex items-center gap-1 whitespace-nowrap transition">
             <span>🔍</span>
-            <span class="hidden md:inline text-slate-500">Qidirish</span>
+            <span class="hidden lg:inline text-slate-500">Qidirish</span>
             <kbd class="hidden 2xl:inline-block px-1.5 py-0.5 text-[10px] font-bold bg-[#f4f5ff] border border-[#d8defa] rounded text-slate-500">Ctrl+K</kbd>
           </button>
           <button type="button" id="themeToggleBtn" onclick="toggleDarkMode()" title="Kunduzgi / Tungi smena rejimi" class="p-1.5 rounded-lg border border-[#d8defa] bg-white hover:bg-[#eef0ff] text-[#131b3a] text-xs font-bold shrink-0 transition">
@@ -2451,7 +2451,7 @@
           <button type="button" onclick="markFormRoomCleanNow()" class="relative z-10 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] shadow-xs transition shrink-0">✨ Toza deb belgilash</button>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div><label class="block font-semibold text-slate-700 mb-1">Xona raqami *</label><select id="formRoom" onchange="recalcBookingTotal()" required class="w-full px-3 py-2 border border-slate-300 rounded-lg font-semibold"></select></div>
+          <div><label class="block font-semibold text-slate-700 mb-1">Xona raqami *</label><select id="formRoom" onchange="onFormRoomChange()" required class="w-full px-3 py-2 border border-slate-300 rounded-lg font-semibold"></select></div>
           <div><label class="block font-semibold text-slate-700 mb-1">Bron holati</label><select id="formStatus" onchange="handleFormStatusChange()" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-semibold"><option value="Bron" selected>Bron (Oldindan band)</option><option value="Band">Band (Check-in qilingan)</option><option value="Chiqdi">Chiqdi (Check-out)</option><option value="Ta'mirda">🔧 Ta’mirda / Yopiq (Out of Order)</option><option value="Bekor qilingan">Bekor qilingan</option></select></div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -2718,6 +2718,15 @@
 
   <script>
     const MIN_PASSWORD_LENGTH = 6;
+
+    function escHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
 
     function validatePasswordLength(pin) {
       const clean = String(pin || '').trim();
@@ -3002,6 +3011,36 @@
         return await fetch(url, controller ? { ...options, signal: controller.signal } : options);
       } finally {
         if (timer) clearTimeout(timer);
+      }
+    }
+
+    async function firebaseAuthChangeOtherUserPassword(email, oldPassword, newPassword) {
+      const cleanEmail = String(email || '').trim().toLowerCase();
+      const oldPass = String(oldPassword || '').trim();
+      const newPass = String(newPassword || '').trim();
+      if (!cleanEmail || !oldPass || !newPass || oldPass === newPass) return { ok: true };
+      try {
+        const res = await fetchWithTimeout(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(FIREBASE_CONFIG.apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: cleanEmail, password: oldPass, returnSecureToken: true })
+        });
+        const data = await res.json();
+        if (!res.ok || !data || !data.idToken) {
+          // If account didn't exist in Firebase Auth yet, create it with the new password
+          if (data && data.error && String(data.error.message || '').includes('EMAIL_NOT_FOUND')) {
+            return await firebaseAuthSignUp(cleanEmail, newPass, false);
+          }
+          return { ok: false, code: (data && data.error && data.error.message) || 'AUTH_SYNC_FAILED' };
+        }
+        const updRes = await fetchWithTimeout(`https://identitytoolkit.googleapis.com/v1/accounts:update?key=${encodeURIComponent(FIREBASE_CONFIG.apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ idToken: data.idToken, password: newPass, returnSecureToken: false })
+        });
+        return { ok: updRes.ok };
+      } catch (e) {
+        return { ok: false };
       }
     }
 
@@ -4043,7 +4082,8 @@
         errBox.classList.remove('hidden');
         return;
       }
-      if (String(mapped.pin || '').trim() !== pin) {
+      const isStaffPinOk = await verifyPinAgainst(pin, mapped.pin, mapped.pinHash);
+      if (!isStaffPinOk) {
         errBox.textContent = 'Noto‘g‘ri parol!';
         errBox.classList.remove('hidden');
         return;
@@ -4566,19 +4606,23 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       }
       const todayStr = toIsoDate(new Date());
       document.getElementById('matrixStartDate').value = isMobileViewport() ? addDays(todayStr, -1) : addDays(todayStr, -3);
-      document.getElementById('dailyReportDate').value = todayStr;
-      syncDailyFormDefaultDates(todayStr, true);
+      const activeTargetInit = getActiveShiftTargetForNow();
+      activeDailyShift = activeTargetInit.shift;
+      document.getElementById('dailyReportDate').value = activeTargetInit.date;
+      syncDailyFormDefaultDates(activeTargetInit.date, true);
       setFinanceCurrentMonth(); populateRoomSelect(); refreshAllViews(true);
       if (!bookings.length) renderMatrixSkeleton(7);
       syncFromCloud(false);
 
-      setInterval(() => {
+      if (window._rhSyncIntervalId) clearInterval(window._rhSyncIntervalId);
+      window._rhSyncIntervalId = setInterval(() => {
         if (currentUser && !isDragging && !isTypingInDailyTab() && activeTabName !== 'rates' && activeTabName !== 'users'
             && document.getElementById('bookingModal').classList.contains('hidden')
             && document.getElementById('cancelModal').classList.contains('hidden')) syncFromCloud(false);
       }, 6000);
       checkOperationalReminders();
-      setInterval(() => { if (currentUser) { syncDailyInTimesLive(false); updateTodayLinePosition(); checkLateCheckoutLiveUpdate(); checkOperationalReminders(); } }, 30000);
+      if (window._rhLiveIntervalId) clearInterval(window._rhLiveIntervalId);
+      window._rhLiveIntervalId = setInterval(() => { if (currentUser) { syncDailyInTimesLive(false); updateTodayLinePosition(); checkLateCheckoutLiveUpdate(); checkOperationalReminders(); } }, 30000);
     }
 
     function getBookingPayments(b) {
@@ -4960,11 +5004,11 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
                 </form>
                 <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs min-w-[640px]"><thead><tr class="bg-[#f8f9ff] border-b border-slate-200 text-slate-600 uppercase text-[10.5px]"><th class="p-3">Xona</th><th class="p-3">Mehmon nomi</th><th class="p-3">Kirish → Chiqish</th><th class="p-3">Xona narxi</th><th class="p-3">To‘langan</th><th class="p-3">To‘lov turi</th><th class="p-3 text-right">Amal</th></tr></thead><tbody id="shiftTableBody_${n}" class="divide-y divide-slate-100"></tbody></table></div>
               </div>
-              <div class="flex flex-col bg-rose-50/15">
+              <div class="flex flex-col bg-rose-50/15 min-w-0">
                 <div class="p-3.5 border-b border-rose-100 bg-rose-50/50"><div class="font-bold text-rose-900 text-xs">💸 ${n}-smena Xarajatlari (Naqd puldan)</div></div>
                 <form id="shiftExpenseForm_${n}" onsubmit="addDailyExpense(event, ${n})" class="p-3.5 border-b border-slate-100 space-y-2 text-xs">
                   <input type="text" id="expTitle_${n}" required placeholder="Nimaga ishlatildi?" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg" />
-                  <div class="flex gap-2"><input type="number" id="expAmount_${n}" required min="1" placeholder="Summa (UZS)" class="flex-1 px-2.5 py-1.5 bg-white border border-rose-300 rounded-lg font-bold text-rose-700" /><button type="submit" class="px-3.5 py-1.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-lg">+ Qo‘shish</button></div>
+                  <div class="flex gap-2 min-w-0"><input type="number" id="expAmount_${n}" required min="1" placeholder="Summa (UZS)" class="flex-1 min-w-0 px-2.5 py-1.5 bg-white border border-rose-300 rounded-lg font-bold text-rose-700" /><button type="submit" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-lg shrink-0 whitespace-nowrap">+ Qo‘shish</button></div>
                 </form>
                 <div id="shiftExpensesList_${n}" class="divide-y divide-slate-100 max-h-[260px] overflow-y-auto flex-1"></div>
                 <div class="p-3 bg-[#f8f9ff] border-t border-slate-200 flex items-center justify-between text-xs font-bold"><span class="text-slate-600">${n}-smena xarajati:</span><span id="shiftExpFooter_${n}" class="text-rose-600">0 so‘m</span></div>
@@ -4993,34 +5037,53 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       return Boolean(dailyShiftLocks && dailyShiftLocks[`${dateIso}_${shiftNum}`]);
     }
 
-    function getCurrentActiveShiftForNow() {
+    function getActiveShiftTargetForNow() {
       const nowTime = getCurrentTimeStr();
       const todayIso = toIsoDate(new Date());
+      const yesterdayIso = addDays(todayIso, -1);
+
+      // 1. Avval kechagi kunning tungi smenasini tekshiramiz (masalan 20:00 -> 08:00 yoki 19:01 -> 08:00)
+      for (let n = hotelShiftCount; n >= 1; n--) {
+        if (isShiftLocked(yesterdayIso, n)) continue;
+        const meta = getShiftMetaInfo(yesterdayIso, n);
+        const st = meta.startTime || '08:00';
+        const en = meta.endTime || '20:00';
+        if (st > en && nowTime < en) {
+          return { date: yesterdayIso, shift: n };
+        }
+      }
+
+      // 2. Bugungi kunning faol smenalarini tekshiramiz
       for (let n = 1; n <= hotelShiftCount; n++) {
         if (isShiftLocked(todayIso, n)) continue;
         const meta = getShiftMetaInfo(todayIso, n);
         const st = meta.startTime || '08:00';
         const en = meta.endTime || '20:00';
-        if (st === en) return n;
+        if (st === en) return { date: todayIso, shift: n };
         if (st < en) {
-          if (nowTime >= st && nowTime < en) return n;
+          if (nowTime >= st && nowTime < en) return { date: todayIso, shift: n };
         } else {
-          if (nowTime >= st || nowTime < en) return n;
+          if (nowTime >= st) return { date: todayIso, shift: n };
         }
       }
+
+      // 3. Zaxira: bugungi ochiq birinchi smena
       for (let n = 1; n <= hotelShiftCount; n++) {
-        if (!isShiftLocked(todayIso, n)) return n;
+        if (!isShiftLocked(todayIso, n)) return { date: todayIso, shift: n };
       }
-      return 1;
+      return { date: todayIso, shift: 1 };
+    }
+
+    function getCurrentActiveShiftForNow() {
+      return getActiveShiftTargetForNow().shift;
     }
 
     function syncBookingPaymentsToDailyCash(bookingObj, paymentsList, actionLabel = 'Kalendar') {
-      if (!bookingObj || bookingObj.status === 'Bekor qilingan') return;
+      if (!bookingObj || bookingObj.status === 'Bekor qilingan' || bookingObj.status === "Ta'mirda") return [];
       const list = Array.isArray(paymentsList) ? paymentsList.filter(p => Number(p.amount) > 0) : [];
-      if (!list.length) return;
-      const todayIso = toIsoDate(new Date());
-      const targetShift = getCurrentActiveShiftForNow();
-      const cIn = toIsoDate(bookingObj.checkIn) || todayIso;
+      if (!list.length) return [];
+      const target = getActiveShiftTargetForNow();
+      const cIn = toIsoDate(bookingObj.checkIn) || target.date;
       const cOut = toIsoDate(bookingObj.checkOut) || addDays(cIn, 1);
       const datesText = `${cIn} (${bookingObj.checkInTime || '14:00'}) → ${cOut} (${bookingObj.checkOutTime || '12:00'})`;
       const added = [];
@@ -5029,8 +5092,8 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
         if (amt <= 0) return;
         const entry = {
           id: `auto_${bookingObj.id}_${Date.now()}_${idx}`,
-          date: todayIso,
-          shift: targetShift,
+          date: target.date,
+          shift: target.shift,
           room: bookingObj.room,
           guestName: bookingObj.guestName || 'Mehmon',
           inDate: cIn,
@@ -5050,16 +5113,27 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       return added;
     }
 
-    function updateAutoDailyEntriesForBooking(bookingObj) {
-      if (!bookingObj || !bookingObj.id || !Array.isArray(dailyManualEntries)) return;
+    function updateAutoDailyEntriesForBooking(bookingObj, patchObj = null, syncPayments = false) {
+      if (!bookingObj || !bookingObj.id || !Array.isArray(dailyManualEntries)) return [];
       const cIn = toIsoDate(bookingObj.checkIn) || toIsoDate(new Date());
       const cOut = toIsoDate(bookingObj.checkOut) || addDays(cIn, 1);
       const inTime = bookingObj.checkInTime || '14:00';
       const outTime = bookingObj.checkOutTime || '12:00';
       const datesText = `${cIn} (${inTime}) → ${cOut} (${outTime})`;
-      const updated = [];
-      dailyManualEntries.forEach(m => {
-        if (m && m.autoFromBookingId === bookingObj.id) {
+
+      const existingAuto = dailyManualEntries.filter(m => m && m.autoFromBookingId === bookingObj.id);
+
+      // Agar bron bekor qilingan yoki ta'mirga o'tkazilgan bo'lsa, avto kassa yozuvlarini tozalaymiz
+      if (syncPayments && (bookingObj.status === 'Bekor qilingan' || bookingObj.status === "Ta'mirda")) {
+        existingAuto.forEach(m => {
+          if (patchObj) addCollectionDeleteItem(patchObj, 'dailyManualEntries', m.id);
+        });
+        dailyManualEntries = dailyManualEntries.filter(m => !(m && m.autoFromBookingId === bookingObj.id));
+        return [];
+      }
+
+      if (!syncPayments) {
+        existingAuto.forEach(m => {
           m.room = bookingObj.room;
           m.guestName = bookingObj.guestName || m.guestName;
           m.inDate = cIn;
@@ -5067,10 +5141,66 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
           m.outDate = cOut;
           m.outTime = outTime;
           m.datesText = datesText;
-          m.rate = Number(bookingObj.rate) || m.rate;
+          m.rate = Number(bookingObj.rate) || 0;
+          if (patchObj) addCollectionPatchItem(patchObj, 'dailyManualEntries', m.id, m);
+        });
+        return existingAuto;
+      }
+
+      // To'lovlarni ham to'liq sinxronlaymiz (summa, to'lov turi, qo'shilgan/o'chirilgan qatorlar)
+      const pList = getBookingPayments(bookingObj);
+      const targetNow = getActiveShiftTargetForNow();
+      const updated = [];
+
+      pList.forEach((p, idx) => {
+        const amt = Number(p.amount) || 0;
+        if (amt <= 0) return;
+        if (idx < existingAuto.length) {
+          const m = existingAuto[idx];
+          m.room = bookingObj.room;
+          m.guestName = bookingObj.guestName || m.guestName;
+          m.inDate = cIn;
+          m.inTime = inTime;
+          m.outDate = cOut;
+          m.outTime = outTime;
+          m.datesText = datesText;
+          m.rate = Number(bookingObj.rate) || 0;
+          m.paid = amt;
+          m.payType = p.method || 'Naqd pul';
           updated.push(m);
+          if (patchObj) addCollectionPatchItem(patchObj, 'dailyManualEntries', m.id, m);
+        } else {
+          const newEntry = {
+            id: `auto_${bookingObj.id}_${Date.now()}_${idx}`,
+            date: targetNow.date,
+            shift: targetNow.shift,
+            room: bookingObj.room,
+            guestName: bookingObj.guestName || 'Mehmon',
+            inDate: cIn,
+            inTime,
+            outDate: cOut,
+            outTime,
+            datesText,
+            rate: Number(bookingObj.rate) || 0,
+            paid: amt,
+            payType: p.method || 'Naqd pul',
+            autoFromBookingId: bookingObj.id,
+            createdBy: `${currentUser ? currentUser.name : 'Admin'} (Tahrir)`
+          };
+          dailyManualEntries.push(newEntry);
+          updated.push(newEntry);
+          if (patchObj) addCollectionPatchItem(patchObj, 'dailyManualEntries', newEntry.id, newEntry);
         }
       });
+
+      // Agar to'lov qatorlari kamaygan bo'lsa, ortiqcha eski avto yozuvlarni o'chiramiz
+      if (existingAuto.length > pList.length) {
+        const toRemoveIds = new Set(existingAuto.slice(pList.length).map(m => m.id));
+        toRemoveIds.forEach(id => {
+          if (patchObj) addCollectionDeleteItem(patchObj, 'dailyManualEntries', id);
+        });
+        dailyManualEntries = dailyManualEntries.filter(m => !(m && toRemoveIds.has(m.id)));
+      }
       return updated;
     }
 
@@ -5259,12 +5389,12 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       document.getElementById(`shiftTableBody_${n}`).innerHTML = s.rows.length ? s.rows.map(m => {
         const autoTag = m.autoFromBookingId ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-indigo-100 text-[#5b54e6] font-extrabold text-[9.5px]">Avto</span>` : '';
         const delBtn = canModify ? `<button onclick="deleteDailyManualEntry('${m.id}')" class="px-2 py-0.5 rounded bg-rose-50 text-rose-600 font-bold">✕</button>` : `<span class="text-slate-300">🔒</span>`;
-        return `<tr class="hover:bg-slate-50"><td class="p-3 font-extrabold">№ ${m.room}</td><td class="p-3 font-bold">${m.guestName}${autoTag}</td><td class="p-3 text-[11px]">${m.datesText}</td><td class="p-3">${formatMoney(m.rate)}</td><td class="p-3 font-bold text-emerald-600">${formatMoney(m.paid)}</td><td class="p-3 text-[11px]">${m.payType}</td><td class="p-3 text-right">${delBtn}</td></tr>`;
+        return `<tr class="hover:bg-slate-50"><td class="p-3 font-extrabold">№ ${escHtml(m.room)}</td><td class="p-3 font-bold">${escHtml(m.guestName)}${autoTag}</td><td class="p-3 text-[11px]">${escHtml(m.datesText)}</td><td class="p-3">${formatMoney(m.rate)}</td><td class="p-3 font-bold text-emerald-600">${formatMoney(m.paid)}</td><td class="p-3 text-[11px]">${escHtml(m.payType)}</td><td class="p-3 text-right">${delBtn}</td></tr>`;
       }).join('') : `<tr><td colspan="7" class="p-6 text-center text-slate-400">${n}-smenada hali yozuv yo‘q.</td></tr>`;
 
       document.getElementById(`shiftExpensesList_${n}`).innerHTML = s.expenses.length ? s.expenses.map(x => {
         const delExp = canModify ? `<button onclick="deleteDailyExpense('${x.id}')" class="text-slate-400 hover:text-rose-600 font-bold text-xs">✕</button>` : '';
-        return `<div class="p-3 flex items-center justify-between gap-2"><div class="min-w-0"><div class="font-bold text-xs truncate">${x.title}</div><div class="text-[10px] text-slate-400">${x.time || ''} ${x.createdBy ? '• ' + x.createdBy : ''}</div></div><div class="flex items-center gap-2 shrink-0"><span class="font-extrabold text-rose-600 text-xs">−${formatMoney(x.amount)}</span>${delExp}</div></div>`;
+        return `<div class="p-3 flex items-center justify-between gap-2"><div class="min-w-0"><div class="font-bold text-xs truncate">${escHtml(x.title)}</div><div class="text-[10px] text-slate-400">${escHtml(x.time || '')} ${x.createdBy ? '• ' + escHtml(x.createdBy) : ''}</div></div><div class="flex items-center gap-2 shrink-0"><span class="font-extrabold text-rose-600 text-xs">−${formatMoney(x.amount)}</span>${delExp}</div></div>`;
       }).join('') : `<div class="p-5 text-center text-xs text-slate-400">Xarajat yo‘q</div>`;
     }
 
@@ -5713,15 +5843,20 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
         showToast(`⏰ Check-out yaqinlashmoqda: ${soonRooms.join(', ')}`, 'info', 6500);
       }
 
-      // 2. Smena topshirishdan 15 daqiqa oldin eslatma
-      const activeSh = getCurrentActiveShiftForNow();
-      if (!isShiftLocked(todayIso, activeSh)) {
-        const meta = getShiftMetaInfo(todayIso, activeSh);
+      // 2. Smena topshirishdan 15 daqiqa oldin eslatma (tungi smena 00:00-08:00 ni ham to'g'ri hisoblaydi)
+      const activeTarget = getActiveShiftTargetForNow();
+      const activeSh = activeTarget.shift;
+      const activeDate = activeTarget.date;
+      if (!isShiftLocked(activeDate, activeSh)) {
+        const meta = getShiftMetaInfo(activeDate, activeSh);
         if (meta && meta.endTime) {
-          const endMs = getLocalMs(todayIso, meta.endTime);
+          const st = meta.startTime || '08:00';
+          const en = meta.endTime;
+          const endDateIso = (st > en) ? addDays(activeDate, 1) : activeDate;
+          const endMs = getLocalMs(endDateIso, en);
           const diffEndMin = (endMs - now) / 60000;
           if (diffEndMin > 0 && diffEndMin <= 15) {
-            const shKey = `rh_sh_rem_${todayIso}_${activeSh}`;
+            const shKey = `rh_sh_rem_${activeDate}_${activeSh}`;
             if (!sessionStorage.getItem(shKey)) {
               sessionStorage.setItem(shKey, '1');
               playSoftChime();
@@ -5836,7 +5971,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
                 const debtBadgeHtml = (b.status === 'Band' && unpaidAmt > 0)
                   ? `<span class="shrink-0 mr-2.5 px-1.5 py-0.5 rounded bg-white/95 text-rose-600 font-extrabold text-[10px] leading-none shadow-xs">-${unpaidAmt.toLocaleString('ru-RU')} so‘m</span>`
                   : '';
-                const safeName = b.guestName || (b.status === "Ta'mirda" ? 'Ta’mirda' : 'Mehmon');
+                const safeName = escHtml(b.guestName || (b.status === "Ta'mirda" ? 'Ta’mirda' : 'Mehmon'));
                 const displayLabel = b.status === 'Bekor qilingan' ? `✕ ${safeName}` : (b.status === "Ta'mirda" ? `🔧 ${safeName}` : (isLateOut ? `⏰ ${safeName}` : safeName));
                 const canDragMove = (b.status === 'Bron' || b.status === 'Band' || b.status === "Ta'mirda");
                 const canResize = (b.status === 'Band' || b.status === 'Bron' || b.status === "Ta'mirda");
@@ -5887,9 +6022,9 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       const hotel = saasRegistry.hotels[currentHotelId] || { name: 'Mehmonxona' };
       document.getElementById('roomsConfigHeaderTitle').textContent = `${hotel.name} — ${rooms.length} ta Xona Ro‘yxati va Tariflar`;
       document.getElementById('roomsConfigBody').innerHTML = rooms.map((r, idx) => `<tr>
-        <td class="p-3"><input type="text" id="rc_floor_${idx}" value="${r.floor || '1-qavat'}" class="px-2.5 py-1 border border-slate-200 rounded w-28 font-semibold text-slate-600" /></td>
+        <td class="p-3"><input type="text" id="rc_floor_${idx}" value="${escHtml(r.floor || '1-qavat')}" class="px-2.5 py-1 border border-slate-200 rounded w-28 font-semibold text-slate-600" /></td>
         <td class="p-3 font-extrabold text-[#131b3a]">№ ${r.id}</td>
-        <td class="p-3"><input type="text" id="rc_name_${idx}" value="${r.name}" class="px-2.5 py-1 border border-slate-200 rounded w-44" /></td>
+        <td class="p-3"><input type="text" id="rc_name_${idx}" value="${escHtml(r.name)}" class="px-2.5 py-1 border border-slate-200 rounded w-44" /></td>
         <td class="p-3"><input type="number" id="rc_beds_${idx}" value="${r.beds}" min="1" max="20" class="px-2.5 py-1 border border-slate-200 rounded w-16 font-bold" /></td>
         <td class="p-3"><input type="number" id="rc_price_${idx}" value="${r.price}" step="10000" class="px-2.5 py-1 border border-slate-200 rounded w-32 font-bold text-[#5b54e6]" /></td>
         <td class="p-3">${getRoomStatusBadgeHtml(r)}</td>
@@ -5920,12 +6055,14 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
 👤 Bekor qildi: ${escapeTgHtml(b.canceledBy)}`);
       const r = rooms.find(x => x.id === b.room);
       if (r && !isRoomCheckedInToday(b.room) && !isRoomBookedOrCheckedIn(b.room) && r.clean === 'Band') { r.clean = 'Toza'; r.manualStatus = false; }
+      const cancelPatch = {};
+      updateAutoDailyEntriesForBooking(b, cancelPatch, true);
       saveAllLocal(); closeCancelModal(); openGuestDrawer(b.id); refreshAllViews(false);
-      const cancelPatch = {}; addCollectionPatchItem(cancelPatch, 'bookings', b.id, b); if (r) addCollectionPatchItem(cancelPatch, 'rooms', r.id, r); patchHotelCloud(cancelPatch);
+      addCollectionPatchItem(cancelPatch, 'bookings', b.id, b); if (r) addCollectionPatchItem(cancelPatch, 'rooms', r.id, r); patchHotelCloud(cancelPatch);
     }
 
     function shiftDailyDate(days) { const next = addDays(document.getElementById('dailyReportDate').value || toIsoDate(new Date()), days); document.getElementById('dailyReportDate').value = next; syncDailyFormDefaultDates(next, true); renderDailyReport(); }
-    function jumpDailyToday() { const t = toIsoDate(new Date()); document.getElementById('dailyReportDate').value = t; syncDailyFormDefaultDates(t, true); renderDailyReport(); }
+    function jumpDailyToday() { const target = getActiveShiftTargetForNow(); activeDailyShift = target.shift; document.getElementById('dailyReportDate').value = target.date; syncDailyFormDefaultDates(target.date, true); renderDailyReport(); }
     function selectDailyDate(iso) { document.getElementById('dailyReportDate').value = iso; syncDailyFormDefaultDates(iso, true); renderDailyReport(); }
 
     function isRoomOccupiedOnDate(roomId, dateIso, list) {
@@ -6559,10 +6696,18 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       recalcBookingTotal();
     }
 
-    function recalcBookingTotal() {
+    function onFormRoomChange() {
       const roomId = document.getElementById('formRoom').value, editId = document.getElementById('editBookingId').value;
       const curStatus = document.getElementById('formStatus').value;
-      if (!editId && curStatus !== "Ta'mirda") { const r = rooms.find(x => x.id === roomId); if (r) document.getElementById('formRate').value = r.price; }
+      if (!editId && curStatus !== "Ta'mirda") {
+        const r = rooms.find(x => x.id === roomId);
+        if (r) document.getElementById('formRate').value = r.price;
+      }
+      recalcBookingTotal();
+    }
+
+    function recalcBookingTotal() {
+      const curStatus = document.getElementById('formStatus').value;
       const cIn = document.getElementById('formCheckIn').value, cOut = document.getElementById('formCheckOut').value;
       const nights = (cIn && cOut) ? diffNights(cIn, cOut) : 1;
       const rate = curStatus === "Ta'mirda" ? 0 : (Number(document.getElementById('formRate').value) || 0);
@@ -6575,8 +6720,17 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       updateDirtyRoomInlineBanner();
     }
 
-    function checkOverbooking(roomId, checkIn, checkOut, ignoreId) {
-      return bookings.find(b => b.id !== ignoreId && b.status !== 'Chiqdi' && b.status !== 'Bekor qilingan' && b.room === roomId && checkIn < b.checkOut && checkOut > b.checkIn);
+    function checkOverbooking(roomId, checkIn, checkOut, ignoreId, checkInTime = '14:00', checkOutTime = '12:00') {
+      const reqStart = getLocalMs(toIsoDate(checkIn), checkInTime || '14:00');
+      let reqEnd = getLocalMs(toIsoDate(checkOut), checkOutTime || '12:00');
+      if (reqEnd <= reqStart) reqEnd = reqStart + 60000;
+      return bookings.find(b => {
+        if (b.id === ignoreId || b.status === 'Chiqdi' || b.status === 'Bekor qilingan' || b.room !== roomId) return false;
+        const bStart = getLocalMs(toIsoDate(b.checkIn), b.checkInTime || '14:00');
+        let bEnd = getLocalMs(toIsoDate(b.checkOut), b.checkOutTime || '12:00');
+        if (bEnd <= bStart) bEnd = bStart + 60000;
+        return reqStart < bEnd && reqEnd > bStart;
+      });
     }
 
     async function saveBookingForm(e) {
@@ -6588,7 +6742,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       if (checkOut < checkIn || (checkOut === checkIn && checkOutTime < checkInTime)) { alertBox.textContent = '⚠️ Chiqish sanasi kirishdan oldin bo‘lolmaydi!'; alertBox.classList.remove('hidden'); return; }
       const status = document.getElementById('formStatus').value;
       if (status !== 'Bekor qilingan') {
-        const conflict = checkOverbooking(room, checkIn, checkOut, editId);
+        const conflict = checkOverbooking(room, checkIn, checkOut, editId, checkInTime, checkOutTime);
         if (conflict) { alertBox.textContent = `⛔ Sana band! № ${room} xonasi ${conflict.checkIn} dan band!`; alertBox.classList.remove('hidden'); return; }
       }
       const targetRoomCheck = rooms.find(x => x.id === room);
@@ -6620,12 +6774,11 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
         const idx = bookings.findIndex(x => x.id === editId);
         const prevPaid = idx > -1 ? (Number(bookings[idx].paid) || 0) : 0;
         if (idx > -1) bookings[idx] = payload;
-        (updateAutoDailyEntriesForBooking(payload) || []).forEach(m => addCollectionPatchItem(bkPatch, 'dailyManualEntries', m.id, m));
+        updateAutoDailyEntriesForBooking(payload, bkPatch, true);
         recordAuditAction('Bron tahrirlandi', `№ ${room} • ${payload.guestName} (${checkIn} → ${checkOut}, ${status})`);
         if (paid > prevPaid && status !== 'Bekor qilingan') {
           const diffAmt = paid - prevPaid;
           const lastMethod = payments.length ? payments[payments.length - 1].method : 'Naqd pul';
-          (syncBookingPaymentsToDailyCash(payload, [{ method: lastMethod, amount: diffAmt }], 'Kalendar tahrir') || []).forEach(m => addCollectionPatchItem(bkPatch, 'dailyManualEntries', m.id, m));
           sendHotelTelegramNotification('onPayment', `💳 <b>To‘lov qabul qilindi</b>
 🚪 Xona: <b>№ ${escapeTgHtml(room)}</b>
 👤 Mehmon: <b>${escapeTgHtml(payload.guestName)}</b>
@@ -6818,8 +6971,10 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       if ((b.status === 'Chiqdi' || b.status === 'Bekor qilingan') && !isHotelChiefAdmin()) { showToast('🔒 Yopilgan bron to‘lovini faqat bosh administrator o‘chira oladi!', 'error'); return; }
       const p = getBookingPayments(b); p.splice(idx, 1);
       b.payments = p; b.paid = p.reduce((s, x) => s + Number(x.amount || 0), 0); b.payType = getBookingSummaryPayType(p);
+      const rpPatch = {};
+      updateAutoDailyEntriesForBooking(b, rpPatch, true);
       saveAllLocal(); openGuestDrawer(b.id); refreshAllViews(false);
-      const rpPatch = {}; addCollectionPatchItem(rpPatch, 'bookings', b.id, b); patchHotelCloud(rpPatch);
+      addCollectionPatchItem(rpPatch, 'bookings', b.id, b); patchHotelCloud(rpPatch);
     }
     function editCurrentDrawerBooking() { const b = bookings.find(x => x.id === activeDrawerBookingId); if (b && (b.status === 'Chiqdi' || b.status === 'Bekor qilingan') && !isHotelChiefAdmin()) { showToast('🔒 Yopilgan bronni faqat bosh administrator tahrirlay oladi!', 'error'); return; } const id = activeDrawerBookingId; closeGuestDrawer(); openBookingModal(id); }
     async function deleteCurrentDrawerBooking() {
@@ -6831,8 +6986,11 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
 👤 Mehmon: <b>${escapeTgHtml(b.guestName || 'Mehmon')}</b>
 📅 Sana: ${b.checkIn} → ${b.checkOut}`); bookings = bookings.filter(x => x.id !== delBkId);
       const r = rooms.find(x => x.id === roomId); if (r && !isRoomCheckedInToday(roomId) && !isRoomBookedOrCheckedIn(roomId) && r.clean === 'Band') { r.clean = 'Toza'; r.manualStatus = false; }
+      const dbkPatch = {};
+      dailyManualEntries.filter(m => m && m.autoFromBookingId === delBkId).forEach(m => addCollectionDeleteItem(dbkPatch, 'dailyManualEntries', m.id));
+      dailyManualEntries = dailyManualEntries.filter(m => !(m && m.autoFromBookingId === delBkId));
       saveAllLocal(); closeGuestDrawer(); refreshAllViews(false);
-      const dbkPatch = {}; addCollectionDeleteItem(dbkPatch, 'bookings', delBkId); if (r) addCollectionPatchItem(dbkPatch, 'rooms', r.id, r); patchHotelCloud(dbkPatch);
+      addCollectionDeleteItem(dbkPatch, 'bookings', delBkId); if (r) addCollectionPatchItem(dbkPatch, 'rooms', r.id, r); patchHotelCloud(dbkPatch);
     }
 
     async function releaseOutOfOrderBooking() {
@@ -6916,7 +7074,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       tbody.innerHTML = auditLogs.map(item => `
         <tr class="hover:bg-[#f5f6ff]">
           <td class="p-3.5 font-mono text-[11px] text-slate-500 whitespace-nowrap">${item.time || '-'}</td>
-          <td class="p-3.5 font-bold text-[#131b3a]">${item.actorName || '-'} <div class="text-[10px] font-normal text-slate-400">${item.actorEmail || ''}</div></td>
+          <td class="p-3.5 font-bold text-[#131b3a]">${escHtml(item.actorName || '-')} <div class="text-[10px] font-normal text-slate-400">${escHtml(item.actorEmail || '')}</div></td>
           <td class="p-3.5"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#eef0ff] text-[#5b54e6]">${item.actionType || 'Amal'}</span></td>
           <td class="p-3.5 text-slate-700 font-medium">${item.details || '-'}</td>
         </tr>
@@ -6962,9 +7120,9 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
           ? 'bg-rose-100 text-rose-700'
           : (b.status === "Ta'mirda" ? 'bg-amber-100 text-amber-800 border border-amber-300' : (b.status === 'Band' ? 'bg-emerald-100 text-emerald-700' : (b.status === 'Bron' ? 'bg-sky-100 text-sky-700' : 'bg-slate-200 text-slate-700')));
         return `<tr onclick="openGuestDrawer('${b.id}')" class="hover:bg-[#f5f6ff] cursor-pointer">
-          <td class="p-3.5 font-extrabold">№ ${b.room}</td>
-          <td class="p-3.5 font-bold">${b.guestName}</td>
-          <td class="p-3.5">${b.phone || '-'} <div class="text-[10px] text-[#5b54e6]">${b.source || ''}</div></td>
+          <td class="p-3.5 font-extrabold">№ ${escHtml(b.room)}</td>
+          <td class="p-3.5 font-bold">${escHtml(b.guestName)}</td>
+          <td class="p-3.5">${escHtml(b.phone || '-')} <div class="text-[10px] text-[#5b54e6]">${escHtml(b.source || '')}</div></td>
           <td class="p-3.5">${b.checkIn}</td>
           <td class="p-3.5">${b.checkOut}</td>
           <td class="p-3.5">${n}</td>
@@ -7043,38 +7201,63 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
 
     function renderFinance() {
       const from = document.getElementById('finFrom').value, to = document.getElementById('finTo').value;
-      const list = bookings.filter(b => isValidBookingRecord(b) && b.status !== 'Bekor qilingan' && b.status !== "Ta'mirda" && (!from || toIsoDate(b.checkIn) >= from) && (!to || toIsoDate(b.checkIn) <= to));
+      const hasRange = Boolean(from && to && to >= from);
+      const list = bookings.filter(b => {
+        if (!isValidBookingRecord(b) || b.status === 'Bekor qilingan' || b.status === "Ta'mirda") return false;
+        const cIn = toIsoDate(b.checkIn);
+        const cOut = toIsoDate(b.checkOut);
+        if (hasRange) return countOverlapNights(cIn, cOut, from, to) > 0;
+        return (!from || cIn >= from) && (!to || cIn <= to);
+      });
       let expected = 0, paid = 0, debt = 0, debtCount = 0, nights = 0, roomOnlyRevenue = 0;
       const byPay = {}, bySrc = {}, byDayPaid = {}, byDayExp = {};
 
       list.forEach(b => {
         const cIn = toIsoDate(b.checkIn);
-        const n = Math.max(1, Number(b.nights) || diffNights(cIn, toIsoDate(b.checkOut)));
-        const rRev = n * (Number(b.rate) || 0);
-        const t = Number(b.total) || (rRev + (Number(b.extra) || 0));
-        const pList = getBookingPayments(b);
-        const p = pList.length ? pList.reduce((s, x) => s + Number(x.amount || 0), 0) : (Number(b.paid) || 0);
+        const cOut = toIsoDate(b.checkOut);
+        const fullNights = Math.max(1, Number(b.nights) || diffNights(cIn, cOut));
+        const ovNights = hasRange ? countOverlapNights(cIn, cOut, from, to) : fullNights;
+        const ratio = ovNights / fullNights;
 
-        expected += t;
-        roomOnlyRevenue += (rRev > 0 ? rRev : t);
-        paid += p;
-        nights += n;
+        const rRevFull = fullNights * (Number(b.rate) || 0);
+        const tFull = Number(b.total) || (rRevFull + (Number(b.extra) || 0));
+        const pList = getBookingPayments(b);
+        const pFull = pList.length ? pList.reduce((s, x) => s + Number(x.amount || 0), 0) : (Number(b.paid) || 0);
+
+        const tShare = Math.round(tFull * ratio);
+        const pShare = Math.round(pFull * ratio);
+        const rRevShare = Math.round((rRevFull > 0 ? rRevFull : tFull) * ratio);
+
+        expected += tShare;
+        roomOnlyRevenue += rRevShare;
+        paid += pShare;
+        nights += ovNights;
         if (isBookingInDebt(b)) {
-          debt += Math.max(0, t - p);
+          debt += Math.round(Math.max(0, tFull - pFull) * ratio);
           debtCount++;
         }
 
-        byDayExp[cIn] = (byDayExp[cIn] || 0) + t;
-        byDayPaid[cIn] = (byDayPaid[cIn] || 0) + p;
+        // Kunlik dinamika: daromadni aynan oraliqqa tushgan kunlarga teng taqsimlaymiz
+        const effStart = (hasRange && cIn < from) ? from : cIn;
+        const perNightExp = Math.round(tShare / Math.max(1, ovNights));
+        const perNightPaid = Math.round(pShare / Math.max(1, ovNights));
+        for (let k = 0; k < ovNights; k++) {
+          const dKey = addDays(effStart, k);
+          byDayExp[dKey] = (byDayExp[dKey] || 0) + perNightExp;
+          byDayPaid[dKey] = (byDayPaid[dKey] || 0) + perNightPaid;
+        }
 
         if (pList.length) {
-          pList.forEach(item => { byPay[item.method] = (byPay[item.method] || 0) + Number(item.amount || 0); });
-        } else if (p > 0) {
+          pList.forEach(item => {
+            const amtShare = Math.round((Number(item.amount) || 0) * ratio);
+            if (amtShare > 0) byPay[item.method] = (byPay[item.method] || 0) + amtShare;
+          });
+        } else if (pShare > 0) {
           const pt = b.payType || 'Naqd pul';
-          byPay[pt] = (byPay[pt] || 0) + p;
+          byPay[pt] = (byPay[pt] || 0) + pShare;
         }
         const sr = b.source || "To'g'ridan-to'g'ri";
-        bySrc[sr] = (bySrc[sr] || 0) + t;
+        bySrc[sr] = (bySrc[sr] || 0) + tShare;
       });
 
       animateCounter(document.getElementById('finTotalExpected'), expected, ' so‘m');
@@ -7448,8 +7631,8 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       document.getElementById('allowedUsersBody').innerHTML = allowedUsers.map((u, idx) => {
         const isOwner = String(u.email || '').toLowerCase() === ownerEm || String(u.email || '').toLowerCase() === MASTER_ADMIN_EMAIL.toLowerCase();
         return `<tr>
-          <td class="p-3.5 font-bold">${u.email}</td>
-          <td class="p-3.5"><input type="text" id="editUserName_${idx}" value="${u.name}" class="edit-input w-full min-w-[140px] max-w-[190px]" /></td>
+          <td class="p-3.5 font-bold">${escHtml(u.email)}</td>
+          <td class="p-3.5"><input type="text" id="editUserName_${idx}" value="${escHtml(u.name)}" class="edit-input w-full min-w-[140px] max-w-[190px]" /></td>
           <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-[#eef0ff] text-[#5b54e6] font-bold">${u.role}</span></td>
           <td class="p-3.5">
             <div class="inline-flex items-center gap-1">
@@ -7473,10 +7656,16 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       const pwdErr = validatePasswordLength(newPin);
       if (pwdErr) { showToast(pwdErr, 'error'); return; }
 
-      const target = allowedUsers[idx]; target.name = newName; target.pin = newPin;
+      const target = allowedUsers[idx];
+      const oldPin = String(target.pin || '').trim();
       const em = String(target.email || '').toLowerCase();
-      if (saasRegistry.emailMap[em]) { saasRegistry.emailMap[em].name = newName; saasRegistry.emailMap[em].pin = newPin; }
-      if (saasRegistry.hotels[currentHotelId] && String(saasRegistry.hotels[currentHotelId].ownerEmail || '').toLowerCase() === em) { saasRegistry.hotels[currentHotelId].ownerName = newName; saasRegistry.hotels[currentHotelId].ownerPin = newPin; }
+      if (oldPin && oldPin !== newPin) {
+        await firebaseAuthChangeOtherUserPassword(em, oldPin, newPin);
+      }
+      const newPinHash = await hashPin(newPin);
+      target.name = newName; target.pin = newPin; target.pinHash = newPinHash;
+      if (saasRegistry.emailMap[em]) { saasRegistry.emailMap[em].name = newName; saasRegistry.emailMap[em].pinHash = newPinHash; delete saasRegistry.emailMap[em].pin; }
+      if (saasRegistry.hotels[currentHotelId] && String(saasRegistry.hotels[currentHotelId].ownerEmail || '').toLowerCase() === em) { saasRegistry.hotels[currentHotelId].ownerName = newName; saasRegistry.hotels[currentHotelId].ownerPinHash = newPinHash; }
       saveAllLocal();
       const saasP = { [`emailMap/${encodeEmailKey(em)}`]: saasRegistry.emailMap[em] };
       if (saasRegistry.hotels[currentHotelId] && String(saasRegistry.hotels[currentHotelId].ownerEmail || '').toLowerCase() === em) { saasP[`hotels/${safeFbKey(currentHotelId)}`] = saasRegistry.hotels[currentHotelId]; }
@@ -7493,9 +7682,10 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       if (saasRegistry.emailMap[email]) { showToast('Ushbu Gmail manzili tizimda allaqachon bor!', 'error'); return; }
 
       await firebaseAuthSignUp(email, pin, false);
-      const newUserObj = { email, name, role, pin, active: true, isOwner: false };
+      const pinHash = await hashPin(pin);
+      const newUserObj = { email, name, role, pin, pinHash, active: true, isOwner: false };
       allowedUsers.push(newUserObj);
-      saasRegistry.emailMap[email] = { hotelId: currentHotelId, name, role, pin, active: true, isOwner: false };
+      saasRegistry.emailMap[email] = { hotelId: currentHotelId, name, role, pinHash, active: true, isOwner: false };
       saveAllLocal(); renderAllowedUsers();
       await patchSaasRegistry({ [`emailMap/${encodeEmailKey(email)}`]: saasRegistry.emailMap[email] });
       const auPatch = {}; addCollectionPatchItem(auPatch, 'users', encodeEmailKey(email), newUserObj); await patchHotelCloud(auPatch);
@@ -8931,9 +9121,11 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
     const i18nObserver = new MutationObserver((mutations) => {
       if (isApplyingI18n || currentLang === 'uz' || isDragging || moveDragState || isResizingBooking) return;
       const promo = document.getElementById('appleLoginPromoPanel');
-      if (promo && mutations.every(m => promo.contains(m.target))) return;
+      const mBody = document.getElementById('matrixBody');
+      const hoverC = document.getElementById('bookingHoverCard');
+      if (mutations.every(m => (promo && promo.contains(m.target)) || (mBody && mBody.contains(m.target)) || (hoverC && hoverC.contains(m.target)))) return;
       clearTimeout(i18nObserverTimer);
-      i18nObserverTimer = setTimeout(() => applyLanguageToSubtree(document.body), 120);
+      i18nObserverTimer = setTimeout(() => applyLanguageToSubtree(document.body), 240);
     });
     function bootLoginShowcaseNow() {
       if (window._rhShowcaseBooted) return;
@@ -9069,8 +9261,8 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       box.innerHTML = matches.map(b => `
         <button type="button" onclick="closeGlobalSearch(); openGuestDrawer('${b.id}')" class="w-full px-3.5 py-2.5 text-left hover:bg-[#eef0ff] flex items-center justify-between gap-2 transition rounded-xl">
           <div class="min-w-0">
-            <div class="text-xs font-extrabold text-[#131b3a] truncate">№ ${b.room} • ${b.guestName}</div>
-            <div class="text-[11px] text-slate-500 truncate">${b.checkIn} → ${b.checkOut} ${b.phone ? '• ' + b.phone : ''}</div>
+            <div class="text-xs font-extrabold text-[#131b3a] truncate">№ ${escHtml(b.room)} • ${escHtml(b.guestName)}</div>
+            <div class="text-[11px] text-slate-500 truncate">${escHtml(b.checkIn)} → ${escHtml(b.checkOut)} ${b.phone ? '• ' + escHtml(b.phone) : ''}</div>
           </div>
           <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold ${b.status === 'Band' ? 'bg-emerald-100 text-emerald-700' : (b.status === 'Bron' ? 'bg-indigo-100 text-[#5b54e6]' : 'bg-slate-200 text-slate-600')}">${b.status}</span>
         </button>
@@ -9177,8 +9369,8 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
           card.innerHTML = `
             <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
               <div class="min-w-0">
-                <div class="text-xs font-extrabold text-white truncate">${b.guestName || 'Mehmon'}</div>
-                <div class="text-[10.5px] text-indigo-200/80 font-semibold">Xona № ${b.room} • ${n} tun ${b.phone ? '• ' + b.phone : ''}</div>
+                <div class="text-xs font-extrabold text-white truncate">${escHtml(b.guestName || 'Mehmon')}</div>
+                <div class="text-[10.5px] text-indigo-200/80 font-semibold">Xona № ${escHtml(b.room)} • ${n} tun ${b.phone ? '• ' + escHtml(b.phone) : ''}</div>
               </div>
               <span class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold shrink-0 ${statusPillCls}">${isLate ? '⏰ Kech chiqish' : b.status}</span>
             </div>
