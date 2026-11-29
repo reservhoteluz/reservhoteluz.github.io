@@ -3212,7 +3212,8 @@
         if (syncTextEl) syncTextEl.textContent = 'Bulutli tizim: Faol ✓';
         if (showAlert) showToast('O‘zgarishlar bulutga saqlandi!', 'success');
       } catch (err) {
-        if (syncTextEl) syncTextEl.textContent = 'Bulutli tizim: Saqlash xatosi';
+        try { localStorage.setItem(storageKey('pending_offline_sync'), '1'); } catch (e) {}
+        if (syncTextEl) syncTextEl.textContent = 'Bulutli tizim: Oflayn saqlandi';
       } finally {
         isPushingNow = false;
       }
@@ -3515,6 +3516,10 @@
 
     async function syncFromCloud(showAlert = false) {
       if (isSyncingNow || isPushingNow) return;
+      if (!showAlert && localStorage.getItem(storageKey('pending_offline_sync')) === '1') {
+        if (navigator.onLine) pushAllToCloud(false);
+        return;
+      }
       if (!showAlert && (Date.now() - lastLocalWriteAt) < 5000) return;
       isSyncingNow = true;
       const syncTextEl = document.getElementById('syncText');
@@ -3635,10 +3640,12 @@
         lastLocalWriteAt = Date.now();
         window._rhLastCloudStamp = payload.updatedAt;
         window._rhLastCloudHotel = currentHotelId;
+        try { localStorage.removeItem(storageKey('pending_offline_sync')); } catch (e) {}
         if (syncTextEl) syncTextEl.textContent = 'Bulutli tizim: Faol ✓';
         if (showAlert) showToast('Ma’lumotlar bulutga saqlandi!', 'success');
       } catch (err) {
-        if (syncTextEl) syncTextEl.textContent = 'Bulutli tizim: Saqlash xatosi';
+        try { localStorage.setItem(storageKey('pending_offline_sync'), '1'); } catch (e) {}
+        if (syncTextEl) syncTextEl.textContent = 'Bulutli tizim: Oflayn saqlandi';
       } finally {
         isPushingNow = false;
       }
@@ -4711,7 +4718,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       }
     }
     function isRoomCheckedInToday(roomId) { const t = toIsoDate(new Date()); return bookings.some(b => b.room === roomId && b.status === 'Band' && b.checkIn <= t && b.checkOut > t); }
-    function isRoomBookedOrCheckedIn(roomId) { const t = toIsoDate(new Date()); return bookings.some(b => b.room === roomId && (b.status === 'Band' || b.status === 'Bron') && toIsoDate(b.checkOut) > t); }
+    function isRoomBookedOrCheckedIn(roomId) { const t = toIsoDate(new Date()); return bookings.some(b => b.room === roomId && (b.status === 'Band' || b.status === 'Bron') && toIsoDate(b.checkIn) <= t && toIsoDate(b.checkOut) > t); }
     function isRoomOutOfOrderToday(roomId) { const t = toIsoDate(new Date()); return bookings.some(b => b.room === roomId && b.status === "Ta'mirda" && b.checkIn <= t && b.checkOut > t); }
     function getEffectiveRoomStatus(r) {
       if (isRoomOutOfOrderToday(r.id)) return "Ta'mirda";
@@ -6014,7 +6021,14 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       document.getElementById('newRoomId').value = '';
     }
     async function deleteRoomItem(idx) {
-      const target = rooms[idx]; if (!target || !(await rhConfirm(`№ ${target.id} xonasini o‘chirmoqchimisiz?`, { danger: true }))) return;
+      const target = rooms[idx];
+      if (!target) return;
+      const activeRoomBks = bookings.filter(b => b && b.room === target.id && (b.status === 'Band' || b.status === 'Bron'));
+      if (activeRoomBks.length > 0) {
+        showToast(`⛔ № ${target.id} xonasida ${activeRoomBks.length} ta faol bron/mehmon bor! Avval ularni boshqa xonaga ko‘chiring yoki yoping.`, 'error', 4500);
+        return;
+      }
+      if (!(await rhConfirm(`№ ${target.id} xonasini o‘chirmoqchimisiz?`, { danger: true }))) return;
       rooms.splice(idx, 1); saveAllLocal(); populateRoomSelect(); refreshAllViews(true);
       const delRmPatch = {}; addCollectionDeleteItem(delRmPatch, 'rooms', target.id); patchHotelCloud(delRmPatch);
     }
@@ -6801,8 +6815,23 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
         }
       }
       addCollectionPatchItem(bkPatch, 'bookings', payload.id, payload);
+      const oldRoomId = existing && existing.room ? existing.room : null;
+      if (oldRoomId && oldRoomId !== room) {
+        const oldRObj = rooms.find(x => x.id === oldRoomId);
+        if (oldRObj && !isRoomCheckedInToday(oldRoomId) && !isRoomBookedOrCheckedIn(oldRoomId) && oldRObj.clean === 'Band') {
+          oldRObj.clean = 'Toza';
+          oldRObj.manualStatus = false;
+          addCollectionPatchItem(bkPatch, 'rooms', oldRObj.id, oldRObj);
+        }
+      }
       const rObj = rooms.find(x => x.id === room);
-      if (rObj) { rObj.manualStatus = false; if (status === 'Chiqdi') rObj.clean = 'Tozalash kerak'; else if (status === 'Band' || status === 'Bron' || isRoomBookedOrCheckedIn(room)) rObj.clean = 'Band'; else if (rObj.clean === 'Band') rObj.clean = 'Toza'; addCollectionPatchItem(bkPatch, 'rooms', rObj.id, rObj); }
+      if (rObj) {
+        rObj.manualStatus = false;
+        if (status === 'Chiqdi') rObj.clean = 'Tozalash kerak';
+        else if (isRoomCheckedInToday(room) || isRoomBookedOrCheckedIn(room)) rObj.clean = 'Band';
+        else if (rObj.clean === 'Band') rObj.clean = 'Toza';
+        addCollectionPatchItem(bkPatch, 'rooms', rObj.id, rObj);
+      }
       saveAllLocal(); closeBookingModal(); refreshAllViews(false); patchHotelCloud(bkPatch);
     }
 
@@ -6894,16 +6923,48 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       const b = bookings.find(x => x.id === activeDrawerBookingId); if (!b) return;
       if ((b.status === 'Chiqdi' || b.status === 'Bekor qilingan') && !isHotelChiefAdmin()) { showToast('🔒 Yopilgan bron holatini faqat bosh administrator o‘zgartira oladi!', 'error'); return; }
       const r = rooms.find(x => x.id === b.room);
-      if (newStatus === 'Band' && r && getEffectiveRoomStatus(r) === 'Tozalash kerak') {
-        const choice = await confirmDirtyRoomPlacement(r, 'Check-in qilish');
-        if (choice === 'cancel') return;
-        if (choice === 'clean_and_continue') {
-          r.clean = 'Toza';
-          r.manualStatus = false;
-        }
-      }
       const nowDate = toIsoDate(new Date());
       const nowTime = getCurrentTimeStr();
+
+      // 1. Check-out dan oldin to'lanmagan qarz bo'lsa ogohlantiramiz
+      if (newStatus === 'Chiqdi') {
+        const unpaid = getBookingUnpaidAmount(b);
+        if (unpaid > 0) {
+          const okOut = await rhConfirm(
+            `⚠️ Diqqat! ${b.guestName || 'Mehmon'} (№ ${b.room}) hisobida ${formatMoney(unpaid)} to‘lanmagan qarz bor!
+
+Baribir Check-out qilmoqchimisiz?`,
+            { title: 'To‘lanmagan qarz mavjud', okText: '🏁 Baribir Check-out qilish', cancelText: 'Bekor qilish', danger: true }
+          );
+          if (!okOut) return;
+        }
+      }
+
+      // 2. Muddatidan oldin Check-in qilganda bugun xona band emasligini tekshiramiz
+      if (newStatus === 'Band') {
+        const cInOrig = toIsoDate(b.checkIn);
+        let targetIn = cInOrig || nowDate;
+        let targetOut = toIsoDate(b.checkOut) || addDays(targetIn, 1);
+        if (!cInOrig || cInOrig > nowDate) {
+          const origNights = Math.max(1, Number(b.nights) || diffNights(b.checkIn, b.checkOut));
+          targetIn = nowDate;
+          if (targetOut <= nowDate) targetOut = addDays(nowDate, origNights);
+        }
+        const conflict = checkOverbooking(b.room, targetIn, targetOut, b.id, nowTime, b.checkOutTime || '12:00');
+        if (conflict) {
+          showToast(`⛔ Xona band! № ${b.room} xonasi ${conflict.checkIn} — ${conflict.checkOut} sanalarida band (${conflict.guestName || 'Boshqa mehmon'}).`, 'error', 4500);
+          return;
+        }
+        if (r && getEffectiveRoomStatus(r) === 'Tozalash kerak') {
+          const choice = await confirmDirtyRoomPlacement(r, 'Check-in qilish');
+          if (choice === 'cancel') return;
+          if (choice === 'clean_and_continue') {
+            r.clean = 'Toza';
+            r.manualStatus = false;
+          }
+        }
+      }
+
       b.status = newStatus;
       if (newStatus === 'Band') {
         const cIn = toIsoDate(b.checkIn);
@@ -6911,6 +6972,9 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
           const origNights = Math.max(1, Number(b.nights) || diffNights(b.checkIn, b.checkOut));
           b.checkIn = nowDate;
           if (toIsoDate(b.checkOut) <= nowDate) b.checkOut = addDays(nowDate, origNights);
+          const newNights = diffNights(b.checkIn, b.checkOut);
+          b.nights = newNights;
+          b.total = (newNights * (Number(b.rate) || 0)) + (Number(b.extra) || 0);
         }
         b.checkInTime = nowTime;
         if (r) { r.clean = 'Band'; r.manualStatus = false; }
@@ -6942,13 +7006,15 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       } else {
         recordAuditAction('Holat o‘zgartirildi', `№ ${b.room} • ${b.guestName || 'Mehmon'} → ${newStatus}`);
       }
+      const stPatch = {};
+      updateAutoDailyEntriesForBooking(b, stPatch, false);
       lastLocalWriteAt = Date.now();
       saveAllLocal(); openGuestDrawer(b.id); refreshAllViews(false);
       ['drawerPaid', 'drawerDebt'].forEach(elId => {
         const el = document.getElementById(elId);
         if (el) { el.classList.remove('pay-flash-green'); void el.offsetWidth; el.classList.add('pay-flash-green'); }
       });
-      const stPatch = {}; addCollectionPatchItem(stPatch, 'bookings', b.id, b); if (r) addCollectionPatchItem(stPatch, 'rooms', r.id, r); patchHotelCloud(stPatch);
+      addCollectionPatchItem(stPatch, 'bookings', b.id, b); if (r) addCollectionPatchItem(stPatch, 'rooms', r.id, r); patchHotelCloud(stPatch);
     }
     function applyQuickPayment() {
       const b = bookings.find(x => x.id === activeDrawerBookingId); if (!b) return;
@@ -9295,9 +9361,14 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
         } else {
           banner.classList.add('hidden');
           if (justReconnected && typeof showToast === 'function') {
-            showToast('✅ Internet tiklandi — bulut bilan sinxronlanmoqda ✓', 'success', 3200);
-            if (typeof currentUser !== 'undefined' && currentUser && typeof syncFromCloud === 'function') {
-              syncFromCloud(false);
+            const hasPendingOffline = typeof storageKey === 'function' && localStorage.getItem(storageKey('pending_offline_sync')) === '1';
+            showToast(hasPendingOffline ? '✅ Internet tiklandi — oflayn yozuvlar bulutga yuklanmoqda ✓' : '✅ Internet tiklandi — bulut bilan sinxronlanmoqda ✓', 'success', 3400);
+            if (typeof currentUser !== 'undefined' && currentUser) {
+              if (hasPendingOffline && typeof pushAllToCloud === 'function') {
+                pushAllToCloud(false);
+              } else if (typeof syncFromCloud === 'function') {
+                syncFromCloud(false);
+              }
             }
           }
         }
