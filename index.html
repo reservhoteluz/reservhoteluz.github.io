@@ -7192,72 +7192,48 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
 
     function countOverlapNights(bIn, bOut, rangeFrom, rangeTo) {
       if (!bIn || !bOut || !rangeFrom || !rangeTo) return 0;
+      const effOut = bOut <= bIn ? addDays(bIn, 1) : bOut;
       const rangeEndExcl = addDays(rangeTo, 1);
       const start = bIn > rangeFrom ? bIn : rangeFrom;
-      const end = bOut < rangeEndExcl ? bOut : rangeEndExcl;
+      const end = effOut < rangeEndExcl ? effOut : rangeEndExcl;
       if (end <= start) return 0;
       return Math.max(0, Math.round((new Date(end + 'T00:00:00') - new Date(start + 'T00:00:00')) / 86400000));
     }
 
     function renderFinance() {
       const from = document.getElementById('finFrom').value, to = document.getElementById('finTo').value;
-      const hasRange = Boolean(from && to && to >= from);
-      const list = bookings.filter(b => {
-        if (!isValidBookingRecord(b) || b.status === 'Bekor qilingan' || b.status === "Ta'mirda") return false;
-        const cIn = toIsoDate(b.checkIn);
-        const cOut = toIsoDate(b.checkOut);
-        if (hasRange) return countOverlapNights(cIn, cOut, from, to) > 0;
-        return (!from || cIn >= from) && (!to || cIn <= to);
-      });
+      const list = bookings.filter(b => isValidBookingRecord(b) && b.status !== 'Bekor qilingan' && b.status !== "Ta'mirda" && (!from || toIsoDate(b.checkIn) >= from) && (!to || toIsoDate(b.checkIn) <= to));
       let expected = 0, paid = 0, debt = 0, debtCount = 0, nights = 0, roomOnlyRevenue = 0;
       const byPay = {}, bySrc = {}, byDayPaid = {}, byDayExp = {};
 
       list.forEach(b => {
         const cIn = toIsoDate(b.checkIn);
-        const cOut = toIsoDate(b.checkOut);
-        const fullNights = Math.max(1, Number(b.nights) || diffNights(cIn, cOut));
-        const ovNights = hasRange ? countOverlapNights(cIn, cOut, from, to) : fullNights;
-        const ratio = ovNights / fullNights;
-
-        const rRevFull = fullNights * (Number(b.rate) || 0);
-        const tFull = Number(b.total) || (rRevFull + (Number(b.extra) || 0));
+        const n = Math.max(1, Number(b.nights) || diffNights(cIn, toIsoDate(b.checkOut)));
+        const rRev = n * (Number(b.rate) || 0);
+        const t = Number(b.total) || (rRev + (Number(b.extra) || 0));
         const pList = getBookingPayments(b);
-        const pFull = pList.length ? pList.reduce((s, x) => s + Number(x.amount || 0), 0) : (Number(b.paid) || 0);
+        const p = pList.length ? pList.reduce((s, x) => s + Number(x.amount || 0), 0) : (Number(b.paid) || 0);
 
-        const tShare = Math.round(tFull * ratio);
-        const pShare = Math.round(pFull * ratio);
-        const rRevShare = Math.round((rRevFull > 0 ? rRevFull : tFull) * ratio);
-
-        expected += tShare;
-        roomOnlyRevenue += rRevShare;
-        paid += pShare;
-        nights += ovNights;
+        expected += t;
+        roomOnlyRevenue += (rRev > 0 ? rRev : t);
+        paid += p;
+        nights += n;
         if (isBookingInDebt(b)) {
-          debt += Math.round(Math.max(0, tFull - pFull) * ratio);
+          debt += Math.max(0, t - p);
           debtCount++;
         }
 
-        // Kunlik dinamika: daromadni aynan oraliqqa tushgan kunlarga teng taqsimlaymiz
-        const effStart = (hasRange && cIn < from) ? from : cIn;
-        const perNightExp = Math.round(tShare / Math.max(1, ovNights));
-        const perNightPaid = Math.round(pShare / Math.max(1, ovNights));
-        for (let k = 0; k < ovNights; k++) {
-          const dKey = addDays(effStart, k);
-          byDayExp[dKey] = (byDayExp[dKey] || 0) + perNightExp;
-          byDayPaid[dKey] = (byDayPaid[dKey] || 0) + perNightPaid;
-        }
+        byDayExp[cIn] = (byDayExp[cIn] || 0) + t;
+        byDayPaid[cIn] = (byDayPaid[cIn] || 0) + p;
 
         if (pList.length) {
-          pList.forEach(item => {
-            const amtShare = Math.round((Number(item.amount) || 0) * ratio);
-            if (amtShare > 0) byPay[item.method] = (byPay[item.method] || 0) + amtShare;
-          });
-        } else if (pShare > 0) {
+          pList.forEach(item => { byPay[item.method] = (byPay[item.method] || 0) + Number(item.amount || 0); });
+        } else if (p > 0) {
           const pt = b.payType || 'Naqd pul';
-          byPay[pt] = (byPay[pt] || 0) + pShare;
+          byPay[pt] = (byPay[pt] || 0) + p;
         }
         const sr = b.source || "To'g'ridan-to'g'ri";
-        bySrc[sr] = (bySrc[sr] || 0) + tShare;
+        bySrc[sr] = (bySrc[sr] || 0) + t;
       });
 
       animateCounter(document.getElementById('finTotalExpected'), expected, ' so‘m');
