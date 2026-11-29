@@ -662,7 +662,7 @@
 
     /* ==================== CINEMATIC INTERACTIVE LOGIN SHOWCASE (EXACT PORT) ==================== */
     .stage-bg {
-      background: linear-gradient(155deg, #060918 0%, #0d1330 52%, #131b3a 100%);
+      background: linear-gradient(160deg, #0f162e 0%, #131b3a 100%);
       position: relative;
       isolation: isolate;
     }
@@ -697,43 +697,17 @@
     }
     .beam-shell {
       position: relative;
-      border-radius: 22px;
-      padding: 1.5px;
-      background: linear-gradient(135deg, rgba(129, 140, 248, 0.45), rgba(16, 185, 129, 0.28), rgba(91, 84, 230, 0.45));
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(15, 22, 46, 0.72);
       overflow: hidden;
-      transform-style: preserve-3d;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-      box-shadow:
-        0 28px 65px -16px rgba(2, 4, 15, 0.88),
-        0 0 40px -12px rgba(91, 84, 230, 0.35);
-      will-change: transform;
-    }
-    .beam-shell::before {
-      content: '';
-      position: absolute;
-      inset: -120%;
-      background: conic-gradient(
-        from 0deg,
-        transparent 0deg,
-        transparent 220deg,
-        rgba(91, 84, 230, 0.45) 265deg,
-        #818cf8 305deg,
-        #10b981 335deg,
-        #f59e0b 350deg,
-        transparent 360deg
-      );
-      animation: spinBeam 5.5s linear infinite;
-      z-index: 0;
-    }
-    @keyframes spinBeam {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+      box-shadow: 0 14px 36px -14px rgba(2, 4, 15, 0.55);
     }
     .beam-inner {
       position: relative;
       z-index: 1;
-      border-radius: 20.5px;
-      background: linear-gradient(160deg, #0d1330 0%, #070b1c 100%);
+      border-radius: 15px;
+      background: transparent;
     }
     @keyframes tabProgressRun {
       0% { width: 0%; }
@@ -800,10 +774,9 @@
       transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .stage-tab-btn.active {
-      background: rgba(91, 84, 230, 0.24);
-      border-color: rgba(129, 140, 248, 0.55);
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.24);
       color: #ffffff;
-      box-shadow: 0 6px 18px -6px rgba(91, 84, 230, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
 
     
@@ -1302,198 +1275,183 @@
   </div>
 
   <!-- ==================== 1. YOPIQ KIRISH EKRANI (INSTAGRAM USLUBIDA) ==================== -->
-  <div id="loginScreen" class="fixed inset-0 z-50 bg-gradient-to-br from-[#090d22] via-[#131b3a] to-[#1b2554] flex items-center justify-center p-4 overflow-y-auto">
-    <div class="w-full max-w-[1160px] grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden border border-indigo-400/25 shadow-[0_32px_90px_-18px_rgba(0,0,0,0.85)] bg-white my-2 lg:my-auto">
-      <!-- CHAP TOMON: CINEMATIC INTERACTIVE VALUE STAGE -->
-      <section id="appleLoginPromoPanel" onpointermove="handleShowcasePointerMove(event)" onpointerleave="handleShowcasePointerLeave()" class="flex lg:col-span-6 stage-bg p-4 sm:p-6 xl:p-7 text-white flex-col justify-between gap-3.5 sm:gap-4 overflow-hidden select-none">
-        <!-- Ambient Visual Layers -->
-        <div class="dot-grid absolute inset-0 pointer-events-none z-0"></div>
-        <div class="aurora-orb-a absolute -top-28 -left-24 w-80 h-80 rounded-full bg-[#5b54e6]/30 blur-[85px] pointer-events-none z-0"></div>
-        <div class="aurora-orb-b absolute -bottom-28 -right-24 w-80 h-80 rounded-full bg-emerald-500/20 blur-[90px] pointer-events-none z-0"></div>
-        <div id="mouseSpotlight" class="mouse-spotlight absolute inset-0 pointer-events-none z-0"></div>
+  <div id="loginScreen" class="fixed inset-0 z-50 bg-[#0b1024] flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="w-full max-w-[1080px] grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden border border-white/10 shadow-[0_24px_64px_-16px_rgba(0,0,0,0.65)] bg-white my-2 lg:my-auto">
 
-        <!-- 1. TOP BAR: Status Pill & 3-Language Apple Segmented Switcher -->
-        <div class="relative z-10 flex flex-wrap items-center justify-between gap-2.5">
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.06] border border-white/15 backdrop-blur-md text-[11px] font-semibold text-indigo-100">
-            <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-            </span>
-            <span id="txtTopBadge">Cloud PMS • 24/7 Real-time</span>
+      <!-- CHAP TOMON (MOBILDA PASTDA): SODDA VA TINIQ TAQDIMOT -->
+      <section id="appleLoginPromoPanel" class="order-2 lg:order-1 flex lg:col-span-6 stage-bg p-5 sm:p-7 text-white flex-col justify-between gap-5 overflow-hidden select-none">
+        <!-- 1. TOP BAR: Status & Language Switcher (Desktop) -->
+        <div class="relative z-10 flex items-center justify-between gap-2">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-semibold text-slate-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span id="txtTopBadge">Cloud PMS • 24/7</span>
           </div>
 
-          <div class="lang-seg-wrap inline-flex items-center gap-0.5 p-1 rounded-xl text-[11px] font-bold">
-            <button type="button" onclick="setAppLanguage('uz')" data-lang-btn="uz" class="lang-btn px-2.5 py-1 rounded-lg transition">O‘zbek</button>
-            <button type="button" onclick="setAppLanguage('ru')" data-lang-btn="ru" class="lang-btn px-2.5 py-1 rounded-lg transition">Русский</button>
-            <button type="button" onclick="setAppLanguage('en')" data-lang-btn="en" class="lang-btn px-2.5 py-1 rounded-lg transition">English</button>
+          <div class="hidden lg:inline-flex lang-seg-wrap items-center gap-0.5 p-1 rounded-lg text-[11px] font-semibold">
+            <button type="button" onclick="setAppLanguage('uz')" data-lang-btn="uz" class="lang-btn px-2.5 py-1 rounded-md transition">O‘zbek</button>
+            <button type="button" onclick="setAppLanguage('ru')" data-lang-btn="ru" class="lang-btn px-2.5 py-1 rounded-md transition">Русский</button>
+            <button type="button" onclick="setAppLanguage('en')" data-lang-btn="en" class="lang-btn px-2.5 py-1 rounded-md transition">English</button>
           </div>
         </div>
 
-        <!-- 2. PERSUASIVE ROI HEADLINE -->
-        <div class="relative z-10 space-y-1.5">
-          <h2 id="txtHeadline" class="text-[22px] xl:text-[26px] font-extrabold leading-[1.16] tracking-tight text-white">
-            Mehmonxonangiz foydasini himoya qiling — <span class="bg-gradient-to-r from-indigo-300 via-violet-200 to-emerald-300 bg-clip-text text-transparent">har bir so‘m va xona kaftingizda</span>
+        <!-- 2. HEADLINE -->
+        <div class="relative z-10 space-y-2">
+          <h2 id="txtHeadline" class="text-xl sm:text-2xl font-bold leading-snug tracking-tight text-white">
+            Mehmonxonangiz foydasini himoya qiling — <span class="text-indigo-300">har bir so‘m va xona nazoratda</span>
           </h2>
-          <p id="txtSubheadline" class="text-[12px] text-indigo-100/75 leading-relaxed">
-            Daftarsiz, xatosiz va yashirin xarajatsiz boshqaruv. Yangi bron, smena kassasi va xodimlar faoliyatini dunyoning istalgan nuqtasidan jonli kuzating.
+          <p id="txtSubheadline" class="text-xs text-slate-300/85 leading-relaxed">
+            Daftarsiz va xatosiz boshqaruv. Bronlar, smena kassasi va xodimlar faoliyatini istalgan joydan kuzating.
           </p>
         </div>
 
-        <!-- 3. 3D-TILT INTERACTIVE SHOWCASE STAGE (WITH CONIC BORDER BEAM) -->
+        <!-- 3. INTERACTIVE SHOWCASE (CLEAN, NO NEON/TILT) -->
         <div class="relative z-10 space-y-2.5" onmouseenter="pauseShowcaseCycle(true)" onmouseleave="pauseShowcaseCycle(false)">
           <div id="stageTabsRow" class="flex sm:grid sm:grid-cols-5 gap-1.5 overflow-x-auto pb-1 sm:pb-0"></div>
 
-          <div class="tilt-wrapper">
-            <div id="tiltCard" class="beam-shell">
-              <div class="beam-inner p-4 min-h-[268px] flex flex-col justify-between gap-3"><div class="fhd-light-sweep"></div>
-                <div id="stageDynamicBody" class="flex-1 flex flex-col justify-between gap-2.5"></div>
-                <div class="pt-1">
-                  <div class="w-full h-1 rounded-full bg-white/10 overflow-hidden">
-                    <div id="cycleProgress" class="tab-progress-bar h-full rounded-full bg-gradient-to-r from-[#5b54e6] via-[#818cf8] to-emerald-400"></div>
-                  </div>
+          <div id="tiltCard" class="beam-shell">
+            <div class="beam-inner p-4 min-h-[248px] flex flex-col justify-between gap-3">
+              <div id="stageDynamicBody" class="flex-1 flex flex-col justify-between gap-2.5"></div>
+              <div class="pt-1">
+                <div class="w-full h-0.5 rounded-full bg-white/10 overflow-hidden">
+                  <div id="cycleProgress" class="tab-progress-bar h-full rounded-full bg-indigo-400"></div>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- 4. BOTTOM TRUST & CONVERSION STRIP -->
-        <div id="trustStrip" class="relative z-10 pt-2.5 border-t border-white/10 grid grid-cols-3 gap-1.5 sm:gap-2 text-[9.5px] sm:text-[10.5px] font-bold"></div>
-        <button type="button" onclick="document.getElementById('loginFormCard')?.scrollIntoView({behavior:'smooth'})" class="lg:hidden relative z-10 w-full py-2.5 rounded-xl bg-gradient-to-r from-[#5b54e6] to-indigo-500 text-white text-xs font-extrabold shadow-lg flex items-center justify-center gap-1.5 active:scale-[0.98] transition">
-          <span>🔑 Tizimga kirish / 7 kun bepul Demo</span><span>↓</span>
-        </button>
+        <!-- 4. BOTTOM TRUST STRIP -->
+        <div id="trustStrip" class="relative z-10 pt-3 border-t border-white/10 grid grid-cols-3 gap-2 text-[10.5px] font-semibold"></div>
       </section>
 
-      <!-- O'NG TOMON: KIRISH / RO'YXATDAN O'TISH KARTASI -->
-      <div id="loginFormCard" class="lg:col-span-6 bg-white w-full overflow-hidden flex flex-col justify-between">
-      <div class="bg-gradient-to-r from-[#090d22] via-[#131b3a] to-[#1b2554] p-7 text-center text-white flex flex-col items-center relative">
-        <svg class="rh-logo-svg w-16 h-16 mb-3" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M26 16 H67 C89 16 101 29 101 47 C101 61 93 71 80 76 L71 63 C80 60 85 55 85 47 C85 37 78 30 66 30 H42 V58 H26 V16 Z" fill="#5b54e6"/>
-          <g class="rh-part-building">
-            <rect x="44" y="34" width="18" height="26" fill="#131b3a"/>
-            <rect class="rh-win-1" x="47" y="37" width="4" height="4" rx="0.6" fill="#ffffff"/>
-            <rect class="rh-win-2" x="54" y="37" width="4" height="4" rx="0.6" fill="#ffffff"/>
-            <rect class="rh-win-3" x="47" y="44" width="4" height="4" rx="0.6" fill="#ffffff"/>
-            <rect class="rh-win-1" x="54" y="44" width="4" height="4" rx="0.6" fill="#ffffff"/>
-            <rect class="rh-win-2" x="47" y="51" width="4" height="4" rx="0.6" fill="#ffffff"/>
-            <rect class="rh-win-3" x="54" y="51" width="4" height="4" rx="0.6" fill="#ffffff"/>
-            <polygon points="65,34 78,40 78,60 65,60" fill="#ffffff"/>
-          </g>
-          <polygon class="rh-part-leg" points="73,74 86,70 103,104 86,104" fill="#ffffff"/>
-          <g class="rh-part-cal">
-            <rect x="26" y="64" width="45" height="40" rx="3" fill="#5b54e6"/>
-            <rect x="35" y="59" width="5" height="10" rx="2.5" fill="#131b3a"/>
-            <rect x="57" y="59" width="5" height="10" rx="2.5" fill="#131b3a"/>
-            <rect x="31" y="73" width="35" height="26" rx="1.5" fill="#131b3a"/>
-            <rect x="34" y="76" width="5" height="5" rx="0.7" fill="#5b54e6"/>
-            <rect class="rh-win-1" x="42" y="76" width="5" height="5" rx="0.7" fill="#ffffff"/>
-            <rect class="rh-win-2" x="50" y="76" width="5" height="5" rx="0.7" fill="#ffffff"/>
-            <rect class="rh-win-3" x="58" y="76" width="5" height="5" rx="0.7" fill="#ffffff"/>
-            <rect class="rh-win-2" x="34" y="83.5" width="5" height="5" rx="0.7" fill="#ffffff"/>
-            <rect class="rh-win-3" x="42" y="83.5" width="5" height="5" rx="0.7" fill="#ffffff"/>
-            <rect class="rh-win-1" x="50" y="83.5" width="5" height="5" rx="0.7" fill="#ffffff"/>
-            <rect class="rh-win-2" x="58" y="83.5" width="5" height="5" rx="0.7" fill="#ffffff"/>
-            <rect class="rh-win-3" x="34" y="91" width="5" height="5" rx="0.7" fill="#ffffff"/>
-            <rect class="rh-win-1" x="42" y="91" width="5" height="5" rx="0.7" fill="#ffffff"/>
-            <rect class="rh-win-2" x="50" y="91" width="5" height="5" rx="0.7" fill="#ffffff"/>
-          </g>
-        </svg>
-        <h1 class="text-2xl font-extrabold tracking-tight"><span class="text-white">Reserv</span><span class="text-indigo-300 font-medium">Hotel</span></h1>
-        <p class="text-xs text-indigo-200 mt-1">Har bir mehmonxona uchun alohida yopiq bulutli tizim</p>
-      </div>
-      <div class="p-5 sm:p-6 space-y-4 bg-gradient-to-b from-white to-[#f6f7ff] lg:max-h-[82vh] lg:overflow-y-auto">
-        <!-- Kirish / 7 kunlik Bepul Ro'yxatdan o'tish almashtirgich -->
-        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#eef0ff] border border-[#d8defa] text-xs font-bold">
-          <button type="button" id="authTabLoginBtn" onclick="switchAuthMode('login')" class="py-2 px-3 rounded-lg bg-[#5b54e6] text-white shadow-xs transition">
-            🔑 Tizimga kirish
-          </button>
-          <button type="button" id="authTabRegisterBtn" onclick="switchAuthMode('register')" class="py-2 px-3 rounded-lg text-[#131b3a] hover:bg-white/70 transition">
-            🎁 7 kun bepul sinash
-          </button>
-        </div>
-
-        <!-- 1. KIRISH FORMASI -->
-        <div id="authLoginForm" class="space-y-3.5">
-          <div>
-            <label class="block text-xs font-semibold text-[#131b3a] mb-1.5">Gmail manzilingiz</label>
-            <input type="email" id="loginEmail" autocomplete="off" placeholder="admin@gmail.com"
-              onkeydown="if(event.key==='Enter') handleLogin()"
-              class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#5b54e6]" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-[#131b3a] mb-1.5">Kirish kodi (kamida 6 belgi)</label>
-            <input type="password" id="loginPin" minlength="6" autocomplete="new-password" placeholder="••••••"
-              onkeydown="if(event.key==='Enter') handleLogin()"
-              class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#5b54e6]" />
-          </div>
-          <div id="loginError" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 p-3 rounded-lg"></div>
-          <button type="button" id="loginBtn" onclick="handleLogin()" class="w-full py-2.5 bg-[#5b54e6] hover:bg-[#4942d4] text-white font-semibold rounded-xl shadow-md transition text-sm">
-            Tizimga kirish →
-          </button>
-          <div class="text-center pt-1">
-            <button type="button" onclick="switchAuthMode('register')" class="text-xs font-bold text-[#5b54e6] hover:underline">
-              Yangi mehmonxonamisiz? 7 kunlik bepul Demo ochish →
-            </button>
-          </div>
-        </div>
-
-        <!-- 2. O'ZI MUSTAQIL 7 KUNLIK BEPUL DEMO OCHISH FORMASI -->
-        <form id="authRegisterForm" onsubmit="handleSelfRegisterDemo(event)" class="hidden space-y-3">
-          <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11.5px] font-semibold flex items-center gap-2">
-            <span>🎁</span>
-            <span>Hech qanday kutishsiz — hoziroq o‘z mehmonxonangiz uchun <b>7 kunlik bepul</b> tizim oching!</span>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-[#131b3a] mb-1">Mehmonxona yoki Xostel nomi *</label>
-            <input type="text" id="regHotelName" required placeholder="Masalan: Registon Boutique Hotel"
-              class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs font-bold bg-white focus:outline-none focus:ring-2 focus:ring-[#5b54e6]" />
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-xs font-semibold text-[#131b3a] mb-1">Ismingiz (Rahbar) *</label>
-              <input type="text" id="regOwnerName" required placeholder="Alisher Karimov"
-                class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#5b54e6]" />
+      <!-- O'NG TOMON (MOBILDA ENG TEPADA): TOZA KIRISH KARTASI -->
+      <div id="loginFormCard" class="order-1 lg:order-2 lg:col-span-6 bg-white w-full overflow-hidden flex flex-col justify-between">
+        <!-- Minimalist Brand Header -->
+        <div class="px-5 sm:px-7 pt-6 pb-4 border-b border-slate-100 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-[#131b3a] p-1.5 flex items-center justify-center shrink-0 shadow-xs">
+              <svg class="w-full h-full" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M26 16 H67 C89 16 101 29 101 47 C101 61 93 71 80 76 L71 63 C80 60 85 55 85 47 C85 37 78 30 66 30 H42 V58 H26 V16 Z" fill="#5b54e6"/>
+                <rect x="44" y="34" width="18" height="26" fill="#131b3a"/>
+                <rect x="47" y="37" width="4" height="4" fill="#fff"/><rect x="54" y="37" width="4" height="4" fill="#fff"/>
+                <rect x="47" y="44" width="4" height="4" fill="#fff"/><rect x="54" y="44" width="4" height="4" fill="#fff"/>
+                <rect x="47" y="51" width="4" height="4" fill="#fff"/><rect x="54" y="51" width="4" height="4" fill="#fff"/>
+                <polygon points="65,34 78,40 78,60 65,60" fill="#ffffff"/>
+                <polygon points="73,74 86,70 103,104 86,104" fill="#ffffff"/>
+                <rect x="26" y="64" width="45" height="40" rx="3" fill="#5b54e6"/>
+                <rect x="31" y="73" width="35" height="26" rx="1.5" fill="#131b3a"/>
+                <rect x="34" y="76" width="5" height="5" fill="#5b54e6"/><rect x="42" y="76" width="5" height="5" fill="#fff"/><rect x="50" y="76" width="5" height="5" fill="#fff"/><rect x="58" y="76" width="5" height="5" fill="#fff"/>
+                <rect x="34" y="83.5" width="5" height="5" fill="#fff"/><rect x="42" y="83.5" width="5" height="5" fill="#fff"/><rect x="50" y="83.5" width="5" height="5" fill="#fff"/><rect x="58" y="83.5" width="5" height="5" fill="#fff"/>
+                <rect x="34" y="91" width="5" height="5" fill="#fff"/><rect x="42" y="91" width="5" height="5" fill="#fff"/><rect x="50" y="91" width="5" height="5" fill="#fff"/>
+              </svg>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-[#131b3a] mb-1">Telefon raqamingiz *</label>
-              <input type="tel" id="regOwnerPhone" required placeholder="+998 90 123 45 67"
-                class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#5b54e6]" />
+              <h1 class="text-lg font-extrabold tracking-tight text-[#131b3a] leading-tight">Reserv<span class="text-[#5b54e6]">Hotel</span></h1>
+              <p class="text-[11px] text-slate-500">Mehmonxona boshqaruv tizimi</p>
             </div>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-[#131b3a] mb-1">Login (Gmail manzilingiz) *</label>
-            <input type="email" id="regOwnerEmail" required autocomplete="off" placeholder="hotel.admin@gmail.com"
-              class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#5b54e6]" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-[#131b3a] mb-1">O‘zingiz uchun parol o‘ylab toping (min. 6 belgi) *</label>
-            <input type="text" id="regOwnerPin" minlength="6" required autocomplete="new-password" placeholder="Masalan: 778899"
-              class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs font-mono font-bold bg-white focus:outline-none focus:ring-2 focus:ring-[#5b54e6]" />
-          </div>
-          <div id="regError" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 p-2.5 rounded-lg"></div>
-          <button type="submit" id="regSubmitBtn" class="w-full py-2.5 bg-gradient-to-r from-[#5b54e6] to-[#131b3a] hover:opacity-95 text-white font-bold rounded-xl shadow-md transition text-xs">
-            🚀 7 kunlik bepul Demo boshlash →
-          </button>
-        </form>
 
-        <div class="pt-4 mt-2 border-t border-slate-200/80 text-center space-y-2">
-          <p class="text-[11px] font-medium text-slate-500">
-            Texnik yordam yoki tizim sotib olish uchun bog‘lanish:
-          </p>
-          <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold">
-            <a href="tel:+998901277733" class="px-2.5 py-1.5 rounded-lg bg-[#eef0ff] hover:bg-[#dfe3ff] text-[#131b3a] transition">
-              📞 +998 90 127 77 33
-            </a>
-            <a href="https://t.me/+998901277733" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 transition">
-              ✈️ Telegram
-            </a>
-            <a href="mailto:jononbektoshkenboyev@gmail.com" class="px-2.5 py-1.5 rounded-lg bg-[#eef0ff] hover:bg-[#dfe3ff] text-[#5b54e6] border border-[#5b54e6]/25 transition">
-              ✉️ Pochta
-            </a>
+          <!-- Mobil uchun ixcham til tanlash (Desktopda chap panelda turadi) -->
+          <div class="flex lg:hidden items-center gap-0.5 bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-[11px] font-bold">
+            <button type="button" onclick="setAppLanguage('uz')" data-lang-btn="uz" class="lang-btn px-2 py-1 rounded-md transition">UZ</button>
+            <button type="button" onclick="setAppLanguage('ru')" data-lang-btn="ru" class="lang-btn px-2 py-1 rounded-md transition">RU</button>
+            <button type="button" onclick="setAppLanguage('en')" data-lang-btn="en" class="lang-btn px-2 py-1 rounded-md transition">EN</button>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-4 bg-white lg:max-h-[82vh] lg:overflow-y-auto flex-1 flex flex-col justify-between">
+          <div class="space-y-4">
+            <!-- Kirish / 7 kunlik Bepul Ro'yxatdan o'tish almashtirgich -->
+            <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200/80 text-xs font-semibold">
+              <button type="button" id="authTabLoginBtn" onclick="switchAuthMode('login')" class="py-2 px-3 rounded-lg bg-[#5b54e6] text-white shadow-xs transition">
+                Tizimga kirish
+              </button>
+              <button type="button" id="authTabRegisterBtn" onclick="switchAuthMode('register')" class="py-2 px-3 rounded-lg text-slate-700 hover:bg-white transition">
+                7 kun bepul sinash
+              </button>
+            </div>
+
+            <!-- 1. KIRISH FORMASI -->
+            <div id="authLoginForm" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Gmail manzilingiz</label>
+                <input type="email" id="loginEmail" autocomplete="off" placeholder="admin@gmail.com"
+                  onkeydown="if(event.key==='Enter') handleLogin()"
+                  class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#5b54e6]/30 focus:border-[#5b54e6] transition" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kirish kodi (kamida 6 belgi)</label>
+                <input type="password" id="loginPin" minlength="6" autocomplete="new-password" placeholder="••••••"
+                  onkeydown="if(event.key==='Enter') handleLogin()"
+                  class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#5b54e6]/30 focus:border-[#5b54e6] transition" />
+              </div>
+              <div id="loginError" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 p-3 rounded-lg"></div>
+              <button type="button" id="loginBtn" onclick="handleLogin()" class="w-full py-2.5 bg-[#5b54e6] hover:bg-[#4942d4] text-white font-semibold rounded-xl shadow-xs transition text-sm">
+                Tizimga kirish →
+              </button>
+              <div class="text-center pt-1">
+                <button type="button" onclick="switchAuthMode('register')" class="text-xs font-semibold text-[#5b54e6] hover:underline">
+                  Yangi mehmonxonamisiz? 7 kunlik bepul Demo ochish
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. O'ZI MUSTAQIL 7 KUNLIK BEPUL DEMO OCHISH FORMASI -->
+            <form id="authRegisterForm" onsubmit="handleSelfRegisterDemo(event)" class="hidden space-y-3">
+              <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200/80 text-emerald-800 text-xs font-medium">
+                Hoziroq o‘z mehmonxonangiz uchun <b>7 kunlik bepul</b> sinov bazasini oching.
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Mehmonxona yoki Xostel nomi *</label>
+                <input type="text" id="regHotelName" required placeholder="Masalan: Registon Boutique Hotel"
+                  class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-[#5b54e6]/30 focus:border-[#5b54e6]" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Ismingiz (Rahbar) *</label>
+                  <input type="text" id="regOwnerName" required placeholder="Alisher Karimov"
+                    class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#5b54e6]/30 focus:border-[#5b54e6]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Telefon raqamingiz *</label>
+                  <input type="tel" id="regOwnerPhone" required placeholder="+998 90 123 45 67"
+                    class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#5b54e6]/30 focus:border-[#5b54e6]" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Login (Gmail manzilingiz) *</label>
+                <input type="email" id="regOwnerEmail" required autocomplete="off" placeholder="hotel.admin@gmail.com"
+                  class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#5b54e6]/30 focus:border-[#5b54e6]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Parol o‘ylab toping (min. 6 belgi) *</label>
+                <input type="text" id="regOwnerPin" minlength="6" required autocomplete="new-password" placeholder="Masalan: 778899"
+                  class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs font-mono font-bold bg-white focus:outline-none focus:ring-2 focus:ring-[#5b54e6]/30 focus:border-[#5b54e6]" />
+              </div>
+              <div id="regError" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 p-2.5 rounded-lg"></div>
+              <button type="submit" id="regSubmitBtn" class="w-full py-2.5 bg-[#5b54e6] hover:bg-[#4942d4] text-white font-semibold rounded-xl shadow-xs transition text-xs">
+                7 kunlik bepul Demo boshlash →
+              </button>
+            </form>
+          </div>
+
+          <div class="pt-4 mt-2 border-t border-slate-100 text-center space-y-2">
+            <p class="text-[11px] text-slate-400">Texnik yordam va sotuv bo‘limi:</p>
+            <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] font-medium">
+              <a href="tel:+998901277733" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200/70 text-slate-700 transition">
+                +998 90 127 77 33
+              </a>
+              <a href="https://t.me/+998901277733" target="_blank" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200/70 text-sky-700 transition">
+                Telegram
+              </a>
+              <a href="mailto:jononbektoshkenboyev@gmail.com" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200/70 text-slate-700 transition">
+                Email
+              </a>
+            </div>
           </div>
         </div>
       </div>
-      </div>
+
     </div>
   </div>
 
@@ -8439,20 +8397,20 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
 
     const SHOWCASE_COPY = {
       uz: {
-        topBadge: 'Cloud PMS • FullHD • 24/7 Jonli Nazorat',
-        headline: 'Mehmonxonangiz foydasini himoya qiling — <span class="bg-gradient-to-r from-indigo-300 via-violet-200 to-emerald-300 bg-clip-text text-transparent">har bir so‘m va xona kaftingizda</span>',
+        topBadge: 'Cloud PMS • 24/7',
+        headline: 'Mehmonxonangiz foydasini himoya qiling — <span class="text-indigo-300">har bir so‘m va xona nazoratda</span>',
         subheadline: 'Daftarsiz, xatosiz va yashirin xarajatsiz boshqaruv. Yangi bron, smena kassasi va xodimlar nazoratini dunyoning istalgan nuqtasidan jonli kuzating.',
         trustPills: [
-          { icon: '🎁', text: '7 kun to‘liq bepul', cls: 'bg-emerald-500/12 border-emerald-400/30 text-emerald-200' },
-          { icon: '🛡️', text: '100% Xodimlar nazorati', cls: 'bg-sky-500/12 border-sky-400/30 text-sky-200' },
-          { icon: '💎', text: 'Yillik $99 • Umrbod $299', cls: 'bg-amber-500/12 border-amber-400/30 text-amber-200' }
+          { icon: '', text: '7 kun bepul', cls: 'bg-white/[0.04] border-white/10 text-slate-200' },
+          { icon: '', text: '100% Nazorat', cls: 'bg-white/[0.04] border-white/10 text-slate-200' },
+          { icon: '', text: '$99/yil • $299', cls: 'bg-white/[0.04] border-white/10 text-slate-200' }
         ],
         tabs: [
-          { short: '✈️ Telegram 24/7' },
-          { short: '📅 Bronlar kalendari' },
-          { short: '🛡️ Xodimlar nazorati' },
-          { short: '📈 Moliya' },
-          { short: '💎 1 haftada ROI' }
+          { short: 'Telegram' },
+          { short: 'Kalendar' },
+          { short: 'Nazorat' },
+          { short: 'Moliya' },
+          { short: 'Foyda' }
         ],
         stage: {
           tgTitle: '🔒 1-SMENA YOPILDI (Z-HISOBOT)',
@@ -8462,7 +8420,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
           tgExpLbl: 'Xarajatlar',
           tgNetLbl: 'Kassada sof qoldiq:',
           tgAuditBadge: '🛡️ Amallar tarixi',
-          tgAuditLine: 'Admin Jasur • Xona №205 • To‘lov +500 000 so‘m',
+          tgAuditLine: 'Jasur • №205 • +500 000 so‘m',
           tgCaption: 'Daftarsiz, yashirin xarajatsiz va xodimlar ustidan 100% shaffof nazorat — barcha hisobotlar 2 soniyada Telegramingizda.',
 
           mxTitle: 'Jonli bronlar jadvali',
@@ -8505,20 +8463,20 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
         }
       },
       ru: {
-        topBadge: 'Cloud PMS • FullHD • Контроль 24/7',
-        headline: 'Защитите прибыль вашего отеля — <span class="bg-gradient-to-r from-indigo-300 via-violet-200 to-emerald-300 bg-clip-text text-transparent">каждый номер и сум под контролем 24/7</span>',
+        topBadge: 'Cloud PMS • 24/7',
+        headline: 'Защитите прибыль вашего отеля — <span class="text-indigo-300">каждый номер и сум под контролем</span>',
         subheadline: 'Управление без тетрадей, ошибок и скрытых трат. Отслеживайте брони, кассу смен и контроль персонала из любой точки мира.',
         trustPills: [
-          { icon: '🎁', text: '7 дней бесплатно', cls: 'bg-emerald-500/12 border-emerald-400/30 text-emerald-200' },
-          { icon: '🛡️', text: '100% Контроль персонала', cls: 'bg-sky-500/12 border-sky-400/30 text-sky-200' },
-          { icon: '💎', text: 'Год $99 • Навсегда $299', cls: 'bg-amber-500/12 border-amber-400/30 text-amber-200' }
+          { icon: '', text: '7 дней тест', cls: 'bg-white/[0.04] border-white/10 text-slate-200' },
+          { icon: '', text: 'Контроль смен', cls: 'bg-white/[0.04] border-white/10 text-slate-200' },
+          { icon: '', text: '$99/год • $299', cls: 'bg-white/[0.04] border-white/10 text-slate-200' }
         ],
         tabs: [
-          { short: '✈️ Telegram 24/7' },
-          { short: '📅 Календарь броней' },
-          { short: '🛡️ Контроль смен' },
-          { short: '📈 Аналитика' },
-          { short: '💎 Окупаемость' }
+          { short: 'Telegram' },
+          { short: 'Календарь' },
+          { short: 'Контроль' },
+          { short: 'Финансы' },
+          { short: 'Выгода' }
         ],
         stage: {
           tgTitle: '🔒 1-Я СМЕНА ЗАКРЫТА (Z-ОТЧЁТ)',
@@ -8571,20 +8529,20 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
         }
       },
       en: {
-        topBadge: 'Cloud PMS • FullHD • 24/7 Live Control',
-        headline: 'Protect your hotel’s profit — <span class="bg-gradient-to-r from-indigo-300 via-violet-200 to-emerald-300 bg-clip-text text-transparent">every room and dollar under 24/7 control</span>',
+        topBadge: 'Cloud PMS • 24/7',
+        headline: 'Protect your hotel’s profit — <span class="text-indigo-300">every room and dollar under control</span>',
         subheadline: 'Zero paper notebooks, zero cash leaks, zero overbookings. Monitor live reservations, shift cash registers, and staff controls from anywhere.',
         trustPills: [
-          { icon: '🎁', text: '7-Day Free Trial', cls: 'bg-emerald-500/12 border-emerald-400/30 text-emerald-200' },
-          { icon: '🛡️', text: '100% Staff Control', cls: 'bg-sky-500/12 border-sky-400/30 text-sky-200' },
-          { icon: '💎', text: 'Annual $99 • Lifetime $299', cls: 'bg-amber-500/12 border-amber-400/30 text-amber-200' }
+          { icon: '', text: '7-Day Trial', cls: 'bg-white/[0.04] border-white/10 text-slate-200' },
+          { icon: '', text: 'Staff Control', cls: 'bg-white/[0.04] border-white/10 text-slate-200' },
+          { icon: '', text: '$99/yr • $299', cls: 'bg-white/[0.04] border-white/10 text-slate-200' }
         ],
         tabs: [
-          { short: '✈️ Telegram 24/7' },
-          { short: '📅 Bookings Calendar' },
-          { short: '🛡️ Staff Control' },
-          { short: '📈 RevPAR' },
-          { short: '💎 Instant ROI' }
+          { short: 'Telegram' },
+          { short: 'Calendar' },
+          { short: 'Audit' },
+          { short: 'Finance' },
+          { short: 'ROI' }
         ],
         stage: {
           tgTitle: '🔒 SHIFT 1 CLOSED (Z-REPORT)',
@@ -8943,8 +8901,8 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       if (subEl) subEl.textContent = c.subheadline;
       if (trustEl) {
         trustEl.innerHTML = c.trustPills.map(p => `
-          <div class="px-2.5 py-2 rounded-xl border ${p.cls} flex items-center justify-center gap-1.5 text-center backdrop-blur-md">
-            <span>${p.icon}</span><span class="truncate">${p.text}</span>
+          <div class="px-2 py-2 rounded-lg border ${p.cls} flex items-center justify-center text-center whitespace-nowrap">
+            <span>${p.text}</span>
           </div>
         `).join('');
       }
