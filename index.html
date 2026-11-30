@@ -1083,6 +1083,7 @@
     /* Hide hotel-specific header widgets in CEO / SaaS Admin panel */
     body.is-saas-tab #headerCapacityBadge,
     body.is-saas-tab #headerKpiGroup,
+    body.is-saas-tab #headerOnlineReqBtn,
     body.is-saas-tab #headerCleaningQueueBtn,
     body.is-saas-tab #headerSearchBtn,
     body.is-saas-tab #headerCreateBookingBtn {
@@ -1351,6 +1352,58 @@
       flex-shrink: 0;
       line-height: 1.15;
     }
+
+    /* ==================== MINI BOOKING ENGINE (BOUTIQUE GUEST UI) ==================== */
+    #publicBookingRoot {
+      min-height: 100dvh;
+      background: #f8f9fc;
+      color: #0f172a;
+      font-family: 'Inter', sans-serif;
+    }
+    .mbe-hero {
+      background: radial-gradient(circle at 18% 12%, rgba(91, 84, 230, 0.34), transparent 52%),
+                  radial-gradient(circle at 86% 24%, rgba(16, 185, 129, 0.22), transparent 48%),
+                  linear-gradient(155deg, #0b1024 0%, #131b3a 60%, #182147 100%);
+    }
+    .mbe-room-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, border-color 200ms ease;
+    }
+    .mbe-room-card:hover {
+      transform: translateY(-3px);
+      border-color: #c7d2fe;
+      box-shadow: 0 20px 40px -16px rgba(19, 27, 58, 0.14);
+    }
+    .mbe-glass-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 22px 48px -18px rgba(15, 23, 42, 0.18);
+    }
+    .mbe-time-pill {
+      padding: 6px 12px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #475569;
+      transition: all 150ms ease;
+    }
+    .mbe-time-pill.active, .mbe-time-pill:hover {
+      background: #eef0ff;
+      border-color: #5b54e6;
+      color: #5b54e6;
+    }
+    @keyframes mbeFadeUp {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .mbe-anim { animation: mbeFadeUp 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
   </style>
 </head>
 <body class="h-screen flex flex-col">
@@ -1726,6 +1779,10 @@
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="headerOnlineReqBtn" onclick="openOnlineRequestsModal()" title="Saytdan kelgan onlayn bron arizalari" class="hidden px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-extrabold items-center gap-1.5 whitespace-nowrap shrink-0 transition animate-pulse">
+            <svg class="rh-ico rh-ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span id="headerOnlineReqCount">0</span>
+          </button>
           <button type="button" id="headerCleaningQueueBtn" onclick="openCleaningQueueModal()" title="Tozalanishi kerak bo‘lgan xonalar" class="hidden px-2.5 py-1.5 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-bold items-center gap-1.5 whitespace-nowrap shrink-0 transition">
             <svg class="rh-ico rh-ico-sm" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg><span id="headerCleaningCount">0</span>
           </button>
@@ -2119,6 +2176,56 @@
 
       <!-- TAB 5: XONALAR VA NARXLAR (DINAMIK QO'SHISH) -->
       <main id="tab-rates" class="tab-content hidden flex-1 min-w-0 w-full overflow-y-auto p-5 space-y-4">
+        <!-- MINI BOOKING ENGINE (ONLAYN BRON SAHIFASI BOSHQARUVI) -->
+        <section id="mbeAdminCard" class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="px-5 py-4 bg-gradient-to-r from-[#0f1528] via-[#131b3a] to-[#312e81] text-white flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
+                <svg class="rh-ico rh-ico-lg text-emerald-300" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h4 class="font-bold text-sm">Onlayn Bron Sahifasi (Mini Booking Engine)</h4>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-bold">0% komissiya</span>
+                </div>
+                <p class="text-[11px] text-indigo-200/85 mt-0.5">Instagram bio va Telegram uchun tayyor bron havolasi — arizalar to‘g‘ridan-to‘g‘ri kalendaringizga tushadi</p>
+              </div>
+            </div>
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 cursor-pointer select-none text-xs font-semibold">
+              <input type="checkbox" id="mbeEnabledToggle" onchange="saveMbeSettings(false)" class="w-4 h-4 accent-emerald-400 rounded cursor-pointer" checked />
+              <span>Sahifani yoqish</span>
+            </label>
+          </div>
+          <div class="p-4 sm:p-5 space-y-4 text-xs">
+            <div class="flex flex-wrap items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-[11px] font-bold text-slate-500 px-1.5 shrink-0">Sizning havolangiz:</span>
+              <input type="text" id="mbeShareUrlInput" readonly class="flex-1 min-w-[200px] bg-white px-3 py-1.5 rounded-lg border border-slate-200 font-mono text-[11.5px] font-semibold text-[#5b54e6] select-all" />
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="copyMbeShareLink()" class="px-3 py-1.5 rounded-lg bg-[#5b54e6] hover:bg-[#4942d4] text-white font-semibold transition">Nusxalash</button>
+                <button type="button" onclick="openMbePreview()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-semibold transition">Ko‘rish ↗</button>
+                <button type="button" onclick="openMbeQrModal()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold transition">QR-kod</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Mehmonxona manzili</label>
+                <input type="text" id="mbeAddressInput" placeholder="Masalan: Toshkent, Chilonzor, Oybek ko‘chasi 21A" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Aloqa telefoni (WhatsApp / Telegram)</label>
+                <input type="text" id="mbePhoneInput" placeholder="+998 90 123 45 67" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white text-xs font-semibold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Qisqacha tavsif (mehmonlarga ko‘rinadi)</label>
+                <input type="text" id="mbeDescInput" placeholder="Qulay xonalar, bepul Wi-Fi, 24/7 resepshn va sokin muhit" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white text-xs" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+              <span class="text-[11px] text-slate-500">Xona narxlari va band kunlar (mehmon ismisiz) onlayn sahifaga avtomatik sinxronlanadi.</span>
+              <button type="button" onclick="saveMbeSettings(true)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-xs transition">💾 Onlayn sahifani saqlash va yangilash</button>
+            </div>
+          </div>
+        </section>
         <div class="bg-white/95 rounded-xl border border-[#d8defa] p-4 flex flex-wrap items-center justify-between gap-3">
           <div><h3 id="roomsConfigHeaderTitle" class="font-bold text-[#131b3a] text-base">Xonalar Ro‘yxati va Tariflar</h3><p class="text-xs text-slate-500">Mehmonxonangiz xonalarini 0 dan qo‘shing, qavatini, o‘rinlar sonini va narxini o‘zgartiring</p></div>
           <button onclick="saveRoomRates()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold shadow-sm">💾 O‘zgarishlarni saqlash</button>
@@ -2138,7 +2245,7 @@
         <div class="md:hidden text-[11px] font-semibold text-[#5b54e6] px-1">👈 Jadvalni chapga va o‘ngga surib barcha ustunlarni ko‘ring 👉</div>
         <div class="bg-white/95 rounded-xl border border-[#d8defa] overflow-x-auto shadow-sm">
           <table class="w-full text-left border-collapse text-xs min-w-[760px]">
-            <thead><tr class="bg-[#f5f6ff] border-b border-slate-200 text-[#131b3a] uppercase text-[11px]"><th class="p-3.5">Qavat</th><th class="p-3.5">Xona №</th><th class="p-3.5">Xona toifasi / Nomi</th><th class="p-3.5">O‘rinlar soni</th><th class="p-3.5">1 tun narxi (UZS)</th><th class="p-3.5">Xona holati</th><th class="p-3.5 text-right">Amal</th></tr></thead>
+            <thead><tr class="bg-[#f5f6ff] border-b border-slate-200 text-[#131b3a] uppercase text-[11px]"><th class="p-3.5">Rasm</th><th class="p-3.5">Qavat</th><th class="p-3.5">Xona №</th><th class="p-3.5">Xona toifasi / Nomi</th><th class="p-3.5">O‘rinlar soni</th><th class="p-3.5">1 tun narxi (UZS)</th><th class="p-3.5">Xona holati</th><th class="p-3.5 text-right">Amal</th></tr></thead>
             <tbody id="roomsConfigBody" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
@@ -2602,7 +2709,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div><label class="block font-semibold text-slate-700 mb-1">Pasport / ID</label><input type="text" id="formPassport" placeholder="AA1234567" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
           <div><label class="block font-semibold text-slate-700 mb-1">Mehmonlar soni</label><input type="number" id="formGuestsCount" min="1" max="10" value="1" class="w-full px-3 py-2 border border-slate-300 rounded-lg" /></div>
-          <div><label class="block font-semibold text-slate-700 mb-1">Bron manbasi</label><select id="formSource" class="w-full px-3 py-2 border border-slate-300 rounded-lg"><option value="To'g'ridan-to'g'ri">To'g'ridan-to'g'ri</option><option value="Booking.com">Booking.com</option><option value="Olx.uz">Olx.uz</option><option value="Instagram/Telegram">Instagram/Telegram</option><option value="Boshqa">Boshqa</option></select></div>
+          <div><label class="block font-semibold text-slate-700 mb-1">Bron manbasi</label><select id="formSource" class="w-full px-3 py-2 border border-slate-300 rounded-lg"><option value="To'g'ridan-to'g'ri">To'g'ridan-to'g'ri</option><option value="Onlayn bron (Sayt)">Onlayn bron (Sayt)</option><option value="Booking.com">Booking.com</option><option value="Olx.uz">Olx.uz</option><option value="Instagram/Telegram">Instagram/Telegram</option><option value="Boshqa">Boshqa</option></select></div>
         </div>
         <div class="bg-[#f5f6ff] p-4 rounded-xl border border-[#d8defa] space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -2848,6 +2955,201 @@
 
   <!-- KALENDAR BRON O'NG-TUGMA TEZKOR MENYUSI (CONTEXT MENU) -->
   <div id="bookingContextMenu" class="hidden"></div>
+
+  <!-- ONLAYN BRON ARIZALARI OYNASI (ADMIN INBOX) -->
+  <div id="onlineRequestsModal" onclick="if(event.target===this) closeOnlineRequestsModal()" class="fixed inset-0 z-[116] hidden bg-[#090d22]/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-[#0f1528] to-[#5b54e6] text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-sm flex items-center gap-2">
+            <svg class="rh-ico text-emerald-300" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span>Saytdan kelgan onlayn bronlar</span>
+          </h3>
+          <p class="text-[11px] text-indigo-100/85 mt-0.5">1 bosishda tasdiqlang — bron avtomatik kalendaringizga tushadi</p>
+        </div>
+        <button type="button" onclick="closeOnlineRequestsModal()" class="text-indigo-200 hover:text-white text-lg">✕</button>
+      </div>
+      <div id="onlineRequestsList" class="max-h-[65vh] overflow-y-auto divide-y divide-slate-100 p-3 space-y-2 text-xs"></div>
+      <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+        <button type="button" onclick="fetchIncomingOnlineRequests(true)" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-semibold text-xs">Yangilash</button>
+        <button type="button" onclick="closeOnlineRequestsModal()" class="px-4 py-1.5 rounded-lg bg-slate-900 text-white font-semibold text-xs">Yopish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ONLAYN BRON QR-KOD OYNASI -->
+  <div id="mbeQrModal" onclick="if(event.target===this) document.getElementById('mbeQrModal').classList.add('hidden')" class="fixed inset-0 z-[118] hidden bg-[#090d22]/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 overflow-hidden text-center">
+      <div class="px-5 py-4 bg-[#0f1528] text-white flex items-center justify-between">
+        <span class="font-bold text-sm">Onlayn bron QR-kodi</span>
+        <button type="button" onclick="document.getElementById('mbeQrModal').classList.add('hidden')" class="text-slate-300 hover:text-white text-base">✕</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div id="mbeQrHotelTitle" class="text-base font-extrabold text-[#131b3a]">Mehmonxona</div>
+        <div class="inline-block p-3 rounded-2xl bg-white border-2 border-slate-200 shadow-sm">
+          <img id="mbeQrImg" src="" alt="Booking QR" class="w-52 h-52 object-contain mx-auto" />
+        </div>
+        <p class="text-[11.5px] text-slate-500 leading-relaxed">Ushbu QR-kodni resepshn stoliga, vizitkaga yoki Instagram Stories’ga qo‘ying — mehmonlar komissiyasiz onlayn bron qiladi.</p>
+        <div class="flex gap-2 justify-center">
+          <button type="button" onclick="copyMbeShareLink()" class="px-4 py-2 rounded-xl bg-[#5b54e6] hover:bg-[#4942d4] text-white font-semibold text-xs">Havolani nusxalash</button>
+          <button type="button" onclick="printMbeQrPoster()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs">Chop etish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PUBLIC MINI BOOKING ENGINE (?book=hotel_id) ==================== -->
+  <div id="publicBookingRoot" class="hidden fixed inset-0 z-[200] overflow-y-auto">
+    <!-- Hero -->
+    <header class="mbe-hero text-white pt-6 pb-20 sm:pb-24 px-4 sm:px-6 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto">
+        <div class="flex items-center justify-between gap-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold text-emerald-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span id="mbeVerifiedLabel">Rasmiy onlayn bron • 0% komissiya</span>
+          </div>
+          <div class="flex items-center gap-1 bg-white/10 p-0.5 rounded-lg border border-white/15 text-[11px] font-bold">
+            <button type="button" onclick="setMbeLang('uz')" data-mbe-lang="uz" class="px-2 py-1 rounded-md transition bg-white text-[#131b3a]">UZ</button>
+            <button type="button" onclick="setMbeLang('ru')" data-mbe-lang="ru" class="px-2 py-1 rounded-md transition text-white/80 hover:text-white">RU</button>
+            <button type="button" onclick="setMbeLang('en')" data-mbe-lang="en" class="px-2 py-1 rounded-md transition text-white/80 hover:text-white">EN</button>
+          </div>
+        </div>
+
+        <div class="mt-7 flex items-start gap-4">
+          <div id="mbeHotelMonogram" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-[#5b54e6] to-indigo-400 text-white font-extrabold text-2xl flex items-center justify-center shadow-lg border border-white/25 shrink-0">H</div>
+          <div class="min-w-0">
+            <h1 id="mbeHotelName" class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">Yuklanmoqda...</h1>
+            <p id="mbeHotelDesc" class="text-xs sm:text-sm text-indigo-100/85 mt-1.5 max-w-2xl leading-relaxed"></p>
+            <div class="mt-3 flex flex-wrap items-center gap-2 text-[11.5px] font-medium text-indigo-100/90">
+              <span id="mbeHotelAddrPill" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 border border-white/10"></span>
+              <a id="mbeHotelPhonePill" href="#" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/10 transition"></a>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 border border-white/10">🕒 Check-in 14:00 • Check-out 12:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Floating Date & Guest Selector -->
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 -mt-12 relative z-10">
+      <div class="mbe-glass-bar rounded-2xl p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+        <div class="sm:col-span-4">
+          <label id="mbeLblIn" class="block text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mb-1">Kirish sanasi</label>
+          <input type="date" id="mbeCheckIn" onchange="onMbeDateChange()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 text-xs sm:text-sm font-bold text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#5b54e6]/30 focus:border-[#5b54e6]" />
+        </div>
+        <div class="sm:col-span-4">
+          <label id="mbeLblOut" class="block text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mb-1">Chiqish sanasi</label>
+          <input type="date" id="mbeCheckOut" onchange="onMbeDateChange()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 text-xs sm:text-sm font-bold text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#5b54e6]/30 focus:border-[#5b54e6]" />
+        </div>
+        <div class="sm:col-span-4 flex items-center justify-between gap-2 bg-slate-50/70 border border-slate-200 rounded-xl px-3 py-1.5">
+          <div>
+            <div id="mbeLblGuests" class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Mehmonlar</div>
+            <div class="text-xs font-extrabold text-[#0f172a] tabular-nums"><span id="mbeGuestsVal">2</span> <span id="mbeLblGuestsUnit">kishi</span> • <span id="mbeNightsBadge" class="text-[#5b54e6]">1 tun</span></div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="stepMbeGuests(-1)" class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 font-bold text-slate-700 flex items-center justify-center">−</button>
+            <button type="button" onclick="stepMbeGuests(1)" class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 font-bold text-slate-700 flex items-center justify-center">+</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rooms List -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 py-7 pb-20">
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="mbeRoomsHeading" class="text-base sm:text-lg font-extrabold text-[#0f172a]">Mavjud xonalar</h2>
+        <span id="mbeAvailSummary" class="text-xs font-semibold text-slate-500"></span>
+      </div>
+      <div id="mbeRoomsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- Footer -->
+      <div class="mt-12 pt-6 border-t border-slate-200/80 text-center text-[11px] text-slate-400">
+        Powered by <a href="https://reservhotel.uz" target="_blank" class="font-bold text-[#5b54e6] hover:underline">ReservHotel PMS</a> • Onlayn bron tizimi
+      </div>
+    </main>
+
+    <!-- Checkout Modal (Guest fills name & phone) -->
+    <div id="mbeCheckoutModal" onclick="if(event.target===this) closeMbeCheckout()" class="fixed inset-0 z-[210] hidden bg-[#090d22]/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-2xl shadow-2xl border border-slate-200 overflow-hidden mbe-anim">
+        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+          <div>
+            <h3 id="mbeCoTitle" class="font-extrabold text-base text-[#0f172a]">Bronni rasmiylashtirish</h3>
+            <p id="mbeCoSub" class="text-[11.5px] text-slate-500 mt-0.5"></p>
+          </div>
+          <button type="button" onclick="closeMbeCheckout()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold">✕</button>
+        </div>
+
+        <!-- Step 1: Form -->
+        <form id="mbeCheckoutForm" onsubmit="submitMbeBooking(event)" class="p-5 space-y-3.5 text-xs">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
+            <div>
+              <div id="mbeCoRoomName" class="font-extrabold text-sm text-[#0f172a]">Standard Twin</div>
+              <div id="mbeCoDatesText" class="text-[11px] text-slate-500 mt-0.5"></div>
+            </div>
+            <div class="text-right">
+              <div id="mbeCoTotalPrice" class="text-sm font-extrabold text-[#5b54e6] tabular-nums">0 so‘m</div>
+              <div id="mbeCoPayNote" class="text-[10px] text-emerald-600 font-semibold">Joyida to‘lov</div>
+            </div>
+          </div>
+
+          <div>
+            <label id="mbeLblName" class="block font-semibold text-slate-700 mb-1">Ismingiz (F.I.SH) *</label>
+            <input type="text" id="mbeGuestName" required placeholder="Alisher Karimov" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#5b54e6]/30 focus:border-[#5b54e6]" />
+          </div>
+          <div>
+            <label id="mbeLblPhone" class="block font-semibold text-slate-700 mb-1">Telefon raqamingiz *</label>
+            <input type="tel" id="mbeGuestPhone" required placeholder="+998 90 123 45 67" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#5b54e6]/30 focus:border-[#5b54e6]" />
+          </div>
+          <div>
+            <label id="mbeLblArrival" class="block font-semibold text-slate-700 mb-1.5">Taxminiy kelish vaqti</label>
+            <div class="flex flex-wrap gap-1.5" id="mbeArrivalPills">
+              <button type="button" onclick="selectMbeArrivalTime('14:00', this)" class="mbe-time-pill active">14:00</button>
+              <button type="button" onclick="selectMbeArrivalTime('16:00', this)" class="mbe-time-pill">16:00</button>
+              <button type="button" onclick="selectMbeArrivalTime('18:00', this)" class="mbe-time-pill">18:00</button>
+              <button type="button" onclick="selectMbeArrivalTime('21:00', this)" class="mbe-time-pill">21:00+</button>
+            </div>
+          </div>
+          <div>
+            <label id="mbeLblNotes" class="block font-semibold text-slate-700 mb-1">Qo‘shimcha istak (ixtiyoriy)</label>
+            <input type="text" id="mbeGuestNotes" placeholder="Masalan: Erta kirish, bolalar karavoti..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#5b54e6]/30 focus:border-[#5b54e6]" />
+          </div>
+          <div id="mbeFormError" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-semibold"></div>
+          <button type="submit" id="mbeSubmitBtn" class="w-full py-3 rounded-xl bg-[#5b54e6] hover:bg-[#4942d4] text-white font-bold text-sm shadow-sm transition">
+            Bronni tasdiqlash →
+          </button>
+        </form>
+
+        <!-- Step 2: Success Pass -->
+        <div id="mbeSuccessBox" class="hidden p-6 text-center space-y-4">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div>
+            <div id="mbeSuccTitle" class="text-lg font-extrabold text-[#0f172a]">Bron arizangiz qabul qilindi!</div>
+            <p id="mbeSuccSub" class="text-xs text-slate-500 mt-1">Mehmonxona administratori tez orada tasdiqlash uchun bog‘lanadi.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-left text-xs space-y-1.5">
+            <div class="flex justify-between"><span class="text-slate-500">Tasdiq kodi:</span><span id="mbeSuccCode" class="font-mono font-extrabold text-[#5b54e6]">RH-0000</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Xona:</span><span id="mbeSuccRoom" class="font-bold text-[#0f172a]">-</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Sanalar:</span><span id="mbeSuccDates" class="font-bold text-[#0f172a]">-</span></div>
+            <div class="flex justify-between pt-1.5 border-t border-slate-200"><span class="font-bold text-slate-700">Jami summa:</span><span id="mbeSuccTotal" class="font-extrabold text-emerald-600 tabular-nums">-</span></div>
+          </div>
+          <div class="flex flex-col gap-2">
+            <a id="mbeSuccTgBtn" href="#" target="_blank" class="hidden w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs transition">✈️ Telegram orqali yozish</a>
+            <button type="button" onclick="closeMbeCheckout()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition">Tayyor</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Photo Lightbox -->
+    <div id="mbePhotoLightbox" onclick="this.classList.add('hidden')" class="fixed inset-0 z-[220] hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 cursor-zoom-out">
+      <div class="relative max-w-3xl w-full" onclick="event.stopPropagation()">
+        <button type="button" onclick="document.getElementById('mbePhotoLightbox').classList.add('hidden')" class="absolute -top-10 right-0 px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold">✕ Yopish</button>
+        <img id="mbeLightboxImg" src="" alt="Room Photo" class="w-full max-h-[82dvh] object-contain rounded-2xl shadow-2xl border border-white/15 bg-slate-900" />
+        <div id="mbeLightboxCaption" class="text-center text-white/90 text-xs font-bold mt-2.5"></div>
+      </div>
+    </div>
+  </div>
 
   <script>
     const MIN_PASSWORD_LENGTH = 6;
@@ -3344,6 +3646,7 @@
         window._rhLastCloudHotel = currentHotelId;
         if (syncTextEl) syncTextEl.textContent = 'Bulutli tizim: Faol ✓';
         if (showAlert) showToast('O‘zgarishlar bulutga saqlandi!', 'success');
+        if (Object.keys(finalPatch).some(k => k.startsWith('bookings/') || k.startsWith('rooms/'))) syncPublicBookingNode(false);
       } catch (err) {
         try { localStorage.setItem(storageKey('pending_offline_sync'), '1'); } catch (e) {}
         if (syncTextEl) syncTextEl.textContent = 'Bulutli tizim: Oflayn saqlandi';
@@ -3521,6 +3824,8 @@
       hotelShiftCount = Math.min(4, Math.max(1, Number(localStorage.getItem(storageKey('shift_count'))) || 2));
       const cachedTg = JSON.parse(localStorage.getItem(storageKey('telegram_settings')) || 'null');
       telegramSettings = cachedTg && typeof cachedTg === 'object' ? { ...DEFAULT_TELEGRAM_SETTINGS, ...cachedTg } : { ...DEFAULT_TELEGRAM_SETTINGS };
+      const cachedMbe = JSON.parse(localStorage.getItem(storageKey('mbe_settings')) || 'null');
+      mbeSettings = cachedMbe && typeof cachedMbe === 'object' ? { ...DEFAULT_MBE_SETTINGS, ...cachedMbe } : { ...DEFAULT_MBE_SETTINGS };
       if (upgradeLegacyUserPins()) saveAllLocal();
     }
 
@@ -3739,7 +4044,7 @@
         }
         if (syncTextEl) syncTextEl.textContent = typeof translateUiString === 'function' ? translateUiString('Bulutli tizim: Faol ✓') : 'Bulutli tizim: Faol ✓';
         updateHotelSwitcherUI();
-        if (currentUser && !isDragging) refreshAllViews(activeTabName !== 'rates' && activeTabName !== 'users');
+        if (currentUser && !isDragging) { refreshAllViews(activeTabName !== 'rates' && activeTabName !== 'users'); fetchIncomingOnlineRequests(false); }
         if (showAlert) showToast('Barcha ma’lumotlar bulutli bazadan yangilandi!', 'success');
       } catch (err) {
         if (syncTextEl) syncTextEl.textContent = 'Bulutli tizim: Ulanish xatosi';
@@ -4753,6 +5058,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       setFinanceCurrentMonth(); populateRoomSelect(); refreshAllViews(true);
       if (!bookings.length) renderMatrixSkeleton(7);
       syncFromCloud(false);
+      fetchIncomingOnlineRequests(false);
 
       if (window._rhSyncIntervalId) clearInterval(window._rhSyncIntervalId);
       window._rhSyncIntervalId = setInterval(() => {
@@ -6122,7 +6428,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
                   ? `<div class="booking-resize-handle" title="O‘ngga cho‘zib kun qo‘shish" onpointerdown="startBookingResize(event, '${b.id}')" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()"></div>`
                   : '';
                 const srcRaw = String(b.source || '');
-                const srcShort = srcRaw.includes('Booking') ? 'B.' : (srcRaw.includes('Instagram') || srcRaw.includes('Telegram') ? 'IG' : (srcRaw.includes('Olx') ? 'OLX' : ''));
+                const srcShort = srcRaw.includes('Onlayn') ? 'WEB' : (srcRaw.includes('Booking') ? 'B.' : (srcRaw.includes('Instagram') || srcRaw.includes('Telegram') ? 'IG' : (srcRaw.includes('Olx') ? 'OLX' : '')));
                 const srcTagHtml = (srcShort && widthPx >= 72 && b.status !== "Ta'mirda") ? `<span class="bar-src-tag" title="${escHtml(srcRaw)}">${srcShort}</span>` : '';
                 const lateTitlePart = isLateOut ? ` • ⏰ ${lateLabels.tooltip}` : '';
                 barHtml += `<div draggable="false" ${downHandler} oncontextmenu="openBookingContextMenu(event, '${b.id}')" onclick="event.stopPropagation(); if(!justFinishedResizing && !justFinishedMoving) openGuestDrawer('${b.id}')" style="left:${startOffsetPx}px; width:${widthPx}px;" title="${safeName}${lateTitlePart}${unpaidAmt > 0 ? ' • Qarz: ' + formatMoney(unpaidAmt) : ''}${canDragMove ? ' (Surib ko‘chirish, cho‘zish yoki o‘ng tugma bilan tezkor amal)' : ''}" class="booking-bar ${barClass} ${canDragMove ? 'is-draggable' : ''}" data-booking-id="${b.id}"><span class="flex items-center min-w-0 truncate">${srcTagHtml}<span class="truncate ${b.status === 'Bekor qilingan' ? 'line-through' : ''}">${displayLabel}</span></span><span class="flex items-center shrink-0">${lateBadgeHtml}${debtBadgeHtml}</span>${resizeHandleHtml}</div>`;
@@ -6169,9 +6475,24 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       const delRmPatch = {}; addCollectionDeleteItem(delRmPatch, 'rooms', target.id); patchHotelCloud(delRmPatch);
     }
     function renderRoomsConfig() {
+      if (typeof renderMbeAdminCard === 'function') renderMbeAdminCard();
       const hotel = saasRegistry.hotels[currentHotelId] || { name: 'Mehmonxona' };
       document.getElementById('roomsConfigHeaderTitle').textContent = `${hotel.name} — ${rooms.length} ta Xona Ro‘yxati va Tariflar`;
       document.getElementById('roomsConfigBody').innerHTML = rooms.map((r, idx) => `<tr>
+        <td class="p-2.5">
+          <div class="flex items-center gap-1.5">
+            ${r.photo
+              ? `<div class="relative group w-14 h-10 rounded-lg overflow-hidden border border-slate-200 shrink-0 bg-slate-100">
+                   <img src="${r.photo}" alt="№ ${escHtml(r.id)}" class="w-full h-full object-cover" />
+                   <button type="button" onclick="removeRoomPhoto(${idx})" title="Rasmni o‘chirish" class="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-rose-600/90 text-white text-[9px] font-bold flex items-center justify-center opacity-0 group-hover:opacity-100 transition">✕</button>
+                 </div>`
+              : `<label class="w-14 h-10 rounded-lg border border-dashed border-slate-300 hover:border-[#5b54e6] bg-slate-50 hover:bg-[#eef0ff] text-slate-400 hover:text-[#5b54e6] flex flex-col items-center justify-center cursor-pointer transition shrink-0 text-[9px] font-bold">
+                   <span>📷</span><span>Rasm</span>
+                   <input type="file" accept="image/*" class="hidden" onchange="handleRoomPhotoUpload(${idx}, this)" />
+                 </label>`}
+            ${r.photo ? `<label class="px-1.5 py-1 rounded bg-slate-100 hover:bg-[#eef0ff] text-slate-600 hover:text-[#5b54e6] text-[10px] font-bold cursor-pointer transition" title="Rasmni almashtirish">✏️<input type="file" accept="image/*" class="hidden" onchange="handleRoomPhotoUpload(${idx}, this)" /></label>` : ''}
+          </div>
+        </td>
         <td class="p-3"><input type="text" id="rc_floor_${idx}" value="${escHtml(r.floor || '1-qavat')}" class="px-2.5 py-1 border border-slate-200 rounded w-28 font-semibold text-slate-600" /></td>
         <td class="p-3 font-extrabold text-[#131b3a]">№ ${r.id}</td>
         <td class="p-3"><input type="text" id="rc_name_${idx}" value="${escHtml(r.name)}" class="px-2.5 py-1 border border-slate-200 rounded w-44" /></td>
@@ -6181,6 +6502,67 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
         <td class="p-3 text-right"><button type="button" onclick="deleteRoomItem(${idx})" class="px-2.5 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-[11px]">🗑 O‘chirish</button></td>
       </tr>`).join('');
     }
+
+    function compressImageToDataUrl(file, maxW = 720, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('READ_ERR'));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('IMG_ERR'));
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxW) {
+              h = Math.round((h * maxW) / w);
+              w = maxW;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleRoomPhotoUpload(idx, inputEl) {
+      const file = inputEl && inputEl.files && inputEl.files[0];
+      const r = rooms[idx];
+      if (!file || !r) return;
+      try {
+        showToast('⏳ Rasm siqilib yuklanmoqda...', 'info', 1800);
+        const dataUrl = await compressImageToDataUrl(file, 720, 0.72);
+        r.photo = dataUrl;
+        saveAllLocal();
+        renderRoomsConfig();
+        const rmPatch = {};
+        addCollectionPatchItem(rmPatch, 'rooms', r.id, r);
+        await patchHotelCloud(rmPatch);
+        showToast(`✅ № ${r.id} (${r.name}) rasmi saqlandi! Onlayn sahifada darhol ko‘rinadi.`, 'success', 3000);
+      } catch (e) {
+        showToast('⚠️ Rasmni yuklashda xatolik yuz berdi.', 'error');
+      } finally {
+        if (inputEl) inputEl.value = '';
+      }
+    }
+
+    async function removeRoomPhoto(idx) {
+      const r = rooms[idx];
+      if (!r || !r.photo) return;
+      if (!(await rhConfirm(`№ ${r.id} xonasining rasmini o‘chirmoqchimisiz?`, { danger: true }))) return;
+      delete r.photo;
+      saveAllLocal();
+      renderRoomsConfig();
+      const rmPatch = {};
+      addCollectionPatchItem(rmPatch, 'rooms', r.id, r);
+      await patchHotelCloud(rmPatch);
+      showToast(`🗑 № ${r.id} xona rasmi o‘chirildi.`, 'info', 2200);
+    }
+
     function saveRoomRates() {
       const ratesPatch = {};
       rooms.forEach((r, idx) => { r.floor = document.getElementById(`rc_floor_${idx}`).value.trim() || r.floor; r.name = document.getElementById(`rc_name_${idx}`).value.trim() || r.name; r.beds = Number(document.getElementById(`rc_beds_${idx}`).value) || r.beds; r.price = Number(document.getElementById(`rc_price_${idx}`).value) || r.price; r.sortOrder = idx; addCollectionPatchItem(ratesPatch, 'rooms', r.id, r); });
@@ -9527,8 +9909,641 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       }
     });
 
-    loadStoredAuthSession();
-    if (currentUser) initApp();
+
+    // ==================== MINI BOOKING ENGINE (PUBLIC & ADMIN SYNC) ====================
+    const DEFAULT_MBE_SETTINGS = { enabled: true, address: '', phone: '', description: '' };
+    let mbeSettings = { ...DEFAULT_MBE_SETTINGS };
+    let incomingOnlineRequests = [];
+
+    function getMbeShareUrl() {
+      const base = (window.location.origin && window.location.origin !== 'null')
+        ? (window.location.origin + window.location.pathname)
+        : 'https://reservhotel.uz/';
+      return `${base}?book=${encodeURIComponent(currentHotelId)}`;
+    }
+
+    function renderMbeAdminCard() {
+      const urlInp = document.getElementById('mbeShareUrlInput');
+      if (urlInp) urlInp.value = getMbeShareUrl();
+      const tog = document.getElementById('mbeEnabledToggle');
+      if (tog) tog.checked = mbeSettings.enabled !== false;
+      const addr = document.getElementById('mbeAddressInput');
+      const ph = document.getElementById('mbePhoneInput');
+      const desc = document.getElementById('mbeDescInput');
+      if (addr && document.activeElement !== addr) addr.value = mbeSettings.address || '';
+      if (ph && document.activeElement !== ph) ph.value = mbeSettings.phone || '';
+      if (desc && document.activeElement !== desc) desc.value = mbeSettings.description || '';
+    }
+
+    function copyMbeShareLink() {
+      const url = getMbeShareUrl();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast('📋 Onlayn bron havolasi nusxalandi!', 'success', 2400));
+      } else {
+        const inp = document.getElementById('mbeShareUrlInput');
+        if (inp) { inp.select(); document.execCommand('copy'); showToast('📋 Havola nusxalandi!', 'success', 2400); }
+      }
+    }
+
+    function openMbePreview() {
+      syncPublicBookingNode(false);
+      window.open(getMbeShareUrl(), '_blank');
+    }
+
+    function openMbeQrModal() {
+      const url = getMbeShareUrl();
+      const hotel = (saasRegistry.hotels && saasRegistry.hotels[currentHotelId]) || { name: 'ReservHotel' };
+      const titleEl = document.getElementById('mbeQrHotelTitle');
+      const imgEl = document.getElementById('mbeQrImg');
+      if (titleEl) titleEl.textContent = hotel.name;
+      if (imgEl) imgEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=10&data=${encodeURIComponent(url)}`;
+      const m = document.getElementById('mbeQrModal');
+      if (m) m.classList.remove('hidden');
+    }
+
+    function printMbeQrPoster() {
+      const url = getMbeShareUrl();
+      const hotel = (saasRegistry.hotels && saasRegistry.hotels[currentHotelId]) || { name: 'ReservHotel' };
+      const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=340x340&margin=10&data=${encodeURIComponent(url)}`;
+      const win = window.open('', '_blank', 'width=640,height=780');
+      if (!win) return;
+      win.document.write(`<html><head><meta charset="UTF-8"><title>${escHtml(hotel.name)} — QR</title></head><body style="font-family:Inter,Arial,sans-serif;text-align:center;padding:40px;color:#0f172a;">
+        <div style="max-width:420px;margin:0 auto;border:2px solid #e2e8f0;border-radius:24px;padding:32px;">
+          <div style="font-size:12px;font-weight:800;letter-spacing:0.14em;color:#5b54e6;text-transform:uppercase;">Onlayn Bron • 0% Komissiya</div>
+          <h1 style="font-size:26px;margin:10px 0 6px;">${escHtml(hotel.name)}</h1>
+          <p style="font-size:13px;color:#475569;margin:0 0 22px;">Kamerani yo‘naltiring va xona band qiling</p>
+          <img src="${qrSrc}" style="width:260px;height:260px;border:1px solid #e2e8f0;border-radius:16px;padding:8px;" />
+          <div style="margin-top:18px;font-size:12px;font-family:monospace;color:#5b54e6;font-weight:700;">${escHtml(url)}</div>
+        </div>
+        <script>window.onload=function(){setTimeout(function(){window.print();},350);};<\/script>
+      </body></html>`);
+      win.document.close();
+    }
+
+    async function syncPublicBookingNode(showToastMsg = false) {
+      if (!currentUser || !currentHotelId) return;
+      try {
+        const hotel = (saasRegistry.hotels && saasRegistry.hotels[currentHotelId]) || { name: 'ReservHotel' };
+        const publicRooms = (rooms || []).map(r => ({
+          id: String(r.id),
+          name: r.name || 'Standard',
+          floor: r.floor || '1-qavat',
+          beds: Number(r.beds) || 2,
+          price: Number(r.price) || 0,
+          photo: r.photo || ''
+        }));
+        const todayIso = toIsoDate(new Date());
+        // ONLY anonymized date ranges — NEVER expose guest names, phones, passports, or money!
+        const publicBusy = (bookings || [])
+          .filter(b => b && b.status !== 'Bekor qilingan' && b.status !== 'Chiqdi' && toIsoDate(b.checkOut) > todayIso)
+          .map(b => ({
+            room: String(b.room),
+            checkIn: toIsoDate(b.checkIn),
+            checkOut: toIsoDate(b.checkOut)
+          }));
+        const payload = {
+          info: {
+            hotelId: currentHotelId,
+            name: hotel.name || 'Hotel',
+            enabled: mbeSettings.enabled !== false,
+            address: mbeSettings.address || '',
+            phone: mbeSettings.phone || hotel.ownerPhone || '',
+            description: mbeSettings.description || ''
+          },
+          rooms: publicRooms,
+          busy: publicBusy,
+          updatedAt: new Date().toISOString()
+        };
+        const res = await dbPatch(`/public_booking/${currentHotelId}.json`, payload);
+        if (showToastMsg) {
+          showToast(res.ok ? '🌐 Onlayn bron sahifasi yangilandi!' : '⚠️ Firebase Rules da public_booking ruxsatini tekshiring', res.ok ? 'success' : 'error');
+        }
+      } catch (e) {
+        if (showToastMsg) showToast('⚠️ Onlayn sahifani yangilashda xatolik', 'error');
+      }
+    }
+
+    async function saveMbeSettings(showAlert = true) {
+      const tog = document.getElementById('mbeEnabledToggle');
+      const addr = document.getElementById('mbeAddressInput');
+      const ph = document.getElementById('mbePhoneInput');
+      const desc = document.getElementById('mbeDescInput');
+      mbeSettings = {
+        enabled: tog ? Boolean(tog.checked) : true,
+        address: addr ? addr.value.trim() : '',
+        phone: ph ? ph.value.trim() : '',
+        description: desc ? desc.value.trim() : ''
+      };
+      try { localStorage.setItem(storageKey('mbe_settings'), JSON.stringify(mbeSettings)); } catch (e) {}
+      await syncPublicBookingNode(showAlert);
+    }
+
+    async function fetchIncomingOnlineRequests(showToastOnEmpty = false) {
+      if (!currentUser || !currentHotelId) return;
+      try {
+        const res = await dbGet(`/public_booking/${currentHotelId}/requests.json`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const list = [];
+        if (data && typeof data === 'object') {
+          Object.entries(data).forEach(([k, v]) => {
+            if (v && typeof v === 'object' && (!v.reqStatus || v.reqStatus === 'pending')) {
+              list.push({ ...v, reqKey: k });
+            }
+          });
+        }
+        list.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+        incomingOnlineRequests = list;
+        const btn = document.getElementById('headerOnlineReqBtn');
+        const cnt = document.getElementById('headerOnlineReqCount');
+        if (btn && cnt) {
+          if (list.length > 0 && activeTabName !== 'saas') {
+            cnt.textContent = `Yangi: ${list.length}`;
+            btn.classList.remove('hidden');
+            btn.classList.add('inline-flex');
+          } else {
+            btn.classList.add('hidden');
+            btn.classList.remove('inline-flex');
+          }
+        }
+        const modal = document.getElementById('onlineRequestsModal');
+        if (modal && !modal.classList.contains('hidden')) renderOnlineRequestsModal();
+        if (showToastOnEmpty && !list.length) showToast('Yangi onlayn bron arizalari yo‘q', 'info', 2200);
+      } catch (e) {}
+    }
+
+    function openOnlineRequestsModal() {
+      const modal = document.getElementById('onlineRequestsModal');
+      if (!modal) return;
+      renderOnlineRequestsModal();
+      modal.classList.remove('hidden');
+      fetchIncomingOnlineRequests(false);
+    }
+
+    function closeOnlineRequestsModal() {
+      const modal = document.getElementById('onlineRequestsModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function renderOnlineRequestsModal() {
+      const box = document.getElementById('onlineRequestsList');
+      if (!box) return;
+      if (!incomingOnlineRequests.length) {
+        box.innerHTML = `<div class="p-8 text-center text-slate-400 font-semibold">Hozircha kutilayotgan onlayn bron arizalari yo‘q ✓</div>`;
+        return;
+      }
+      box.innerHTML = incomingOnlineRequests.map(req => {
+        const cleanTel = String(req.phone || '').replace(/[^\d+]/g, '');
+        return `<div class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-[#eef0ff] text-[#5b54e6] font-mono font-extrabold text-[10px]">${escHtml(req.code || 'WEB')}</span>
+                <span class="font-extrabold text-sm text-[#0f172a]">${escHtml(req.guestName || 'Mehmon')}</span>
+              </div>
+              <div class="text-[11px] text-slate-600 mt-1 font-medium">
+                Xona: <b>№ ${escHtml(req.room)} (${escHtml(req.roomName || '')})</b> • ${escHtml(req.checkIn)} → ${escHtml(req.checkOut)} (${Number(req.nights) || 1} tun, ${Number(req.guestsCount) || 1} kishi)
+              </div>
+              ${req.notes ? `<div class="text-[11px] text-slate-500 mt-1 italic">“${escHtml(req.notes)}”</div>` : ''}
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-extrabold text-emerald-600 text-xs tabular-nums">${formatMoney(req.total || 0)}</div>
+              <div class="text-[10px] text-slate-400">${escHtml(req.arrivalTime || '14:00')}</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
+            <div class="flex items-center gap-1.5">
+              ${cleanTel ? `<a href="tel:${cleanTel}" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 font-semibold text-[11px]">📞 ${escHtml(req.phone)}</a>` : ''}
+              ${cleanTel ? `<a href="https://t.me/${cleanTel}" target="_blank" class="px-2.5 py-1 rounded-lg bg-sky-50 border border-sky-200 text-sky-700 font-semibold text-[11px]">✈️ TG</a>` : ''}
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="declineOnlineRequest('${req.reqKey}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-[11px]">Rad etish</button>
+              <button type="button" onclick="acceptOnlineRequest('${req.reqKey}')" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] shadow-xs">✅ Kalendarga qo‘shish</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    async function acceptOnlineRequest(reqKey) {
+      const req = incomingOnlineRequests.find(x => x.reqKey === reqKey);
+      if (!req) return;
+      // Pick requested room or another free room in the same category
+      let targetRoomId = String(req.room || '');
+      const cIn = toIsoDate(req.checkIn), cOut = toIsoDate(req.checkOut);
+      if (checkOverbooking(targetRoomId, cIn, cOut, null, req.arrivalTime || '14:00', '12:00')) {
+        const alt = rooms.find(r => r.name === req.roomName && !checkOverbooking(r.id, cIn, cOut, null, req.arrivalTime || '14:00', '12:00'));
+        if (alt) targetRoomId = String(alt.id);
+        else {
+          showToast(`⛔ № ${targetRoomId} xonasi ${cIn} → ${cOut} sanalarida band bo‘lib qolgan!`, 'error', 4000);
+          return;
+        }
+      }
+      const nights = diffNights(cIn, cOut);
+      const rate = Number(req.rate) || 0;
+      const newBk = {
+        id: 'bk_' + Date.now(),
+        room: targetRoomId,
+        checkIn: cIn,
+        checkInTime: req.arrivalTime || '14:00',
+        checkOut: cOut,
+        checkOutTime: '12:00',
+        nights,
+        guestName: req.guestName || 'Onlayn mehmon',
+        phone: req.phone || '',
+        passport: '',
+        guestsCount: Number(req.guestsCount) || 1,
+        source: 'Onlayn bron (Sayt)',
+        rate,
+        extra: 0,
+        extraServices: [],
+        total: nights * rate,
+        payments: [],
+        paid: 0,
+        payType: "To'lanmagan",
+        status: 'Bron',
+        notes: [req.code ? `[${req.code}]` : '', req.notes || ''].filter(Boolean).join(' ')
+      };
+      bookings.push(newBk);
+      recordAuditAction('Onlayn bron tasdiqlandi', `№ ${newBk.room} • ${newBk.guestName} (${cIn} → ${cOut})`);
+      sendHotelTelegramNotification('onNewBooking', `🌐 <b>Yangi ONLAYN bron tasdiqlandi</b>
+🚪 Xona: <b>№ ${escapeTgHtml(newBk.room)}</b>
+👤 Mehmon: <b>${escapeTgHtml(newBk.guestName)}</b> (${escapeTgHtml(newBk.phone)})
+📅 Sana: ${cIn} → ${cOut} (${nights} tun)
+💰 Jami: <b>${formatMoney(newBk.total)}</b>`);
+      saveAllLocal();
+      const bkPatch = {}; addCollectionPatchItem(bkPatch, 'bookings', newBk.id, newBk);
+      await patchHotelCloud(bkPatch);
+      await dbPatch(`/public_booking/${currentHotelId}/requests/${safeFbKey(reqKey)}.json`, { reqStatus: 'accepted', bookingId: newBk.id });
+      incomingOnlineRequests = incomingOnlineRequests.filter(x => x.reqKey !== reqKey);
+      renderOnlineRequestsModal();
+      refreshAllViews(false);
+      syncPublicBookingNode(false);
+      fetchIncomingOnlineRequests(false);
+      showToast(`✅ ${newBk.guestName} (№ ${newBk.room}) kalendarga qo‘shildi!`, 'success', 3200);
+    }
+
+    async function declineOnlineRequest(reqKey) {
+      if (!(await rhConfirm('Ushbu onlayn bron arizasini rad etmoqchimisiz?', { danger: true }))) return;
+      await dbPatch(`/public_booking/${currentHotelId}/requests/${safeFbKey(reqKey)}.json`, { reqStatus: 'declined' });
+      incomingOnlineRequests = incomingOnlineRequests.filter(x => x.reqKey !== reqKey);
+      renderOnlineRequestsModal();
+      fetchIncomingOnlineRequests(false);
+      showToast('Ariza rad etildi', 'info', 2200);
+    }
+
+    // ==================== PUBLIC GUEST VIEW ENGINE (?book=hotel_id) ====================
+    let mbePublicState = {
+      hotelId: '',
+      lang: localStorage.getItem('rh_lang') || 'uz',
+      info: null,
+      rooms: [],
+      busy: [],
+      guests: 2,
+      selectedCat: null,
+      arrivalTime: '14:00'
+    };
+
+    const MBE_I18N = {
+      uz: {
+        verified: 'Rasmiy onlayn bron • 0% komissiya',
+        lblIn: 'Kirish sanasi', lblOut: 'Chiqish sanasi', lblGuests: 'Mehmonlar', guestsUnit: 'kishi', night: 'tun',
+        roomsHeading: 'Mavjud xonalar', availCount: 'ta toifa mavjud', freeLeft: 'ta bo‘sh', soldOut: 'Tanlangan sanada band',
+        perNight: '/ tun', totalFor: 'tun jami:', selectBtn: 'Tanlash →', upTo: 'kishigacha',
+        coTitle: 'Bronni rasmiylashtirish', payNote: 'Joyida to‘lov • Bekor qilish bepul',
+        lblName: 'Ismingiz (F.I.SH) *', lblPhone: 'Telefon raqamingiz *', lblArrival: 'Taxminiy kelish vaqti', lblNotes: 'Qo‘shimcha istak (ixtiyoriy)',
+        submitBtn: 'Bronni tasdiqlash →', sending: 'Yuborilmoqda...',
+        succTitle: 'Bron arizangiz qabul qilindi!', succSub: 'Mehmonxona administratori tez orada tasdiqlash uchun bog‘lanadi.',
+        closedMsg: 'Ushbu mehmonxona uchun onlayn bron sahifasi hozircha faol emas.'
+      },
+      ru: {
+        verified: 'Официальное бронирование • 0% комиссии',
+        lblIn: 'Заезд', lblOut: 'Выезд', lblGuests: 'Гости', guestsUnit: 'чел.', night: 'ноч.',
+        roomsHeading: 'Доступные номера', availCount: 'категорий', freeLeft: 'свободно', soldOut: 'Занято на эти даты',
+        perNight: '/ ночь', totalFor: 'ноч. итого:', selectBtn: 'Выбрать →', upTo: 'до',
+        coTitle: 'Оформление брони', payNote: 'Оплата на месте • Без предоплаты',
+        lblName: 'Ваше имя *', lblPhone: 'Номер телефона *', lblArrival: 'Примерное время заезда', lblNotes: 'Пожелания (необязательно)',
+        submitBtn: 'Подтвердить бронь →', sending: 'Отправка...',
+        succTitle: 'Заявка на бронь принята!', succSub: 'Администратор отеля свяжется с вами в ближайшее время.',
+        closedMsg: 'Онлайн-бронирование для этого отеля временно отключено.'
+      },
+      en: {
+        verified: 'Direct Official Booking • 0% Commission',
+        lblIn: 'Check-in', lblOut: 'Check-out', lblGuests: 'Guests', guestsUnit: 'guests', night: 'night(s)',
+        roomsHeading: 'Available Rooms', availCount: 'room types', freeLeft: 'left', soldOut: 'Sold out for these dates',
+        perNight: '/ night', totalFor: 'night(s) total:', selectBtn: 'Select →', upTo: 'Up to',
+        coTitle: 'Complete Your Booking', payNote: 'Pay at property • Free cancellation',
+        lblName: 'Full Name *', lblPhone: 'Phone Number *', lblArrival: 'Estimated arrival time', lblNotes: 'Special requests (optional)',
+        submitBtn: 'Confirm Reservation →', sending: 'Submitting...',
+        succTitle: 'Reservation Request Received!', succSub: 'The hotel reception will contact you shortly to confirm.',
+        closedMsg: 'Online booking is currently paused for this property.'
+      }
+    };
+
+    function setMbeLang(lang) {
+      if (!MBE_I18N[lang]) return;
+      mbePublicState.lang = lang;
+      localStorage.setItem('rh_lang', lang);
+      document.querySelectorAll('[data-mbe-lang]').forEach(btn => {
+        const active = btn.getAttribute('data-mbe-lang') === lang;
+        btn.className = active
+          ? 'px-2 py-1 rounded-md transition bg-white text-[#131b3a]'
+          : 'px-2 py-1 rounded-md transition text-white/80 hover:text-white';
+      });
+      const t = MBE_I18N[lang];
+      const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setT('mbeVerifiedLabel', t.verified);
+      setT('mbeLblIn', t.lblIn);
+      setT('mbeLblOut', t.lblOut);
+      setT('mbeLblGuests', t.lblGuests);
+      setT('mbeLblGuestsUnit', t.guestsUnit);
+      setT('mbeRoomsHeading', t.roomsHeading);
+      setT('mbeCoTitle', t.coTitle);
+      setT('mbeCoPayNote', t.payNote);
+      setT('mbeLblName', t.lblName);
+      setT('mbeLblPhone', t.lblPhone);
+      setT('mbeLblArrival', t.lblArrival);
+      setT('mbeLblNotes', t.lblNotes);
+      setT('mbeSubmitBtn', t.submitBtn);
+      setT('mbeSuccTitle', t.succTitle);
+      setT('mbeSuccSub', t.succSub);
+      renderMbeRooms();
+    }
+
+    function stepMbeGuests(delta) {
+      mbePublicState.guests = Math.min(10, Math.max(1, mbePublicState.guests + delta));
+      const gEl = document.getElementById('mbeGuestsVal');
+      if (gEl) gEl.textContent = String(mbePublicState.guests);
+      renderMbeRooms();
+    }
+
+    function onMbeDateChange() {
+      const inEl = document.getElementById('mbeCheckIn');
+      const outEl = document.getElementById('mbeCheckOut');
+      const today = toIsoDate(new Date());
+      if (inEl.value < today) inEl.value = today;
+      if (outEl.value <= inEl.value) outEl.value = addDays(inEl.value, 1);
+      renderMbeRooms();
+    }
+
+    function isMbeRoomFree(roomId, cIn, cOut) {
+      return !(mbePublicState.busy || []).some(b => String(b.room) === String(roomId) && cIn < b.checkOut && cOut > b.checkIn);
+    }
+
+    function renderMbeRooms() {
+      const grid = document.getElementById('mbeRoomsGrid');
+      if (!grid) return;
+      const t = MBE_I18N[mbePublicState.lang] || MBE_I18N.uz;
+      const cIn = document.getElementById('mbeCheckIn').value;
+      const cOut = document.getElementById('mbeCheckOut').value;
+      const nights = diffNights(cIn, cOut);
+      const nBadge = document.getElementById('mbeNightsBadge');
+      if (nBadge) nBadge.textContent = `${nights} ${t.night}`;
+
+      if (mbePublicState.info && mbePublicState.info.enabled === false) {
+        grid.innerHTML = `<div class="md:col-span-2 p-10 rounded-2xl bg-white border border-slate-200 text-center text-sm font-semibold text-slate-500">${t.closedMsg}</div>`;
+        return;
+      }
+
+      // Group rooms by category (name + beds + price)
+      const groupsMap = new Map();
+      (mbePublicState.rooms || []).forEach(r => {
+        const key = `${r.name}|${r.beds}|${r.price}`;
+        if (!groupsMap.has(key)) {
+          groupsMap.set(key, { name: r.name, beds: Number(r.beds) || 2, price: Number(r.price) || 0, photo: r.photo || '', rooms: [] });
+        } else if (!groupsMap.get(key).photo && r.photo) {
+          groupsMap.get(key).photo = r.photo;
+        }
+        groupsMap.get(key).rooms.push(r);
+      });
+
+      const cats = [...groupsMap.values()].sort((a, b) => a.price - b.price);
+      const sumEl = document.getElementById('mbeAvailSummary');
+      if (sumEl) sumEl.textContent = `${cats.length} ${t.availCount}`;
+
+      if (!cats.length) {
+        grid.innerHTML = `<div class="md:col-span-2 p-10 rounded-2xl bg-white border border-slate-200 text-center text-sm text-slate-400">Hozircha xonalar kiritilmagan.</div>`;
+        return;
+      }
+
+      const cardPalettes = [
+        'from-[#1e1b4b] via-[#312e81] to-[#4338ca]',
+        'from-[#0f172a] via-[#1e293b] to-[#334155]',
+        'from-[#064e3b] via-[#065f46] to-[#047857]',
+        'from-[#1e293b] via-[#3b0764] to-[#5b21b6]'
+      ];
+
+      grid.innerHTML = cats.map((cat, idx) => {
+        const freeRooms = cat.rooms.filter(r => isMbeRoomFree(r.id, cIn, cOut));
+        const fitsGuests = cat.beds >= mbePublicState.guests;
+        const canBook = freeRooms.length > 0;
+        const totalPrice = nights * cat.price;
+        const pal = cardPalettes[idx % cardPalettes.length];
+        const statusPill = canBook
+          ? `<span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-[10.5px] font-bold">${freeRooms.length} ${t.freeLeft}</span>`
+          : `<span class="px-2.5 py-1 rounded-full bg-rose-500/25 text-rose-200 border border-rose-400/30 text-[10.5px] font-bold">${t.soldOut}</span>`;
+
+        const headerBlock = cat.photo
+          ? `<div onclick="openMbePhotoLightbox(this)" data-photo="${cat.photo}" data-caption="${escHtml(cat.name)}" class="relative h-48 bg-slate-900 overflow-hidden cursor-zoom-in group">
+               <img src="${cat.photo}" alt="${escHtml(cat.name)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+               <div class="absolute inset-0 bg-gradient-to-t from-[#0b1024]/85 via-[#0b1024]/20 to-black/25"></div>
+               <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                 <span class="px-2.5 py-0.5 rounded-lg bg-black/45 backdrop-blur-sm text-white text-[10.5px] font-bold">${t.upTo} ${cat.beds} ${t.guestsUnit}</span>
+                 ${statusPill}
+               </div>
+               <div class="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between gap-2 text-white">
+                 <div>
+                   <h3 class="text-lg font-extrabold tracking-tight drop-shadow-xs">${escHtml(cat.name)}</h3>
+                   <div class="flex flex-wrap gap-1.5 mt-1 text-[10px] font-semibold text-white/90">
+                     <span class="px-2 py-0.5 rounded-md bg-white/15 backdrop-blur-xs">Wi-Fi</span>
+                     <span class="px-2 py-0.5 rounded-md bg-white/15 backdrop-blur-xs">AC</span>
+                     <span class="px-2 py-0.5 rounded-md bg-white/15 backdrop-blur-xs">24/7</span>
+                   </div>
+                 </div>
+                 <span class="px-2 py-1 rounded-lg bg-black/45 backdrop-blur-xs text-[10px] font-bold text-white/90 shrink-0">🔍</span>
+               </div>
+             </div>`
+          : `<div class="p-4 bg-gradient-to-br ${pal} text-white relative overflow-hidden">
+               <div class="flex items-center justify-between gap-2">
+                 <span class="px-2.5 py-0.5 rounded-lg bg-white/15 text-[10.5px] font-bold">${t.upTo} ${cat.beds} ${t.guestsUnit}</span>
+                 ${statusPill}
+               </div>
+               <h3 class="text-lg font-extrabold tracking-tight mt-4">${escHtml(cat.name)}</h3>
+               <div class="flex flex-wrap gap-1.5 mt-2.5 text-[10px] font-semibold text-white/85">
+                 <span class="px-2 py-0.5 rounded-md bg-white/10">Wi-Fi</span>
+                 <span class="px-2 py-0.5 rounded-md bg-white/10">AC</span>
+                 <span class="px-2 py-0.5 rounded-md bg-white/10">24/7 Reception</span>
+               </div>
+             </div>`;
+
+        return `<article class="mbe-room-card flex flex-col justify-between ${!canBook ? 'opacity-65' : ''}">
+          ${headerBlock}
+          <div class="p-4 flex items-end justify-between gap-3">
+            <div>
+              <div class="text-base font-extrabold text-[#0f172a] tabular-nums">${cat.price.toLocaleString('ru-RU')} <span class="text-xs font-semibold text-slate-400">so‘m ${t.perNight}</span></div>
+              <div class="text-[11px] font-semibold text-[#5b54e6] mt-0.5 tabular-nums">${nights} ${t.totalFor} ${formatMoney(totalPrice)}</div>
+              ${!fitsGuests && canBook ? `<div class="text-[10px] text-amber-600 font-semibold mt-0.5">⚠️ ${cat.beds} o‘rinli xona</div>` : ''}
+            </div>
+            <button type="button" ${canBook ? `onclick="openMbeCheckout('${escHtml(cat.name).replace(/'/g, "\\'")}', '${freeRooms[0].id}', ${cat.price})"` : 'disabled'}
+              class="px-4 py-2.5 rounded-xl text-xs font-bold transition shrink-0 ${canBook ? 'bg-[#5b54e6] hover:bg-[#4942d4] text-white shadow-xs' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}">
+              ${t.selectBtn}
+            </button>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    function openMbePhotoLightbox(el) {
+      const src = el && el.getAttribute('data-photo');
+      if (!src) return;
+      document.getElementById('mbeLightboxImg').src = src;
+      document.getElementById('mbeLightboxCaption').textContent = el.getAttribute('data-caption') || '';
+      document.getElementById('mbePhotoLightbox').classList.remove('hidden');
+    }
+
+    function openMbeCheckout(roomName, roomId, price) {
+      const cIn = document.getElementById('mbeCheckIn').value;
+      const cOut = document.getElementById('mbeCheckOut').value;
+      const nights = diffNights(cIn, cOut);
+      mbePublicState.selectedCat = { roomName, roomId, price, cIn, cOut, nights, total: nights * price };
+      document.getElementById('mbeCoRoomName').textContent = roomName;
+      document.getElementById('mbeCoDatesText').textContent = `${cIn} → ${cOut} • ${nights} ${MBE_I18N[mbePublicState.lang].night} • ${mbePublicState.guests} ${MBE_I18N[mbePublicState.lang].guestsUnit}`;
+      document.getElementById('mbeCoTotalPrice').textContent = formatMoney(nights * price);
+      document.getElementById('mbeCheckoutForm').classList.remove('hidden');
+      document.getElementById('mbeSuccessBox').classList.add('hidden');
+      document.getElementById('mbeFormError').classList.add('hidden');
+      document.getElementById('mbeCheckoutModal').classList.remove('hidden');
+    }
+
+    function closeMbeCheckout() {
+      document.getElementById('mbeCheckoutModal').classList.add('hidden');
+    }
+
+    function selectMbeArrivalTime(tm, btn) {
+      mbePublicState.arrivalTime = tm;
+      document.querySelectorAll('#mbeArrivalPills .mbe-time-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    async function submitMbeBooking(e) {
+      e.preventDefault();
+      const sel = mbePublicState.selectedCat;
+      if (!sel) return;
+      const guestName = document.getElementById('mbeGuestName').value.trim();
+      const phone = document.getElementById('mbeGuestPhone').value.trim();
+      const notes = document.getElementById('mbeGuestNotes').value.trim();
+      const errBox = document.getElementById('mbeFormError');
+      const btn = document.getElementById('mbeSubmitBtn');
+      const t = MBE_I18N[mbePublicState.lang] || MBE_I18N.uz;
+
+      if (!guestName || !phone) return;
+      errBox.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = t.sending;
+
+      const reqId = 'req_' + Date.now();
+      const code = 'RH-' + String(Date.now()).slice(-4);
+      const payload = {
+        id: reqId,
+        code,
+        room: sel.roomId,
+        roomName: sel.roomName,
+        checkIn: sel.cIn,
+        checkOut: sel.cOut,
+        nights: sel.nights,
+        guestsCount: mbePublicState.guests,
+        rate: sel.price,
+        total: sel.total,
+        guestName,
+        phone,
+        arrivalTime: mbePublicState.arrivalTime || '14:00',
+        notes,
+        reqStatus: 'pending',
+        createdAt: new Date().toISOString()
+      };
+
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/public_booking/${encodeURIComponent(mbePublicState.hotelId)}/requests/${reqId}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('WRITE_FAILED');
+
+        document.getElementById('mbeCheckoutForm').classList.add('hidden');
+        document.getElementById('mbeSuccessBox').classList.remove('hidden');
+        document.getElementById('mbeSuccCode').textContent = code;
+        document.getElementById('mbeSuccRoom').textContent = sel.roomName;
+        document.getElementById('mbeSuccDates').textContent = `${sel.cIn} → ${sel.cOut}`;
+        document.getElementById('mbeSuccTotal').textContent = formatMoney(sel.total);
+
+        const hPhone = String((mbePublicState.info && mbePublicState.info.phone) || '').replace(/[^\d+]/g, '');
+        const tgBtn = document.getElementById('mbeSuccTgBtn');
+        if (tgBtn && hPhone) {
+          tgBtn.href = `https://t.me/${hPhone}`;
+          tgBtn.classList.remove('hidden');
+        }
+        e.target.reset();
+      } catch (err) {
+        errBox.textContent = 'Yuborishda xatolik yuz berdi. Iltimos, telefon orqali bog‘laning.';
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = t.submitBtn;
+      }
+    }
+
+    async function initPublicBookingMode(hotelId) {
+      const splash = document.getElementById('splashScreen');
+      const login = document.getElementById('loginScreen');
+      const shell = document.getElementById('appShell');
+      const root = document.getElementById('publicBookingRoot');
+      if (splash) splash.style.display = 'none';
+      if (login) login.classList.add('hidden');
+      if (shell) shell.classList.add('hidden');
+      if (root) root.classList.remove('hidden');
+
+      mbePublicState.hotelId = hotelId;
+      const today = toIsoDate(new Date());
+      document.getElementById('mbeCheckIn').min = today;
+      document.getElementById('mbeCheckIn').value = today;
+      document.getElementById('mbeCheckOut').min = addDays(today, 1);
+      document.getElementById('mbeCheckOut').value = addDays(today, 1);
+      setMbeLang(mbePublicState.lang);
+
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/public_booking/${encodeURIComponent(hotelId)}.json?t=${Date.now()}`);
+        const data = await res.json();
+        if (data && typeof data === 'object' && data.info) {
+          mbePublicState.info = data.info;
+          mbePublicState.rooms = Array.isArray(data.rooms) ? data.rooms : (data.rooms ? Object.values(data.rooms) : []);
+          mbePublicState.busy = Array.isArray(data.busy) ? data.busy : (data.busy ? Object.values(data.busy) : []);
+          const hName = data.info.name || hotelId;
+          document.title = `${hName} — Onlayn Bron`;
+          document.getElementById('mbeHotelName').textContent = hName;
+          document.getElementById('mbeHotelMonogram').textContent = hName.trim().charAt(0).toUpperCase();
+          document.getElementById('mbeHotelDesc').textContent = data.info.description || 'Qulay xonalar, tezkor joylashtirish va 0% komissiyasiz to‘g‘ridan-to‘g‘ri onlayn bron.';
+          const addrEl = document.getElementById('mbeHotelAddrPill');
+          if (addrEl && data.info.address) { addrEl.textContent = `📍 ${data.info.address}`; addrEl.classList.remove('hidden'); }
+          const phEl = document.getElementById('mbeHotelPhonePill');
+          if (phEl && data.info.phone) { phEl.textContent = `📞 ${data.info.phone}`; phEl.href = `tel:${String(data.info.phone).replace(/[^\d+]/g, '')}`; phEl.classList.remove('hidden'); }
+          renderMbeRooms();
+        } else {
+          document.getElementById('mbeHotelName').textContent = 'Mehmonxona topilmadi';
+          document.getElementById('mbeRoomsGrid').innerHTML = `<div class="md:col-span-2 p-8 rounded-2xl bg-white border border-slate-200 text-center text-xs text-slate-500">Ushbu mehmonxona hali onlayn bron sahifasini faollashtirmagan.</div>`;
+        }
+      } catch (e) {
+        document.getElementById('mbeHotelName').textContent = 'Ulanish xatosi';
+      }
+    }
+
+    const _rhUrlBookId = new URLSearchParams(window.location.search).get('book');
+    if (_rhUrlBookId) {
+      initPublicBookingMode(_rhUrlBookId.trim());
+    } else {
+      loadStoredAuthSession();
+      if (currentUser) initApp();
+    }
   </script>
 
   <script>
