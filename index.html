@@ -4259,11 +4259,12 @@
     }
 
     async function patchSaasRegistry(patchObj) {
-      if (!patchObj || !Object.keys(patchObj).length) return;
+      if (!patchObj || !Object.keys(patchObj).length) return null;
       const ts = new Date().toISOString();
       const payload = Object.assign({}, patchObj, { updatedAt: ts });
-      await dbPatch('/saas_registry.json', payload);
-      window._rhLastRegStamp = ts;
+      const res = await dbPatch('/saas_registry.json', payload);
+      if (res && res.ok) window._rhLastRegStamp = ts;
+      return res;
     }
 
     function normalizeLegacyPin(pin, email = '') {
@@ -4626,7 +4627,7 @@
             const upgradedPins = upgradeLegacyUserPins();
             saveAllLocal();
             if (upgradedPins) {
-              await saveSaasRegistry();
+              if (isCeoCreator()) await saveSaasRegistry();
               await pushAllToCloud(false);
             }
           }
@@ -4941,13 +4942,14 @@
         const trialDays = 14;
         const trialExpiresAt = addDays(todayIso, trialDays);
 
+        const ownerPinHash = await hashPin(ownerPin);
         saasRegistry.hotels[newHotelId] = {
           id: newHotelId,
           name: hotelName,
           ownerEmail,
           ownerName,
           ownerPhone,
-          ownerPin,
+          ownerPinHash,
           plan: '14 kunlik bepul Demo (Self-Signup)',
           trialDays,
           trialExpiresAt,
@@ -4960,11 +4962,15 @@
           name: ownerName,
           phone: ownerPhone,
           role: 'Admin',
-          pin: ownerPin,
+          pinHash: ownerPinHash,
           active: true,
           isOwner: true
         };
-        await saveSaasRegistry();
+        const regRes = await patchSaasRegistry({
+          [`hotels/${safeFbKey(newHotelId)}`]: saasRegistry.hotels[newHotelId],
+          [`emailMap/${encodeEmailKey(ownerEmail)}`]: saasRegistry.emailMap[ownerEmail]
+        });
+        if (regRes && !regRes.ok) throw new Error('SAAS_REG_DENIED');
 
         await dbPut(`/hotels/${newHotelId}.json`, {
           bookings: [],
