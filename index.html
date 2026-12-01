@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ReservHotel PMS — Mehmonxona Boshqaruv Tizimi</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <link rel="shortcut icon" type="image/jpeg" href="logo.jpg" />
@@ -14,7 +14,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22ReservHotel%20PMS%20%E2%80%94%20Mehmonxona%20Boshqaruv%20Tizimi%22%2C%20%22short_name%22%3A%20%22ReservHotel%22%2C%20%22description%22%3A%20%22Bulutli%20mehmonxona%20va%20xostel%20boshqaruv%20tizimi%20%28Cloud%20PMS%29%22%2C%20%22start_url%22%3A%20%22./%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%23131b3a%22%2C%20%22theme_color%22%3A%20%22%235b54e6%22%2C%20%22orientation%22%3A%20%22any%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22logo.jpg%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image/jpeg%22%7D%2C%20%7B%22src%22%3A%20%22logo.jpg%22%2C%20%22sizes%22%3A%20%22512x512%22%2C%20%22type%22%3A%20%22image/jpeg%22%7D%5D%7D" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
     body {
@@ -3756,6 +3756,7 @@
   </div>
   <script>
     const MIN_PASSWORD_LENGTH = 6;
+    function safeJsonParse(s, fb) { try { return JSON.parse(s); } catch (e) { return (fb === undefined ? null : fb); } }
 
     function escHtml(str) {
       return String(str ?? '')
@@ -3808,7 +3809,7 @@
         headerEl.className = danger
           ? 'px-5 py-3.5 bg-gradient-to-r from-rose-700 to-rose-600 text-white flex items-center justify-between'
           : 'px-5 py-3.5 bg-gradient-to-r from-[#131b3a] to-[#5b54e6] text-white flex items-center justify-between';
-        titleEl.innerHTML = `<span>${danger ? '⚠️' : (mode === 'prompt' ? '✏️' : '🔔')}</span><span>${title}</span>`;
+        titleEl.innerHTML = `<span>${danger ? '⚠️' : (mode === 'prompt' ? '✏️' : '🔔')}</span><span>${escHtml(title)}</span>`;
         msgEl.textContent = message;
         okBtn.textContent = okText;
         okBtn.className = danger
@@ -4251,8 +4252,9 @@
         if (showAlert) showToast('O‘zgarishlar bulutga saqlandi!', 'success');
         if (Object.keys(finalPatch).some(k => k.startsWith('bookings/') || k.startsWith('rooms/'))) syncPublicBookingNode(false);
       } catch (err) {
+        if (/HTTP_40[13]/.test(String(err && err.message))) { if (syncTextEl) syncTextEl.textContent = 'Bulutli tizim: Ruxsat yo‘q ⛔'; showToast('⛔ Bulutga yozishga ruxsat yo‘q! O‘zgarish saqlanmadi.', 'error', 6000); } else {
         try { localStorage.setItem(storageKey('pending_offline_sync'), '1'); } catch (e) {}
-        if (syncTextEl) syncTextEl.textContent = 'Bulutli tizim: Oflayn saqlandi';
+        if (syncTextEl) syncTextEl.textContent = 'Bulutli tizim: Oflayn saqlandi'; }
       } finally {
         isPushingNow = false;
       }
@@ -4274,6 +4276,7 @@
     }
 
     function upgradeLegacyUserPins() {
+      return false; // zaif '123456' standart parol yaratish o'chirildi
       let changed = false;
       if (Array.isArray(allowedUsers)) {
         allowedUsers.forEach(u => {
@@ -4396,7 +4399,7 @@
       }
     };
 
-    let currentUser = JSON.parse(sessionStorage.getItem('rh_saas_session')) || null;
+    let currentUser = safeJsonParse(sessionStorage.getItem('rh_saas_session')) || null;
     let currentHotelId = sessionStorage.getItem('rh_active_hotel') || DEFAULT_HOTEL_ID;
     let rooms = [], bookings = [], allowedUsers = [], dailyExpenses = [], dailyManualEntries = [], dailyShiftAdmins = {}, dailyShiftLocks = {}, auditLogs = [];
     const DEFAULT_TELEGRAM_SETTINGS = { enabled: false, botToken: '', chatId: '', onNewBooking: true, onPayment: true, onCheckInOut: true, onCancel: true, onShiftClose: true, onExpense: true };
@@ -4416,19 +4419,19 @@
     function getFallbackRooms() { return currentHotelId === DEFAULT_HOTEL_ID ? DEFAULT_FAYZ_ROOMS : DEFAULT_NEW_HOTEL_ROOMS; }
 
     function loadLocalHotelCache() {
-      const cachedRooms = JSON.parse(localStorage.getItem(storageKey('rooms')));
+      const cachedRooms = safeJsonParse(localStorage.getItem(storageKey('rooms')));
       rooms = (Array.isArray(cachedRooms) && cachedRooms.length > 0) ? cachedRooms : getFallbackRooms();
-      bookings = JSON.parse(localStorage.getItem(storageKey('bookings'))) || [];
-      allowedUsers = JSON.parse(localStorage.getItem(storageKey('users'))) || [];
-      dailyExpenses = JSON.parse(localStorage.getItem(storageKey('daily_expenses'))) || [];
-      dailyManualEntries = JSON.parse(localStorage.getItem(storageKey('daily_manual'))) || [];
-      dailyShiftAdmins = JSON.parse(localStorage.getItem(storageKey('daily_shift_admins'))) || {};
-      dailyShiftLocks = JSON.parse(localStorage.getItem(storageKey('daily_shift_locks'))) || {};
-      auditLogs = JSON.parse(localStorage.getItem(storageKey('audit_logs'))) || [];
+      bookings = safeJsonParse(localStorage.getItem(storageKey('bookings'))) || [];
+      allowedUsers = safeJsonParse(localStorage.getItem(storageKey('users'))) || [];
+      dailyExpenses = safeJsonParse(localStorage.getItem(storageKey('daily_expenses'))) || [];
+      dailyManualEntries = safeJsonParse(localStorage.getItem(storageKey('daily_manual'))) || [];
+      dailyShiftAdmins = safeJsonParse(localStorage.getItem(storageKey('daily_shift_admins'))) || {};
+      dailyShiftLocks = safeJsonParse(localStorage.getItem(storageKey('daily_shift_locks'))) || {};
+      auditLogs = safeJsonParse(localStorage.getItem(storageKey('audit_logs'))) || [];
       hotelShiftCount = Math.min(4, Math.max(1, Number(localStorage.getItem(storageKey('shift_count'))) || 2));
-      const cachedTg = JSON.parse(localStorage.getItem(storageKey('telegram_settings')) || 'null');
+      const cachedTg = safeJsonParse(localStorage.getItem(storageKey('telegram_settings')) || 'null');
       telegramSettings = cachedTg && typeof cachedTg === 'object' ? { ...DEFAULT_TELEGRAM_SETTINGS, ...cachedTg } : { ...DEFAULT_TELEGRAM_SETTINGS };
-      const cachedMbe = JSON.parse(localStorage.getItem(storageKey('mbe_settings')) || 'null');
+      const cachedMbe = safeJsonParse(localStorage.getItem(storageKey('mbe_settings')) || 'null');
       mbeSettings = cachedMbe && typeof cachedMbe === 'object' ? { ...DEFAULT_MBE_SETTINGS, ...cachedMbe } : { ...DEFAULT_MBE_SETTINGS };
       if (upgradeLegacyUserPins()) saveAllLocal();
     }
@@ -4686,8 +4689,9 @@
         if (syncTextEl) syncTextEl.textContent = 'Bulutli tizim: Faol ✓';
         if (showAlert) showToast('Ma’lumotlar bulutga saqlandi!', 'success');
       } catch (err) {
+        if (/HTTP_40[13]/.test(String(err && err.message))) { if (syncTextEl) syncTextEl.textContent = 'Bulutli tizim: Ruxsat yo‘q ⛔'; showToast('⛔ Bulutga yozishga ruxsat yo‘q! O‘zgarish saqlanmadi.', 'error', 6000); } else {
         try { localStorage.setItem(storageKey('pending_offline_sync'), '1'); } catch (e) {}
-        if (syncTextEl) syncTextEl.textContent = 'Bulutli tizim: Oflayn saqlandi';
+        if (syncTextEl) syncTextEl.textContent = 'Bulutli tizim: Oflayn saqlandi'; }
       } finally {
         isPushingNow = false;
       }
@@ -4975,7 +4979,7 @@
         await dbPut(`/hotels/${newHotelId}.json`, {
           bookings: [],
           rooms: DEFAULT_NEW_HOTEL_ROOMS,
-          users: [{ email: ownerEmail, name: ownerName, phone: ownerPhone, role: 'Admin', pin: ownerPin, active: true, isOwner: true }],
+          users: [{ email: ownerEmail, name: ownerName, phone: ownerPhone, role: 'Admin', pinHash: ownerPinHash, active: true, isOwner: true }],
           dailyExpenses: [],
           dailyManualEntries: [],
           dailyShiftAdmins: {},
@@ -5150,7 +5154,7 @@
       playStartupSound(); initApp();
     }
 
-    function logout() { clearAuthSession(); sessionStorage.removeItem('rh_saas_session'); sessionStorage.removeItem('rh_active_hotel'); location.reload(); }
+    function logout() { try { const ks = Object.keys(localStorage).filter(k => k.startsWith('rh_')); const pend = ks.some(k => k.endsWith('pending_offline_sync') && localStorage.getItem(k) === '1'); if (!pend) ks.filter(k => k !== 'rh_dark_mode').forEach(k => localStorage.removeItem(k)); } catch (e) {} clearAuthSession(); sessionStorage.removeItem('rh_saas_session'); sessionStorage.removeItem('rh_active_hotel'); location.reload(); }
 
     function updateHotelSwitcherUI() {
       const hotel = saasRegistry.hotels[currentHotelId] || { name: 'Fayz House', plan: 'Umrbod litsenziya' };
@@ -5188,7 +5192,7 @@
           return `<button type="button" onclick="switchActiveHotel('${h.id}')" class="w-full flex items-center justify-between gap-2 px-3 py-2.5 text-left hover:bg-white/10 transition ${isCur ? 'bg-[#5b54e6]/30' : ''}">
             <div class="flex items-center gap-2.5 min-w-0">
               <span class="w-7 h-7 rounded-full ${isCur ? 'bg-[#5b54e6] text-white' : 'bg-white/10 text-indigo-100'} font-bold text-xs flex items-center justify-center shrink-0">${letter}</span>
-              <div class="min-w-0"><div class="text-xs font-bold text-white truncate">${h.name}</div><div class="text-[10px] text-indigo-200/65 truncate">${h.ownerEmail}</div></div>
+              <div class="min-w-0"><div class="text-xs font-bold text-white truncate">${escHtml(h.name)}</div><div class="text-[10px] text-indigo-200/65 truncate">${escHtml(h.ownerEmail)}</div></div>
             </div>
             ${isCur ? '<span class="text-emerald-400 font-extrabold text-xs">✓</span>' : ''}
           </button>`;
@@ -5238,13 +5242,14 @@
       const trialDays = isDemoPlan ? Math.max(1, Number(document.getElementById('newHotelTrialDays').value) || 7) : (isYearlyPlan ? 365 : 0);
       const trialExpiresAt = trialDays > 0 ? addDays(toIsoDate(new Date()), trialDays) : '';
       await firebaseAuthSignUp(ownerEmail, ownerPin, false);
-      saasRegistry.hotels[newHotelId] = { id: newHotelId, name, ownerEmail, ownerName, ownerPin, plan, trialDays, trialExpiresAt, active: true, createdAt: toIsoDate(new Date()) };
-      saasRegistry.emailMap[ownerEmail] = { hotelId: newHotelId, name: ownerName, role: 'Admin', pin: ownerPin, active: true, isOwner: true };
+      const ownerPinHash = await hashPin(ownerPin);
+      saasRegistry.hotels[newHotelId] = { id: newHotelId, name, ownerEmail, ownerName, ownerPinHash, plan, trialDays, trialExpiresAt, active: true, createdAt: toIsoDate(new Date()) };
+      saasRegistry.emailMap[ownerEmail] = { hotelId: newHotelId, name: ownerName, role: 'Admin', pinHash: ownerPinHash, active: true, isOwner: true };
       await saveSaasRegistry();
 
       await dbPut(`/hotels/${newHotelId}.json`, {
         bookings: [], rooms: DEFAULT_NEW_HOTEL_ROOMS,
-        users: [{ email: ownerEmail, name: ownerName, role: 'Admin', pin: ownerPin, active: true, isOwner: true }],
+        users: [{ email: ownerEmail, name: ownerName, role: 'Admin', pinHash: ownerPinHash, active: true, isOwner: true }],
         dailyExpenses: [], dailyManualEntries: [], dailyShiftAdmins: {}, updatedAt: new Date().toISOString()
       });
 
@@ -5566,12 +5571,12 @@ Davom etasizmi?`, {
 
         return `<tr class="${isCurrent ? 'bg-[#eef0ff]/70' : ''}">
           <td class="p-3">
-            <div class="font-extrabold text-[#131b3a]">${h.name} ${isCurrent ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-[#5b54e6] text-white text-[9.5px]">Ochiq</span>' : ''} ${h.active === false ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[9.5px]">Blok</span>' : ''}</div>
+            <div class="font-extrabold text-[#131b3a]">${escHtml(h.name)} ${isCurrent ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-[#5b54e6] text-white text-[9.5px]">Ochiq</span>' : ''} ${h.active === false ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[9.5px]">Blok</span>' : ''}</div>
             ${statsHtml}
           </td>
           <td class="p-3 font-semibold text-slate-700">
             <div>${h.ownerEmail}</div>
-            <div class="text-[10px] text-slate-500">${h.ownerName || ''}</div>
+            <div class="text-[10px] text-slate-500">${escHtml(h.ownerName || '')}</div>
             ${contactLinks}
           </td>
           <td class="p-3 font-mono font-bold text-[#5b54e6] whitespace-nowrap">
@@ -6494,7 +6499,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
             <tr>
               <td style="text-align:center;">${idx + 1}</td>
               <td style="font-weight:bold;">№ ${r.room}</td>
-              <td style="font-weight:bold;">${r.guestName}</td>
+              <td style="font-weight:bold;">${escHtml(r.guestName)}</td>
               <td>${r.datesText}</td>
               <td>${formatMoney(r.rate)}</td>
               <td style="font-weight:bold;color:#047857;">${formatMoney(r.paid)}</td>
@@ -6506,7 +6511,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
         ? s.expenses.map((x, idx) => `
             <tr>
               <td style="text-align:center;">${idx + 1}</td>
-              <td style="font-weight:bold;">${x.title}</td>
+              <td style="font-weight:bold;">${escHtml(x.title)}</td>
               <td style="text-align:center;">${x.time || '-'}</td>
               <td>${x.createdBy || '-'}</td>
               <td style="font-weight:bold;color:#dc2626;text-align:right;">−${formatMoney(x.amount)}</td>
@@ -6596,7 +6601,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       if (!targetShift) return;
       const win = window.open('', '_blank', 'width=950,height=780');
       if (!win) return;
-      win.document.write(`<html><head><meta charset="UTF-8" /><title>${hotel.name} — ${shiftNum}-smena (${data.selectedDate})</title></head><body style="font-family:Arial,sans-serif;font-size:12px;padding:14px;color:#0f172a;">
+      win.document.write(`<html><head><meta charset="UTF-8" /><title>${escHtml(hotel.name)} — ${shiftNum}-smena (${data.selectedDate})</title></head><body style="font-family:Arial,sans-serif;font-size:12px;padding:14px;color:#0f172a;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
           <h2 style="margin:0;font-size:18px;">${hotel.name} — Kunlik Smena Hisoboti</h2>
           <div style="font-size:14px;font-weight:bold;">Sana: ${data.selectedDate}</div>
@@ -6617,7 +6622,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       });
       const shiftsToPrint = printAll ? data.shifts : (activeShiftObj ? [activeShiftObj] : data.shifts);
       const win = window.open('', '_blank', 'width=950,height=780'); if (!win) return;
-      win.document.write(`<html><head><meta charset="UTF-8" /><title>${hotel.name} — Hisobot (${data.selectedDate})</title></head><body style="font-family:Arial,sans-serif;font-size:12px;padding:14px;color:#0f172a;">
+      win.document.write(`<html><head><meta charset="UTF-8" /><title>${escHtml(hotel.name)} — Hisobot (${data.selectedDate})</title></head><body style="font-family:Arial,sans-serif;font-size:12px;padding:14px;color:#0f172a;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
           <h2 style="margin:0;font-size:18px;">${hotel.name} — Kunlik Hisobot</h2>
           <div style="font-size:14px;font-weight:bold;">Sana: ${data.selectedDate}</div>
@@ -6813,7 +6818,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
         <div class="p-3 flex items-center justify-between gap-2 hover:bg-sky-50/50 rounded-xl">
           <div class="min-w-0">
             <div class="font-extrabold text-[#131b3a]">Xona № ${r.id}</div>
-            <div class="text-[11px] text-slate-500 truncate">${r.floor || '1-qavat'} • ${r.name || 'Standard'} (${r.beds || 1} o‘rin)</div>
+            <div class="text-[11px] text-slate-500 truncate">${escHtml(r.floor || '1-qavat')} • ${escHtml(r.name || 'Standard')} (${r.beds || 1} o‘rin)</div>
           </div>
           <button type="button" onclick="markSingleDirtyRoomClean('${r.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] shadow-xs shrink-0 transition">✨ Toza qilish</button>
         </div>
@@ -7545,7 +7550,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
           white-space: nowrap;
           overflow: hidden;
         `;
-        ghost.innerHTML = `<span class="truncate">${st.b.guestName || 'Mehmon'}</span><span class="text-[10px] bg-white/20 px-1.5 py-0.5 rounded font-extrabold shrink-0">${st.nights} tun</span>`;
+        ghost.innerHTML = `<span class="truncate">${escHtml(st.b.guestName || 'Mehmon')}</span><span class="text-[10px] bg-white/20 px-1.5 py-0.5 rounded font-extrabold shrink-0">${st.nights} tun</span>`;
         document.body.appendChild(ghost);
         st.ghostEl = ghost;
       }
@@ -7948,7 +7953,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       const paid = payments.reduce((s, x) => s + x.amount, 0), total = (nights * rate) + extra;
       const existing = editId ? bookings.find(x => x.id === editId) : null;
       const payload = {
-        id: editId || 'bk_' + Date.now(), room, checkIn, checkInTime, checkOut, checkOutTime, nights,
+        id: editId || 'bk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), room, checkIn, checkInTime, checkOut, checkOutTime, nights,
         guestName: document.getElementById('formGuestName').value.trim() || (isOoo ? 'Ta’mirda (Yopiq)' : 'Mehmon'), phone: document.getElementById('formPhone').value.trim(),
         passport: document.getElementById('formPassport').value.trim(), guestsCount: isOoo ? 0 : (Number(document.getElementById('formGuestsCount').value) || 1),
         source: isOoo ? 'Ta’mir / Texnik xizmat' : document.getElementById('formSource').value, rate, extra, extraServices: isOoo ? [] : [...currentExtraServices], total, paid, payments, payType: isOoo ? "Ta'mirda" : getBookingSummaryPayType(payments),
@@ -9056,9 +9061,9 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
             </div>
             <div class="dashed"></div>
             <table>
-              <tr><td style="color:#64748b;">Mehmon:</td><td style="text-align:right;font-weight:800;">${b.guestName || 'Mehmon'}</td></tr>
-              ${b.phone ? `<tr><td style="color:#64748b;">Telefon:</td><td style="text-align:right;font-weight:600;">${b.phone}</td></tr>` : ''}
-              ${b.passport ? `<tr><td style="color:#64748b;">Pasport / ID:</td><td style="text-align:right;font-weight:600;">${b.passport}</td></tr>` : ''}
+              <tr><td style="color:#64748b;">Mehmon:</td><td style="text-align:right;font-weight:800;">${escHtml(b.guestName || 'Mehmon')}</td></tr>
+              ${b.phone ? `<tr><td style="color:#64748b;">Telefon:</td><td style="text-align:right;font-weight:600;">${escHtml(b.phone)}</td></tr>` : ''}
+              ${b.passport ? `<tr><td style="color:#64748b;">Pasport / ID:</td><td style="text-align:right;font-weight:600;">${escHtml(b.passport)}</td></tr>` : ''}
               <tr><td style="color:#64748b;">Xona:</td><td style="text-align:right;font-weight:800;">№ ${b.room} ${roomObj.name ? '(' + roomObj.name + ')' : ''}</td></tr>
               <tr><td style="color:#64748b;">Kirish:</td><td style="text-align:right;font-weight:600;">${b.checkIn} (${b.checkInTime || '14:00'})</td></tr>
               <tr><td style="color:#64748b;">Chiqish:</td><td style="text-align:right;font-weight:600;">${b.checkOut} (${b.checkOutTime || '12:00'})</td></tr>
@@ -9129,9 +9134,9 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
         <tr>
           <td>${i + 1}</td>
           <td>№ ${b.room}</td>
-          <td>${b.guestName || ''}</td>
-          <td>${b.phone || ''}</td>
-          <td>${b.passport || ''}</td>
+          <td>${escHtml(b.guestName || '')}</td>
+          <td>${escHtml(b.phone || '')}</td>
+          <td>${escHtml(b.passport || '')}</td>
           <td>${b.source || ''}</td>
           <td>${b.checkIn} ${b.checkInTime || ''}</td>
           <td>${b.checkOut} ${b.checkOutTime || ''}</td>
@@ -9161,7 +9166,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
           <td>${i + 1}</td>
           <td>${x.date}</td>
           <td>${x.shift}-smena</td>
-          <td>${x.title}</td>
+          <td>${escHtml(x.title)}</td>
           <td>${x.amount}</td>
           <td>${x.time || ''}</td>
           <td>${x.createdBy || ''}</td>
@@ -10383,7 +10388,9 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       const icon = detectedType === 'success' ? '✨' : (detectedType === 'error' ? '⚠️' : '🔔');
       const toast = document.createElement('div');
       toast.className = `rh-toast rh-toast-${detectedType}`;
-      toast.innerHTML = `<span class="text-base leading-none shrink-0">${icon}</span><div class="leading-snug">${msgStr.replace(/\n/g, '<br/>')}</div>`;
+      const _ic = document.createElement('span'); _ic.className = 'text-base leading-none shrink-0'; _ic.textContent = icon;
+      const _tx = document.createElement('div'); _tx.className = 'leading-snug'; _tx.style.whiteSpace = 'pre-line'; _tx.textContent = msgStr;
+      toast.appendChild(_ic); toast.appendChild(_tx);
       container.appendChild(toast);
       setTimeout(() => {
         toast.classList.add('hiding');
@@ -10734,6 +10741,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
         const list = [];
         if (data && typeof data === 'object') {
           Object.entries(data).forEach(([k, v]) => {
+            if (!/^[A-Za-z0-9_-]+$/.test(k)) return;
             if (v && typeof v === 'object' && (!v.reqStatus || v.reqStatus === 'pending')) {
               list.push({ ...v, reqKey: k });
             }
@@ -10745,7 +10753,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
         incomingOnlineRequests = list;
 
         // Notify admin with sound + toast for newly arrived online booking requests
-        const notifiedOnlineSet = new Set(JSON.parse(localStorage.getItem(storageKey('notified_online_req_ids')) || '[]'));
+        const notifiedOnlineSet = new Set(safeJsonParse(localStorage.getItem(storageKey('notified_online_req_ids')) || '[]'));
         let addedOnlineNotif = false;
         list.forEach(req => {
           if (!notifiedOnlineSet.has(req.reqKey)) {
@@ -10860,6 +10868,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       // Pick requested room or another free room in the same category
       let targetRoomId = String(req.room || '');
       const cIn = toIsoDate(req.checkIn), cOut = toIsoDate(req.checkOut);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(cIn) || !/^\d{4}-\d{2}-\d{2}$/.test(cOut) || cOut <= cIn) { showToast('⛔ Onlayn arizadagi sanalar noto‘g‘ri!', 'error', 4000); return; }
       if (checkOverbooking(targetRoomId, cIn, cOut, null, req.arrivalTime || '14:00', '12:00')) {
         const alt = rooms.find(r => r.name === req.roomName && !checkOverbooking(r.id, cIn, cOut, null, req.arrivalTime || '14:00', '12:00'));
         if (alt) targetRoomId = String(alt.id);
@@ -10869,9 +10878,9 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
         }
       }
       const nights = diffNights(cIn, cOut);
-      const rate = Number(req.rate) || 0;
+      const _rm = rooms.find(r => String(r.id) === String(targetRoomId)); const rate = _rm ? (Number(_rm.price) || 0) : (Number(req.rate) || 0);
       const newBk = {
-        id: 'bk_' + Date.now(),
+        id: 'bk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         room: targetRoomId,
         checkIn: cIn,
         checkInTime: req.arrivalTime || '14:00',
@@ -11194,7 +11203,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       btn.disabled = true;
       btn.textContent = t.sending;
 
-      const reqId = 'req_' + Date.now();
+      const reqId = 'req_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
       const code = 'RH-' + String(Date.now()).slice(-4);
       const payload = {
         id: reqId,
@@ -11265,8 +11274,9 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       setMbeLang(mbePublicState.lang);
 
       try {
-        const res = await fetch(`${FIREBASE_DB_URL}/public_booking/${encodeURIComponent(hotelId)}.json?t=${Date.now()}`);
-        const data = await res.json();
+        const _pb = `${FIREBASE_DB_URL}/public_booking/${encodeURIComponent(hotelId)}`;
+        const _pr = await Promise.all(['info', 'rooms', 'busy'].map(k => fetch(`${_pb}/${k}.json?t=${Date.now()}`).then(x => x.json()).catch(() => null)));
+        const data = { info: _pr[0], rooms: _pr[1], busy: _pr[2] };
         if (data && typeof data === 'object' && data.info) {
           mbePublicState.info = data.info;
           mbePublicState.rooms = Array.isArray(data.rooms) ? data.rooms : (data.rooms ? Object.values(data.rooms) : []);
@@ -11382,7 +11392,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
         const list = [];
         if (data && typeof data === 'object') {
           Object.entries(data).forEach(([k, v]) => {
-            if (v && typeof v === 'object') list.push({ ...v, ticketKey: k });
+            if (v && typeof v === 'object' && /^[A-Za-z0-9_-]+$/.test(k)) list.push({ ...v, ticketKey: k });
           });
         }
         list.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
@@ -11397,7 +11407,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
         const nextSupSig = JSON.stringify(list.map(t => [t.ticketKey, t.status || 'new', Array.isArray(t.replies) ? t.replies.length : (t.replies ? Object.keys(t.replies).length : 0)]));
 
         // Notify admin + Telegram about newly arrived tickets once
-        const notifiedSet = new Set(JSON.parse(localStorage.getItem(storageKey('notified_support_ids')) || '[]'));
+        const notifiedSet = new Set(safeJsonParse(localStorage.getItem(storageKey('notified_support_ids')) || '[]'));
         let addedNotif = false;
         list.filter(t => !t.status || t.status === 'new').forEach(t => {
           if (!notifiedSet.has(t.ticketKey)) {
@@ -11653,7 +11663,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
     }
 
     function getGuestSavedTicketIds() {
-      try { return JSON.parse(localStorage.getItem(`rh_guest_tickets_${supPubState.hotelId}`) || '[]'); } catch (e) { return []; }
+      try { return safeJsonParse(localStorage.getItem(`rh_guest_tickets_${supPubState.hotelId}`) || '[]'); } catch (e) { return []; }
     }
 
     function saveGuestTicketId(tid) {
