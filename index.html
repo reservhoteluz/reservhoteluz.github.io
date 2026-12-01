@@ -1564,6 +1564,128 @@
       color: #0f172a !important;
       border-color: #cbd5e1 !important;
     }
+
+    /* ==================== RESERVHOTEL BRAND EFFECTS FOR NEW PAGES ==================== */
+    .rh-brand-hero {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .rh-brand-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+      opacity: 0.6;
+      z-index: 0;
+    }
+    .rh-brand-hero::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -60%;
+      width: 42%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+      transform: skewX(-20deg);
+      animation: rhBrandSweep 8.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .rh-brand-hero > * {
+      position: relative;
+      z-index: 2;
+    }
+    @keyframes rhBrandSweep {
+      0% { left: -60%; opacity: 0; }
+      20% { opacity: 1; }
+      55% { left: 135%; opacity: 1; }
+      100% { left: 135%; opacity: 0; }
+    }
+    .rh-brand-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(42px);
+      pointer-events: none;
+      z-index: 0 !important;
+      opacity: 0.45;
+      will-change: transform, opacity;
+    }
+    .rh-brand-orb-a {
+      width: 240px;
+      height: 240px;
+      top: -90px;
+      left: -40px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.72), transparent 70%);
+      animation: auroraFloatA 12s ease-in-out infinite;
+    }
+    .rh-brand-orb-b {
+      width: 220px;
+      height: 220px;
+      bottom: -100px;
+      right: -30px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.55), transparent 70%);
+      animation: auroraFloatB 14s ease-in-out infinite;
+    }
+    .rh-brand-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, border-color 220ms ease;
+    }
+    .rh-brand-card:hover {
+      box-shadow: 0 18px 36px -16px rgba(19, 27, 58, 0.16);
+      border-color: rgba(91, 84, 230, 0.32);
+    }
+    .mbe-room-card {
+      position: relative;
+    }
+    .mbe-room-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+      transform: translateX(-130%);
+      transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 5;
+    }
+    .mbe-room-card:hover::after {
+      transform: translateX(130%);
+    }
+    .mbe-trust-card {
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease;
+    }
+    .mbe-trust-card:hover {
+      transform: translateY(-2px);
+      border-color: #c7d2fe;
+      box-shadow: 0 10px 22px -10px rgba(91, 84, 230, 0.22);
+    }
+    .sup-cat-btn {
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 2px 6px -2px rgba(15, 23, 42, 0.05);
+    }
+    .sup-cat-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -8px rgba(91, 84, 230, 0.22);
+    }
+    .sup-cat-btn.active {
+      background: linear-gradient(135deg, #eef0ff, #e0e7ff) !important;
+      box-shadow: 0 8px 20px -6px rgba(91, 84, 230, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+    }
+    .rh-ticket-card {
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease;
+    }
+    .rh-ticket-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -12px rgba(19, 27, 58, 0.14);
+    }
+    body.dark-mode .rh-brand-card:hover {
+      border-color: rgba(129, 140, 248, 0.45) !important;
+      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.55) !important;
+    }
   </style>
 </head>
 <body class="h-screen flex flex-col">
@@ -1879,14 +2001,14 @@
               <span class="opacity-85"><svg class="rh-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
               <span class="truncate">Onlayn bron</span>
             </span>
-            <span id="navOnlineBadge" class="hidden px-1.5 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-extrabold leading-none">0</span>
+            <span id="navOnlineBadge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-rose-500 text-white text-[10.5px] font-extrabold leading-none inline-flex items-center justify-center shadow-sm animate-pulse">0</span>
           </button>
           <button onclick="switchTab('support')" id="nav-support" class="nav-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-indigo-100/85 hover:bg-white/10 font-medium">
             <span class="flex items-center gap-3 min-w-0">
               <span class="opacity-85"><svg class="rh-ico" viewBox="0 0 24 24"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></span>
               <span class="truncate">Qo‘llab-quvvatlash</span>
             </span>
-            <span id="navSupportBadge" class="hidden px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-extrabold leading-none">0</span>
+            <span id="navSupportBadge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-rose-500 text-white text-[10.5px] font-extrabold leading-none inline-flex items-center justify-center shadow-sm animate-pulse">0</span>
           </button>
           <button onclick="switchTab('users')" id="nav-users" class="nav-btn hidden w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-indigo-100/85 hover:bg-white/10 font-medium">
             <span class="opacity-85"><svg class="rh-ico" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span> <span>Xodimlar ruxsati</span>
@@ -1953,7 +2075,7 @@
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" id="headerOnlineReqBtn" onclick="openOnlineRequestsModal()" title="Saytdan kelgan onlayn bron arizalari" class="hidden px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-extrabold items-center gap-1.5 whitespace-nowrap shrink-0 transition animate-pulse">
+          <button type="button" id="headerOnlineReqBtn" onclick="openOnlineRequestsModal()" title="Saytdan kelgan onlayn bron arizalari" class="hidden px-2.5 py-1.5 rounded-lg border border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold items-center gap-1.5 whitespace-nowrap shrink-0 transition animate-pulse">
             <svg class="rh-ico rh-ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             <span id="headerOnlineReqCount">0</span>
           </button>
@@ -2383,70 +2505,117 @@
 
       <!-- TAB 5.5: ONLAYN BRON (MINI BOOKING ENGINE) -->
       <main id="tab-online" class="tab-content hidden flex-1 min-w-0 w-full overflow-y-auto p-5 space-y-5">
+        <!-- 4 ta Brand KPI Karta -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="fin-kpi-card bg-white/95 p-4 rounded-2xl border border-[#d8defa] shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-[10.5px] font-bold text-slate-500 uppercase tracking-wide">Onlayn sahifa</span>
+              <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs font-bold">🌐</span>
+            </div>
+            <div id="mbeKpiStatus" class="text-lg font-extrabold text-emerald-600 mt-1.5">Faol ✓</div>
+            <div class="text-[11px] text-slate-500 font-medium mt-1">0% komissiya • 24/7 ochiq</div>
+          </div>
+
+          <div class="fin-kpi-card bg-gradient-to-br from-white to-rose-50/55 p-4 rounded-2xl border border-rose-200 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-[10.5px] font-bold text-rose-600 uppercase tracking-wide">Kutilayotgan bronlar</span>
+              <span class="w-7 h-7 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center text-xs font-bold">📥</span>
+            </div>
+            <div id="mbeKpiPending" class="text-lg font-extrabold text-[#131b3a] mt-1.5 tabular-nums">0 ta</div>
+            <div class="text-[11px] text-rose-600/80 font-medium mt-1">1 bosishda kalendarga o‘tadi</div>
+          </div>
+
+          <div class="fin-kpi-card bg-gradient-to-br from-white to-indigo-50/60 p-4 rounded-2xl border border-[#5b54e6]/30 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-[10.5px] font-bold text-[#5b54e6] uppercase tracking-wide">Avto-kalendar</span>
+              <span class="w-7 h-7 rounded-lg bg-[#eef0ff] text-[#5b54e6] flex items-center justify-center text-xs font-bold">⚡</span>
+            </div>
+            <div id="mbeKpiAuto" class="text-lg font-extrabold text-[#131b3a] mt-1.5">Qo‘lda</div>
+            <div class="text-[11px] text-slate-500 font-medium mt-1">Spam va overbooking himoyasi</div>
+          </div>
+
+          <div class="fin-kpi-card bg-gradient-to-br from-[#131b3a] via-[#1b2654] to-[#5b54e6] p-4 rounded-2xl text-white shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="text-[10.5px] font-bold text-indigo-200 uppercase tracking-wide">Saytdagi xonalar</span>
+              <span class="w-7 h-7 rounded-lg bg-white/15 text-white flex items-center justify-center text-xs">🛏️</span>
+            </div>
+            <div id="mbeKpiRooms" class="text-lg font-extrabold text-white mt-1.5 tabular-nums">0 ta</div>
+            <div id="mbeKpiPhotosSub" class="text-[11px] text-indigo-200/85 font-medium mt-1">Rasmli xonalar: 0 ta</div>
+          </div>
+        </div>
+
         <!-- MINI BOOKING ENGINE (ONLAYN BRON SAHIFASI BOSHQARUVI) -->
-        <section id="mbeAdminCard" class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-          <div class="px-5 py-4 bg-gradient-to-r from-[#0f1528] via-[#131b3a] to-[#312e81] text-white flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
+        <section id="mbeAdminCard" class="rh-brand-card bg-white/95 rounded-2xl border border-[#d8defa] shadow-sm overflow-hidden">
+          <div class="rh-brand-hero px-5 py-4 bg-gradient-to-r from-[#090e21] via-[#131b3a] to-[#3730a3] text-white flex flex-wrap items-center justify-between gap-3">
+            <div class="rh-brand-orb rh-brand-orb-a"></div>
+            <div class="rh-brand-orb rh-brand-orb-b"></div>
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center shrink-0 shadow-md">
                 <svg class="rh-ico rh-ico-lg text-emerald-300" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
               </div>
               <div>
-                <div class="flex items-center gap-2">
-                  <h4 class="font-bold text-sm">Onlayn Bron Sahifasi (Mini Booking Engine)</h4>
-                  <span class="px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-bold">0% komissiya</span>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h4 class="font-extrabold text-sm tracking-tight">Onlayn Bron Sahifasi (Mini Booking Engine)</h4>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/35 text-[10px] font-bold">0% komissiya</span>
                 </div>
-                <p class="text-[11px] text-indigo-200/85 mt-0.5">Instagram bio va Telegram uchun tayyor bron havolasi — arizalar to‘g‘ridan-to‘g‘ri kalendaringizga tushadi</p>
+                <p class="text-[11px] text-indigo-100/85 mt-0.5">Instagram bio va Telegram uchun rasmiy bron havolasi — arizalar real vaqtda kalendaringizga tushadi</p>
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-400/15 border border-amber-300/35 cursor-pointer select-none text-xs font-semibold text-amber-200" title="Yoqilsa, saytdan kelgan yangi bronlar tasdiqlashsiz avtomatik kalendarga qo‘shiladi">
+              <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/20 border border-amber-300/35 backdrop-blur-sm cursor-pointer select-none text-xs font-semibold text-amber-200 transition" title="Yoqilsa, saytdan kelgan yangi bronlar tasdiqlashsiz avtomatik kalendarga qo‘shiladi">
                 <input type="checkbox" id="mbeAutoAcceptToggle" onchange="saveMbeSettings(true)" class="w-4 h-4 accent-amber-400 rounded cursor-pointer" />
                 <span>⚡ Avto-kalendarga tushirish</span>
               </label>
-              <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 cursor-pointer select-none text-xs font-semibold">
+              <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 backdrop-blur-sm cursor-pointer select-none text-xs font-semibold transition">
                 <input type="checkbox" id="mbeEnabledToggle" onchange="saveMbeSettings(false)" class="w-4 h-4 accent-emerald-400 rounded cursor-pointer" checked />
                 <span>Sahifani yoqish</span>
               </label>
             </div>
           </div>
           <div class="p-4 sm:p-5 space-y-4 text-xs">
-            <div class="flex flex-wrap items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-              <span class="text-[11px] font-bold text-slate-500 px-1.5 shrink-0">Sizning havolangiz:</span>
-              <input type="text" id="mbeShareUrlInput" readonly class="flex-1 min-w-[200px] bg-white px-3 py-1.5 rounded-lg border border-slate-200 font-mono text-[11.5px] font-semibold text-[#5b54e6] select-all" />
+            <div class="flex flex-wrap items-center gap-2 p-2.5 rounded-xl bg-[#f5f6ff] border border-[#d8defa]">
+              <span class="text-[11px] font-bold text-[#131b3a] px-1.5 shrink-0">🔗 Sizning havolangiz:</span>
+              <input type="text" id="mbeShareUrlInput" readonly class="flex-1 min-w-[200px] bg-white px-3 py-1.5 rounded-lg border border-slate-200 font-mono text-[11.5px] font-bold text-[#5b54e6] select-all" />
               <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="copyMbeShareLink()" class="px-3 py-1.5 rounded-lg bg-[#5b54e6] hover:bg-[#4942d4] text-white font-semibold transition">Nusxalash</button>
-                <button type="button" onclick="openMbePreview()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-semibold transition">Ko‘rish ↗</button>
-                <button type="button" onclick="openMbeQrModal()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold transition">QR-kod</button>
+                <button type="button" onclick="copyMbeShareLink()" class="px-3 py-1.5 rounded-lg bg-[#5b54e6] hover:bg-[#4942d4] text-white font-semibold shadow-2xs transition">📋 Nusxalash</button>
+                <button type="button" onclick="openMbePreview()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-[#131b3a] border border-slate-200 font-semibold transition">Ko‘rish ↗</button>
+                <button type="button" onclick="openMbeQrModal()" class="px-3 py-1.5 rounded-lg bg-[#131b3a] hover:bg-[#090d22] text-white font-semibold transition">🖨️ QR-kod</button>
               </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Mehmonxona manzili</label>
-                <input type="text" id="mbeAddressInput" placeholder="Masalan: Toshkent, Chilonzor, Oybek ko‘chasi 21A" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white text-xs" />
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">📍 Mehmonxona manzili</label>
+                <input type="text" id="mbeAddressInput" placeholder="Masalan: Toshkent, Chilonzor, Oybek ko‘chasi 21A" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white text-xs focus:outline-none focus:ring-2 focus:ring-[#5b54e6]/30 focus:border-[#5b54e6]" />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Aloqa telefoni (WhatsApp / Telegram)</label>
-                <input type="text" id="mbePhoneInput" placeholder="+998 90 123 45 67" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white text-xs font-semibold" />
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">📞 Aloqa telefoni (WhatsApp / Telegram)</label>
+                <input type="text" id="mbePhoneInput" placeholder="+998 90 123 45 67" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#5b54e6]/30 focus:border-[#5b54e6]" />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Qisqacha tavsif (mehmonlarga ko‘rinadi)</label>
-                <input type="text" id="mbeDescInput" placeholder="Qulay xonalar, bepul Wi-Fi, 24/7 resepshn va sokin muhit" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white text-xs" />
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">✨ Qisqacha tavsif (mehmonlarga ko‘rinadi)</label>
+                <input type="text" id="mbeDescInput" placeholder="Qulay xonalar, bepul Wi-Fi, 24/7 resepshn va sokin muhit" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white text-xs focus:outline-none focus:ring-2 focus:ring-[#5b54e6]/30 focus:border-[#5b54e6]" />
               </div>
             </div>
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-              <span class="text-[11px] text-slate-500">Xona narxlari va band kunlar (mehmon ismisiz) onlayn sahifaga avtomatik sinxronlanadi.</span>
-              <button type="button" onclick="saveMbeSettings(true)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-xs transition">💾 Onlayn sahifani saqlash va yangilash</button>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+              <span class="text-[11px] text-slate-500 flex items-center gap-1.5"><span>🛡️</span><span>Xona narxlari, rasmlari va band kunlar (mehmon ismisiz) avtomatik sinxronlanadi.</span></span>
+              <button type="button" onclick="saveMbeSettings(true)" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-95 text-white font-bold shadow-sm transition">💾 Onlayn sahifani saqlash va yangilash</button>
             </div>
           </div>
         </section>
 
-        <section class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-          <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <section class="rh-brand-card bg-white/95 rounded-2xl border border-[#d8defa] shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 bg-gradient-to-r from-[#f8f9ff] via-white to-[#eef1ff] border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h4 class="font-bold text-sm text-[#131b3a]">📥 Saytdan kelgan onlayn bron arizalari</h4>
-              <p class="text-[11px] text-slate-500">Yangi arizalarni 1 bosishda tasdiqlang — bron avtomatik kalendarga tushadi</p>
+              <h4 class="font-extrabold text-sm text-[#131b3a] flex items-center gap-2">
+                <span>📥 Saytdan kelgan onlayn bron arizalari</span>
+                <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-[#5b54e6] border border-indigo-200/80 text-[10px] font-bold">🧹 30 kunlik avto-tozalash</span>
+              </h4>
+              <p class="text-[11px] text-slate-500 mt-0.5">Yangi arizalar 4 soniyada ovozli bildirishnoma bilan tushadi • Tasdiqlangan/rad etilgan eskilar 30 kunda avtomatik o‘chadi</p>
             </div>
-            <button type="button" onclick="fetchIncomingOnlineRequests(true)" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-semibold text-xs transition">🔄 Yangilash</button>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="runAutoCleanupOldPublicRecords(true)" title="30 kundan eski yopilgan arizalarni tozalash" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 font-semibold text-xs transition">🧹 Eskilarini tozalash</button>
+              <button type="button" onclick="fetchIncomingOnlineRequests(true)" class="px-3 py-1.5 rounded-lg bg-[#5b54e6] hover:bg-[#4942d4] text-white font-semibold text-xs shadow-2xs transition">🔄 Yangilash</button>
+            </div>
           </div>
           <div id="onlineTabRequestsList" class="p-4 space-y-2.5 text-xs">
             <div class="p-8 text-center text-slate-400 font-semibold">Hozircha kutilayotgan onlayn bron arizalari yo‘q ✓</div>
@@ -2457,65 +2626,109 @@
 
       <!-- TAB 5.6: QO'LLAB-QUVVATLASH (QR SO'ROV VA SHIKOYATLAR) -->
       <main id="tab-support" class="tab-content hidden flex-1 min-w-0 w-full overflow-y-auto p-5 space-y-5">
+        <!-- 4 ta Brand KPI Karta -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="fin-kpi-card bg-gradient-to-br from-white to-rose-50/60 p-4 rounded-2xl border border-rose-200 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-[10.5px] font-bold text-rose-600 uppercase tracking-wide">Yangi murojaatlar</span>
+              <span class="w-7 h-7 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center text-xs font-bold">🔴</span>
+            </div>
+            <div id="supKpiNew" class="text-lg font-extrabold text-rose-600 mt-1.5 tabular-nums">0 ta</div>
+            <div class="text-[11px] text-rose-600/80 font-medium mt-1">Darhol javob kutmoqda</div>
+          </div>
+
+          <div class="fin-kpi-card bg-gradient-to-br from-white to-amber-50/65 p-4 rounded-2xl border border-amber-200 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-[10.5px] font-bold text-amber-700 uppercase tracking-wide">Jarayonda</span>
+              <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-bold">⏳</span>
+            </div>
+            <div id="supKpiProg" class="text-lg font-extrabold text-[#131b3a] mt-1.5 tabular-nums">0 ta</div>
+            <div class="text-[11px] text-slate-500 font-medium mt-1">Xodimlar bajarayotgan ishlar</div>
+          </div>
+
+          <div class="fin-kpi-card bg-gradient-to-br from-white to-emerald-50/65 p-4 rounded-2xl border border-emerald-200 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-[10.5px] font-bold text-emerald-700 uppercase tracking-wide">Hal qilingan</span>
+              <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">✅</span>
+            </div>
+            <div id="supKpiDone" class="text-lg font-extrabold text-emerald-600 mt-1.5 tabular-nums">0 ta</div>
+            <div class="text-[11px] text-slate-500 font-medium mt-1">Muvaffaqiyatli bartaraf etilgan</div>
+          </div>
+
+          <div class="fin-kpi-card bg-gradient-to-br from-[#0f1528] via-[#131b3a] to-[#0f766e] p-4 rounded-2xl text-white shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="text-[10.5px] font-bold text-teal-200 uppercase tracking-wide">Baza avto-tozalash</span>
+              <span class="w-7 h-7 rounded-lg bg-white/15 text-white flex items-center justify-center text-xs">🧹</span>
+            </div>
+            <div class="text-lg font-extrabold text-white mt-1.5">30 kun • Faol</div>
+            <div class="text-[11px] text-teal-100/80 font-medium mt-1">Eski yopilganlar o‘zi tozalanadi</div>
+          </div>
+        </div>
+
         <!-- QR-kod va Wi-Fi sozlamalari -->
-        <section class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-          <div class="px-5 py-4 bg-gradient-to-r from-[#0f1528] via-[#131b3a] to-[#0f766e] text-white flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
-                <svg class="rh-ico" viewBox="0 0 24 24"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg>
+        <section class="rh-brand-card bg-white/95 rounded-2xl border border-[#d8defa] shadow-sm overflow-hidden">
+          <div class="rh-brand-hero px-5 py-4 bg-gradient-to-r from-[#090e21] via-[#131b3a] to-[#0f766e] text-white flex flex-wrap items-center justify-between gap-3">
+            <div class="rh-brand-orb rh-brand-orb-a"></div>
+            <div class="rh-brand-orb rh-brand-orb-b"></div>
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center shrink-0 shadow-md">
+                <svg class="rh-ico rh-ico-lg text-teal-300" viewBox="0 0 24 24"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg>
               </div>
               <div>
-                <div class="flex items-center gap-2">
-                  <h4 class="font-bold text-sm">Qo‘llab-quvvatlash va Xona QR-kodi</h4>
-                  <span class="px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-bold">24/7 QR-xizmat</span>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h4 class="font-extrabold text-sm tracking-tight">Qo‘llab-quvvatlash va Xona QR-kodi</h4>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/35 text-[10px] font-bold">24/7 QR-xizmat</span>
                 </div>
                 <p class="text-[11px] text-teal-100/85 mt-0.5">Mehmon xonadagi QR-kodni skanerlab sochiq, tozalash, texnik yordam yoki shikoyat yuboradi — shu yerda javob bering</p>
               </div>
             </div>
-            <div class="flex items-center gap-2">
-              <select id="supQrRoomSelect" onchange="renderSupportAdminCard()" class="px-2.5 py-1.5 rounded-lg bg-white/15 border border-white/25 text-white text-xs font-bold focus:outline-none">
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="supQrRoomSelect" onchange="renderSupportAdminCard()" class="px-2.5 py-1.5 rounded-xl bg-white/15 border border-white/25 backdrop-blur-sm text-white text-xs font-bold focus:outline-none">
                 <option value="" class="text-slate-900">Umumiy QR (Barcha xonalar)</option>
               </select>
-              <button type="button" onclick="openSupportQrModal()" class="px-3.5 py-1.5 rounded-lg bg-white text-[#131b3a] hover:bg-slate-100 font-bold text-xs shadow-xs transition">🖨️ QR-kod</button>
+              <button type="button" onclick="openSupportQrModal()" class="px-3.5 py-1.5 rounded-xl bg-white text-[#131b3a] hover:bg-slate-100 font-extrabold text-xs shadow-sm transition">🖨️ QR-kod</button>
             </div>
           </div>
 
           <div class="p-4 sm:p-5 space-y-4 text-xs">
-            <div class="flex flex-wrap items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-              <span class="text-[11px] font-bold text-slate-500 px-1.5 shrink-0">QR-yordam havolasi:</span>
-              <input type="text" id="supShareUrlInput" readonly class="flex-1 min-w-[200px] bg-white px-3 py-1.5 rounded-lg border border-slate-200 font-mono text-[11.5px] font-semibold text-teal-700 select-all" />
+            <div class="flex flex-wrap items-center gap-2 p-2.5 rounded-xl bg-[#f5f6ff] border border-[#d8defa]">
+              <span class="text-[11px] font-bold text-[#131b3a] px-1.5 shrink-0">🔗 QR-yordam havolasi:</span>
+              <input type="text" id="supShareUrlInput" readonly class="flex-1 min-w-[200px] bg-white px-3 py-1.5 rounded-lg border border-slate-200 font-mono text-[11.5px] font-bold text-teal-700 select-all" />
               <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="copySupportShareLink()" class="px-3 py-1.5 rounded-lg bg-[#5b54e6] hover:bg-[#4942d4] text-white font-semibold transition">Nusxalash</button>
-                <button type="button" onclick="openSupportPreview()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-semibold transition">Ko‘rish ↗</button>
+                <button type="button" onclick="copySupportShareLink()" class="px-3 py-1.5 rounded-lg bg-[#5b54e6] hover:bg-[#4942d4] text-white font-semibold shadow-2xs transition">📋 Nusxalash</button>
+                <button type="button" onclick="openSupportPreview()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-[#131b3a] border border-slate-200 font-semibold transition">Ko‘rish ↗</button>
               </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
               <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">📶 Mehmonxona Wi-Fi nomi (QR sahifada ko‘rinadi)</label>
-                <input type="text" id="supWifiNameInput" placeholder="Masalan: Fayz_House_5G" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white text-xs font-semibold" />
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">📶 Mehmonxona Wi-Fi nomi (QR sahifada ko‘rinadi)</label>
+                <input type="text" id="supWifiNameInput" placeholder="Masalan: Fayz_House_5G" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#5b54e6]/30 focus:border-[#5b54e6]" />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">🔑 Wi-Fi paroli</label>
-                <input type="text" id="supWifiPassInput" placeholder="Masalan: 12345678" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white text-xs font-mono font-bold" />
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">🔑 Wi-Fi paroli</label>
+                <input type="text" id="supWifiPassInput" placeholder="Masalan: 12345678" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[#5b54e6]/30 focus:border-[#5b54e6]" />
               </div>
               <div>
-                <button type="button" onclick="saveMbeSettings(true)" class="w-full px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-xs transition">💾 Wi-Fi va QR sozlamasini saqlash</button>
+                <button type="button" onclick="saveMbeSettings(true)" class="w-full px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-95 text-white font-bold shadow-sm transition">💾 Wi-Fi va QR sozlamasini saqlash</button>
               </div>
             </div>
           </div>
         </section>
 
         <!-- Murojaat va Shikoyatlar Ro'yxati -->
-        <section class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-          <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <section class="rh-brand-card bg-white/95 rounded-2xl border border-[#d8defa] shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 bg-gradient-to-r from-[#f8f9ff] via-white to-[#eef1ff] border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-1.5 text-xs">
-              <button type="button" onclick="setSupportFilter('ALL')" data-sup-filter="ALL" class="sup-filter-btn px-3 py-1.5 rounded-lg font-bold bg-[#5b54e6] text-white transition">Barchasi (<span id="supCntAll">0</span>)</button>
+              <button type="button" onclick="setSupportFilter('ALL')" data-sup-filter="ALL" class="sup-filter-btn px-3 py-1.5 rounded-lg font-bold bg-[#5b54e6] text-white shadow-2xs transition">Barchasi (<span id="supCntAll">0</span>)</button>
               <button type="button" onclick="setSupportFilter('new')" data-sup-filter="new" class="sup-filter-btn px-3 py-1.5 rounded-lg font-bold bg-white border border-slate-200 text-rose-600 hover:bg-rose-50 transition">🔴 Yangi (<span id="supCntNew">0</span>)</button>
               <button type="button" onclick="setSupportFilter('in_progress')" data-sup-filter="in_progress" class="sup-filter-btn px-3 py-1.5 rounded-lg font-bold bg-white border border-slate-200 text-amber-600 hover:bg-amber-50 transition">🟡 Jarayonda (<span id="supCntProg">0</span>)</button>
               <button type="button" onclick="setSupportFilter('resolved')" data-sup-filter="resolved" class="sup-filter-btn px-3 py-1.5 rounded-lg font-bold bg-white border border-slate-200 text-emerald-600 hover:bg-emerald-50 transition">✅ Hal qilindi (<span id="supCntDone">0</span>)</button>
             </div>
-            <button type="button" onclick="fetchSupportTickets(true)" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-semibold text-xs transition">🔄 Yangilash</button>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="runAutoCleanupOldPublicRecords(true)" title="30 kundan eski hal qilingan murojaatlarni tozalash" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 font-semibold text-xs transition">🧹 Eskilarini tozalash</button>
+              <button type="button" onclick="fetchSupportTickets(true)" class="px-3 py-1.5 rounded-lg bg-[#5b54e6] hover:bg-[#4942d4] text-white font-semibold text-xs shadow-2xs transition">🔄 Yangilash</button>
+            </div>
           </div>
           <div id="supportTicketsList" class="p-4 space-y-3 text-xs">
             <div class="p-10 text-center text-slate-400 font-semibold">Hozircha QR-kod orqali kelgan murojaat yoki shikoyatlar yo‘q ✓</div>
@@ -3273,7 +3486,9 @@
   <!-- ==================== PUBLIC MINI BOOKING ENGINE (?book=hotel_id) ==================== -->
   <div id="publicBookingRoot" class="hidden fixed inset-0 z-[200] overflow-y-auto">
     <!-- Hero -->
-    <header class="mbe-hero text-white pt-6 pb-20 sm:pb-24 px-4 sm:px-6 relative overflow-hidden">
+    <header class="mbe-hero rh-brand-hero text-white pt-6 pb-20 sm:pb-24 px-4 sm:px-6 relative overflow-hidden">
+      <div class="rh-brand-orb rh-brand-orb-a"></div>
+      <div class="rh-brand-orb rh-brand-orb-b"></div>
       <div class="max-w-4xl mx-auto">
         <div class="flex items-center justify-between gap-3">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold text-emerald-300">
@@ -3329,21 +3544,21 @@
     <!-- Boutique Trust Strip -->
     <section class="max-w-4xl mx-auto px-4 sm:px-6 pt-5">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-[11.5px] font-semibold text-slate-600">
-        <div class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs">
+        <div class="mbe-trust-card flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs">
           <span class="w-6 h-6 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">✓</span>
-          <span class="truncate">0% komissiya</span>
+          <span id="mbeTrust1" class="truncate">0% komissiya</span>
         </div>
-        <div class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs">
+        <div class="mbe-trust-card flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs">
           <span class="w-6 h-6 rounded-lg bg-indigo-50 text-[#5b54e6] flex items-center justify-center shrink-0">⚡</span>
-          <span class="truncate">Tezkor tasdiqlash</span>
+          <span id="mbeTrust2" class="truncate">Tezkor tasdiqlash</span>
         </div>
-        <div class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs">
+        <div class="mbe-trust-card flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs">
           <span class="w-6 h-6 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">📶</span>
-          <span class="truncate">Bepul Wi-Fi</span>
+          <span id="mbeTrust3" class="truncate">Bepul Wi-Fi</span>
         </div>
-        <div class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs">
+        <div class="mbe-trust-card flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs">
           <span class="w-6 h-6 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">💳</span>
-          <span class="truncate">Joyida to‘lov</span>
+          <span id="mbeTrust4" class="truncate">Joyida to‘lov</span>
         </div>
       </div>
     </section>
@@ -3447,7 +3662,9 @@
 
   <!-- ==================== PUBLIC GUEST SUPPORT QR PORTAL (?support=hotel_id) ==================== -->
   <div id="publicSupportRoot" class="hidden fixed inset-0 z-[205] overflow-y-auto">
-    <header class="mbe-hero text-white pt-6 pb-16 px-4 sm:px-6">
+    <header class="mbe-hero rh-brand-hero text-white pt-6 pb-16 px-4 sm:px-6 relative overflow-hidden">
+      <div class="rh-brand-orb rh-brand-orb-a"></div>
+      <div class="rh-brand-orb rh-brand-orb-b"></div>
       <div class="max-w-lg mx-auto">
         <div class="flex items-center justify-between gap-2">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold text-emerald-300">
@@ -3472,7 +3689,7 @@
 
     <main class="max-w-lg mx-auto px-4 -mt-9 pb-16 space-y-4">
       <!-- Wi-Fi Quick Card (only if hotel set Wi-Fi) -->
-      <div id="supPubWifiCard" class="hidden bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex items-center justify-between gap-3">
+      <div id="supPubWifiCard" class="hidden rh-brand-card bg-white rounded-2xl border border-[#5b54e6]/30 p-3.5 shadow-md flex items-center justify-between gap-3">
         <div class="min-w-0">
           <div class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">📶 Bepul Wi-Fi</div>
           <div class="text-xs font-extrabold text-[#0f172a] mt-0.5 truncate">
@@ -4981,7 +5198,7 @@
       if (hotelId === currentHotelId) return;
       currentHotelId = hotelId;
       window._rhLastCloudStamp = '';
-      window._rhLastCloudHotel = '';
+      window._rhLastCloudHotel = ''; window._rhSupTicketsSig = ''; window._rhOnlineReqSig = '';
       sessionStorage.setItem('rh_active_hotel', currentHotelId);
       loadLocalHotelCache(); updateHotelSwitcherUI(); populateRoomSelect(); refreshAllViews(true);
       if (!bookings.length) renderMatrixSkeleton(7);
@@ -5446,6 +5663,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       syncFromCloud(false);
       fetchIncomingOnlineRequests(false);
       fetchSupportTickets(false);
+      setTimeout(() => runAutoCleanupOldPublicRecords(false), 6000);
 
       if (window._rhSyncIntervalId) clearInterval(window._rhSyncIntervalId);
       window._rhSyncIntervalId = setInterval(() => {
@@ -5453,6 +5671,12 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
             && document.getElementById('bookingModal').classList.contains('hidden')
             && document.getElementById('cancelModal').classList.contains('hidden')) syncFromCloud(false);
       }, 6000);
+      if (window._rhLiveInboxIntervalId) clearInterval(window._rhLiveInboxIntervalId);
+      window._rhLiveInboxIntervalId = setInterval(() => {
+        if (!currentUser || !currentHotelId || !navigator.onLine) return;
+        fetchSupportTickets(false);
+        fetchIncomingOnlineRequests(false);
+      }, 4000);
       checkOperationalReminders();
       if (window._rhLiveIntervalId) clearInterval(window._rhLiveIntervalId);
       window._rhLiveIntervalId = setInterval(() => { if (currentUser) { syncDailyInTimesLive(false); updateTodayLinePosition(); checkLateCheckoutLiveUpdate(); checkOperationalReminders(); } }, 30000);
@@ -6621,6 +6845,16 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
     function updateDynamicTabTitle() {
       const baseTitle = 'ReservHotel PMS — Mehmonxona Boshqaruv Tizimi';
       if (!currentUser) { document.title = baseTitle; return; }
+      const openSupCount = (typeof supportTickets !== 'undefined' ? supportTickets : []).filter(t => t && t.status !== 'resolved').length;
+      const pendingOnlineCount = (typeof incomingOnlineRequests !== 'undefined' ? incomingOnlineRequests : []).length;
+      if (openSupCount > 0) {
+        document.title = `(${openSupCount}) 🔔 QR-murojaat — ReservHotel`;
+        return;
+      }
+      if (pendingOnlineCount > 0) {
+        document.title = `(${pendingOnlineCount}) 🌐 Onlayn bron — ReservHotel`;
+        return;
+      }
       const lateCount = bookings.filter(isBookingLateCheckout).length;
       if (lateCount > 0) {
         document.title = `(${lateCount}) ⏰ Kech chiqish — ReservHotel`;
@@ -6634,23 +6868,48 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       document.title = baseTitle;
     }
 
-    function playSoftChime() {
+    function ensureAudioContextUnlocked() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        if (ctx.state === 'suspended') ctx.resume();
+        if (!AudioCtx) return null;
+        if (!window._rhSharedAudioCtx) window._rhSharedAudioCtx = new AudioCtx();
+        if (window._rhSharedAudioCtx.state === 'suspended') {
+          window._rhSharedAudioCtx.resume().catch(() => {});
+        }
+        return window._rhSharedAudioCtx;
+      } catch (e) { return null; }
+    }
+
+    ['click', 'keydown', 'touchstart'].forEach(evtName => {
+      window.addEventListener(evtName, function _unlockOnce() {
+        ensureAudioContextUnlocked();
+        window.removeEventListener(evtName, _unlockOnce, true);
+      }, { capture: true, passive: true });
+    });
+
+    function playAlertSound(kind = 'support') {
+      try {
+        const ctx = ensureAudioContextUnlocked();
+        if (!ctx) return;
         const now = ctx.currentTime;
-        [659.25, 880].forEach((freq, i) => {
+        const pattern = kind === 'online'
+          ? [{ f: 587.33, t: 0, d: 0.25 }, { f: 880.0, t: 0.14, d: 0.35 }, { f: 1174.66, t: 0.28, d: 0.5 }]
+          : [{ f: 783.99, t: 0, d: 0.22 }, { f: 1046.5, t: 0.14, d: 0.26 }, { f: 783.99, t: 0.34, d: 0.22 }, { f: 1046.5, t: 0.48, d: 0.48 }];
+        pattern.forEach(note => {
           const osc = ctx.createOscillator(), gain = ctx.createGain();
-          osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now + i * 0.12);
-          gain.gain.setValueAtTime(0.001, now + i * 0.12);
-          gain.gain.exponentialRampToValueAtTime(0.08, now + i * 0.12 + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.12 + 0.45);
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(note.f, now + note.t);
+          gain.gain.setValueAtTime(0.001, now + note.t);
+          gain.gain.exponentialRampToValueAtTime(0.24, now + note.t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + note.t + note.d);
           osc.connect(gain); gain.connect(ctx.destination);
-          osc.start(now + i * 0.12); osc.stop(now + i * 0.12 + 0.5);
+          osc.start(now + note.t); osc.stop(now + note.t + note.d + 0.04);
         });
       } catch (e) {}
+    }
+
+    function playSoftChime() {
+      playAlertSound('support');
     }
 
     function checkOperationalReminders() {
@@ -10324,6 +10583,27 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       if (addr && document.activeElement !== addr) addr.value = mbeSettings.address || '';
       if (ph && document.activeElement !== ph) ph.value = mbeSettings.phone || '';
       if (desc && document.activeElement !== desc) desc.value = mbeSettings.description || '';
+      const stEl = document.getElementById('mbeKpiStatus');
+      if (stEl) {
+        const isOn = mbeSettings.enabled !== false;
+        stEl.textContent = isOn ? 'Faol ✓' : 'O‘chiq';
+        stEl.className = isOn ? 'text-lg font-extrabold text-emerald-600 mt-1.5' : 'text-lg font-extrabold text-rose-600 mt-1.5';
+      }
+      const pendEl = document.getElementById('mbeKpiPending');
+      if (pendEl) pendEl.textContent = `${(incomingOnlineRequests || []).length} ta`;
+      const autoEl = document.getElementById('mbeKpiAuto');
+      if (autoEl) {
+        const isAuto = Boolean(mbeSettings.autoAccept);
+        autoEl.textContent = isAuto ? '⚡ Yoqilgan' : 'Qo‘lda';
+        autoEl.className = isAuto ? 'text-lg font-extrabold text-[#5b54e6] mt-1.5' : 'text-lg font-extrabold text-[#131b3a] mt-1.5';
+      }
+      const rmEl = document.getElementById('mbeKpiRooms');
+      const phSubEl = document.getElementById('mbeKpiPhotosSub');
+      if (rmEl) rmEl.textContent = `${(rooms || []).length} ta`;
+      if (phSubEl) {
+        const photoCnt = (rooms || []).filter(r => r && r.photo).length;
+        phSubEl.textContent = `Rasmli xonalar: ${photoCnt} ta`;
+      }
     }
 
     function copyMbeShareLink() {
@@ -10454,12 +10734,30 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
           });
         }
         list.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+        const prevSig = window._rhOnlineReqSig || '';
+        const nextSig = JSON.stringify(list.map(x => [x.reqKey, x.reqStatus || 'pending']));
         incomingOnlineRequests = list;
+
+        // Notify admin with sound + toast for newly arrived online booking requests
+        const notifiedOnlineSet = new Set(JSON.parse(localStorage.getItem(storageKey('notified_online_req_ids')) || '[]'));
+        let addedOnlineNotif = false;
+        list.forEach(req => {
+          if (!notifiedOnlineSet.has(req.reqKey)) {
+            notifiedOnlineSet.add(req.reqKey);
+            addedOnlineNotif = true;
+            playAlertSound('online');
+            showToast(`🌐 Yangi Onlayn Bron: ${req.guestName || 'Mehmon'} (${req.roomCategory || 'Xona'}, ${req.checkIn || ''})`, 'success', 7500);
+          }
+        });
+        if (addedOnlineNotif) {
+          try { localStorage.setItem(storageKey('notified_online_req_ids'), JSON.stringify([...notifiedOnlineSet].slice(-200))); } catch (e) {}
+        }
+
         const btn = document.getElementById('headerOnlineReqBtn');
         const cnt = document.getElementById('headerOnlineReqCount');
         if (btn && cnt) {
           if (list.length > 0 && activeTabName !== 'saas') {
-            cnt.textContent = `Yangi: ${list.length}`;
+            cnt.textContent = `Bron: ${list.length}`;
             btn.classList.remove('hidden');
             btn.classList.add('inline-flex');
           } else {
@@ -10472,7 +10770,13 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
           if (list.length > 0) { navBadge.textContent = String(list.length); navBadge.classList.remove('hidden'); }
           else navBadge.classList.add('hidden');
         }
-        renderOnlineRequestsModal();
+        const mbePendKpi = document.getElementById('mbeKpiPending');
+        if (mbePendKpi) mbePendKpi.textContent = `${list.length} ta`;
+        if (prevSig !== nextSig || showToastOnEmpty) {
+          window._rhOnlineReqSig = nextSig;
+          renderOnlineRequestsModal();
+          updateDynamicTabTitle();
+        }
         if (mbeSettings && mbeSettings.autoAccept && list.length > 0 && !isDragging) {
           for (const reqItem of list) {
             if (window._rhAutoAcceptingKeys && window._rhAutoAcceptingKeys.has(reqItem.reqKey)) continue;
@@ -10626,9 +10930,15 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
     const MBE_I18N = {
       uz: {
         verified: 'Rasmiy onlayn bron • 0% komissiya',
+        trust1: '0% komissiya', trust2: 'Tezkor tasdiqlash', trust3: 'Bepul Wi-Fi', trust4: 'Joyida to‘lov',
+        currency: 'so‘m',
         lblIn: 'Kirish sanasi', lblOut: 'Chiqish sanasi', lblGuests: 'Mehmonlar', guestsUnit: 'kishi', night: 'tun',
         roomsHeading: 'Mavjud xonalar', availCount: 'ta toifa mavjud', freeLeft: 'ta bo‘sh', soldOut: 'Tanlangan sanada band',
-        perNight: '/ tun', totalFor: 'tun jami:', selectBtn: 'Tanlash →', upTo: 'kishigacha',
+        perNight: '/ tun', perBedNight: '/ tun (1 o‘rin)', totalFor: 'tun jami:', selectBtn: 'Tanlash →',
+        capFmt: (n) => `${n} kishigacha`,
+        dormBadge: '🛏️ Umumiy xona • 2 qavatli kravat (1 o‘rin narxi)',
+        smallRoomWarn: (n) => `⚠️ ${n} o‘rinli xona`,
+        emptyRooms: '${t.emptyRooms}',
         coTitle: 'Bronni rasmiylashtirish', payNote: 'Joyida to‘lov • Bekor qilish bepul',
         lblName: 'Ismingiz (F.I.SH) *', lblPhone: 'Telefon raqamingiz *', lblArrival: 'Taxminiy kelish vaqti', lblNotes: 'Qo‘shimcha istak (ixtiyoriy)',
         submitBtn: 'Bronni tasdiqlash →', sending: 'Yuborilmoqda...',
@@ -10637,9 +10947,15 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       },
       ru: {
         verified: 'Официальное бронирование • 0% комиссии',
+        trust1: '0% комиссии', trust2: 'Быстрое подтверждение', trust3: 'Бесплатный Wi-Fi', trust4: 'Оплата на месте',
+        currency: 'сум',
         lblIn: 'Заезд', lblOut: 'Выезд', lblGuests: 'Гости', guestsUnit: 'чел.', night: 'ноч.',
         roomsHeading: 'Доступные номера', availCount: 'категорий', freeLeft: 'свободно', soldOut: 'Занято на эти даты',
-        perNight: '/ ночь', totalFor: 'ноч. итого:', selectBtn: 'Выбрать →', upTo: 'до',
+        perNight: '/ ночь', perBedNight: '/ ночь (1 место)', totalFor: 'ноч. итого:', selectBtn: 'Выбрать →',
+        capFmt: (n) => `до ${n} чел.`,
+        dormBadge: '🛏️ Общий номер • двухъярусные кровати (цена за 1 место)',
+        smallRoomWarn: (n) => `⚠️ Номер на ${n} чел.`,
+        emptyRooms: 'Номера пока не добавлены.',
         coTitle: 'Оформление брони', payNote: 'Оплата на месте • Без предоплаты',
         lblName: 'Ваше имя *', lblPhone: 'Номер телефона *', lblArrival: 'Примерное время заезда', lblNotes: 'Пожелания (необязательно)',
         submitBtn: 'Подтвердить бронь →', sending: 'Отправка...',
@@ -10648,9 +10964,15 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       },
       en: {
         verified: 'Direct Official Booking • 0% Commission',
+        trust1: '0% Commission', trust2: 'Instant Confirmation', trust3: 'Free Wi-Fi', trust4: 'Pay at Property',
+        currency: 'UZS',
         lblIn: 'Check-in', lblOut: 'Check-out', lblGuests: 'Guests', guestsUnit: 'guests', night: 'night(s)',
         roomsHeading: 'Available Rooms', availCount: 'room types', freeLeft: 'left', soldOut: 'Sold out for these dates',
-        perNight: '/ night', totalFor: 'night(s) total:', selectBtn: 'Select →', upTo: 'Up to',
+        perNight: '/ night', perBedNight: '/ night (1 bed)', totalFor: 'night(s) total:', selectBtn: 'Select →',
+        capFmt: (n) => `Up to ${n} guests`,
+        dormBadge: '🛏️ Shared Dorm Room • bunk beds (price per 1 bed)',
+        smallRoomWarn: (n) => `⚠️ Fits up to ${n} guest(s)`,
+        emptyRooms: 'No rooms listed yet.',
         coTitle: 'Complete Your Booking', payNote: 'Pay at property • Free cancellation',
         lblName: 'Full Name *', lblPhone: 'Phone Number *', lblArrival: 'Estimated arrival time', lblNotes: 'Special requests (optional)',
         submitBtn: 'Confirm Reservation →', sending: 'Submitting...',
@@ -10672,6 +10994,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       const t = MBE_I18N[lang];
       const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
       setT('mbeVerifiedLabel', t.verified);
+      setT('mbeTrust1', t.trust1); setT('mbeTrust2', t.trust2); setT('mbeTrust3', t.trust3); setT('mbeTrust4', t.trust4);
       setT('mbeLblIn', t.lblIn);
       setT('mbeLblOut', t.lblOut);
       setT('mbeLblGuests', t.lblGuests);
@@ -10767,7 +11090,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
                <img src="${cat.photo}" alt="${escHtml(cat.name)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                <div class="absolute inset-0 bg-gradient-to-t from-[#0b1024]/85 via-[#0b1024]/20 to-black/25"></div>
                <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                 <span class="px-2.5 py-0.5 rounded-lg bg-black/45 backdrop-blur-sm text-white text-[10.5px] font-bold">${t.upTo} ${cat.beds} ${t.guestsUnit}</span>
+                 <span class="px-2.5 py-0.5 rounded-lg bg-black/45 backdrop-blur-sm text-white text-[10.5px] font-bold">${t.capFmt(cat.beds)}</span>
                  ${statusPill}
                </div>
                <div class="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between gap-2 text-white">
@@ -10784,7 +11107,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
              </div>`
           : `<div class="p-4 bg-gradient-to-br ${pal} text-white relative overflow-hidden">
                <div class="flex items-center justify-between gap-2">
-                 <span class="px-2.5 py-0.5 rounded-lg bg-white/15 text-[10.5px] font-bold">${t.upTo} ${cat.beds} ${t.guestsUnit}</span>
+                 <span class="px-2.5 py-0.5 rounded-lg bg-white/15 text-[10.5px] font-bold">${t.capFmt(cat.beds)}</span>
                  ${statusPill}
                </div>
                <h3 class="text-lg font-extrabold tracking-tight mt-4">${escHtml(cat.name)}</h3>
@@ -10797,16 +11120,21 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
 
         return `<article class="mbe-room-card flex flex-col justify-between ${!canBook ? 'opacity-65' : ''}">
           ${headerBlock}
-          <div class="p-4 flex items-end justify-between gap-3">
+          <div class="p-4 space-y-2.5">
+            ${(cat.price > 0 && cat.price <= 120000) || /hostel|umumiy|dorm|koyka|bunk|obsh|общ|койк/i.test(cat.name || '')
+              ? `<div class="px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200/90 text-amber-900 text-[11px] font-bold leading-snug">${t.dormBadge}</div>`
+              : ''}
+            <div class="flex items-end justify-between gap-3">
             <div>
-              <div class="text-base font-extrabold text-[#0f172a] tabular-nums">${cat.price.toLocaleString('ru-RU')} <span class="text-xs font-semibold text-slate-400">so‘m ${t.perNight}</span></div>
-              <div class="text-[11px] font-semibold text-[#5b54e6] mt-0.5 tabular-nums">${nights} ${t.totalFor} ${formatMoney(totalPrice)}</div>
-              ${!fitsGuests && canBook ? `<div class="text-[10px] text-amber-600 font-semibold mt-0.5">⚠️ ${cat.beds} o‘rinli xona</div>` : ''}
+              <div class="text-base font-extrabold text-[#0f172a] tabular-nums">${cat.price.toLocaleString('ru-RU')} <span class="text-xs font-semibold text-slate-400">${t.currency} ${((cat.price > 0 && cat.price <= 120000) || /hostel|umumiy|dorm|koyka|bunk|obsh|общ|койк/i.test(cat.name || '')) ? t.perBedNight : t.perNight}</span></div>
+              <div class="text-[11px] font-semibold text-[#5b54e6] mt-0.5 tabular-nums">${nights} ${t.totalFor} ${Number(totalPrice).toLocaleString('ru-RU')} ${t.currency}</div>
+              ${!fitsGuests && canBook ? `<div class="text-[10px] text-amber-600 font-semibold mt-0.5">${t.smallRoomWarn(cat.beds)}</div>` : ''}
             </div>
             <button type="button" ${canBook ? `onclick="openMbeCheckout('${escHtml(cat.name).replace(/'/g, "\\'")}', '${freeRooms[0].id}', ${cat.price})"` : 'disabled'}
               class="px-4 py-2.5 rounded-xl text-xs font-bold transition shrink-0 ${canBook ? 'bg-[#5b54e6] hover:bg-[#4942d4] text-white shadow-xs' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}">
               ${t.selectBtn}
             </button>
+            </div>
           </div>
         </article>`;
       }).join('');
@@ -11059,6 +11387,9 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
         const progCount = list.filter(t => t.status === 'in_progress').length;
         const doneCount = list.filter(t => t.status === 'resolved').length;
 
+        const prevSupSig = window._rhSupTicketsSig || '';
+        const nextSupSig = JSON.stringify(list.map(t => [t.ticketKey, t.status || 'new', Array.isArray(t.replies) ? t.replies.length : (t.replies ? Object.keys(t.replies).length : 0)]));
+
         // Notify admin + Telegram about newly arrived tickets once
         const notifiedSet = new Set(JSON.parse(localStorage.getItem(storageKey('notified_support_ids')) || '[]'));
         let addedNotif = false;
@@ -11066,8 +11397,8 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
           if (!notifiedSet.has(t.ticketKey)) {
             notifiedSet.add(t.ticketKey);
             addedNotif = true;
-            playSoftChime();
-            showToast(`🔔 Yangi QR-murojaat: Xona № ${t.room} (${t.category})`, 'info', 5000);
+            playAlertSound('support');
+            showToast(`🔔 Yangi QR-murojaat: Xona № ${t.room} (${t.category}) — ${String(t.message || '').slice(0, 60)}`, 'error', 8000);
             sendHotelTelegramNotification('onNewBooking', `🔔 <b>Yangi QR-murojaat / Shikoyat</b>
 🚪 Xona: <b>№ ${escapeTgHtml(t.room || '-')}</b>
 🏷️ Turi: <b>${escapeTgHtml(t.category || 'Murojaat')}</b>
@@ -11084,6 +11415,9 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
         setCnt('supCntNew', newCount);
         setCnt('supCntProg', progCount);
         setCnt('supCntDone', doneCount);
+        setCnt('supKpiNew', `${newCount} ta`);
+        setCnt('supKpiProg', `${progCount} ta`);
+        setCnt('supKpiDone', `${doneCount} ta`);
 
         const navBadge = document.getElementById('navSupportBadge');
         if (navBadge) {
@@ -11103,7 +11437,17 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
           }
         }
 
-        renderSupportTicketsList();
+        if (prevSupSig !== nextSupSig || showToastOnEmpty) {
+          window._rhSupTicketsSig = nextSupSig;
+          // Preserve any reply draft currently being typed by admin
+          const drafts = {};
+          let focusedId = (document.activeElement && document.activeElement.id && document.activeElement.id.startsWith('supReplyInp_')) ? document.activeElement.id : '';
+          document.querySelectorAll('input[id^="supReplyInp_"]').forEach(inp => { if (inp.value) drafts[inp.id] = inp.value; });
+          renderSupportTicketsList();
+          Object.entries(drafts).forEach(([id, val]) => { const el = document.getElementById(id); if (el) el.value = val; });
+          if (focusedId) { const fEl = document.getElementById(focusedId); if (fEl) { fEl.focus(); fEl.setSelectionRange(fEl.value.length, fEl.value.length); } }
+          updateDynamicTabTitle();
+        }
         if (showToastOnEmpty && !list.length) showToast('Hozircha QR-murojaatlar yo‘q', 'info', 2200);
       } catch (e) {}
     }
@@ -11143,7 +11487,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
               </div>`).join('')}</div>`
           : '';
 
-        return `<article class="p-4 rounded-2xl border ${st === 'resolved' ? 'border-slate-200 bg-slate-50/50 opacity-90' : (isComplaint ? 'border-rose-300 bg-rose-50/20' : 'border-slate-200 bg-white')} space-y-3">
+        return `<article class="rh-ticket-card p-4 rounded-2xl border ${st === 'resolved' ? 'border-slate-200 bg-slate-50/50 opacity-90' : (isComplaint ? 'border-rose-300 bg-rose-50/20' : 'border-slate-200 bg-white')} space-y-3">
           <div class="flex flex-wrap items-start justify-between gap-2">
             <div class="space-y-1">
               <div class="flex flex-wrap items-center gap-1.5">
@@ -11441,6 +11785,91 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       }
       refreshGuestOwnTickets();
       setInterval(() => refreshGuestOwnTickets(), 10000);
+    }
+
+
+    // ==================== 30 KUNLIK AVTO-TOZALASH (FIREBASE OPTIMIZATSIYA) ====================
+    const AUTO_CLEANUP_RETENTION_DAYS = 30;
+
+    function parseRecordTimestampMs(item) {
+      if (!item || typeof item !== 'object') return 0;
+      const raw = item.resolvedAt || item.handledAt || item.createdAt || '';
+      if (!raw) return 0;
+      const isoLike = String(raw).trim().replace(' ', 'T');
+      const ms = Date.parse(isoLike);
+      return Number.isNaN(ms) ? 0 : ms;
+    }
+
+    async function runAutoCleanupOldPublicRecords(manualTrigger = false) {
+      if (!currentUser || !currentHotelId || !navigator.onLine) return;
+      const throttleKey = storageKey('last_public_cleanup_ms');
+      const nowMs = Date.now();
+      const lastRunMs = Number(localStorage.getItem(throttleKey) || 0);
+      if (!manualTrigger && (nowMs - lastRunMs) < 86400000) return;
+
+      const cutoffMs = nowMs - (AUTO_CLEANUP_RETENTION_DAYS * 86400000);
+      let cleanedSupport = 0;
+      let cleanedRequests = 0;
+
+      try {
+        // 1. Clean resolved QR support tickets older than 30 days
+        const supRes = await dbGet(`/public_booking/${currentHotelId}/support.json`);
+        if (supRes.ok) {
+          const supData = await supRes.json();
+          if (supData && typeof supData === 'object') {
+            const supPatch = {};
+            Object.entries(supData).forEach(([k, v]) => {
+              if (!v || typeof v !== 'object') return;
+              if (v.status === 'resolved') {
+                const ts = parseRecordTimestampMs(v);
+                if (ts > 0 && ts < cutoffMs) {
+                  supPatch[k] = null;
+                  cleanedSupport++;
+                }
+              }
+            });
+            if (cleanedSupport > 0) {
+              await dbPatch(`/public_booking/${currentHotelId}/support.json`, supPatch);
+            }
+          }
+        }
+
+        // 2. Clean accepted/rejected online booking requests older than 30 days
+        const reqRes = await dbGet(`/public_booking/${currentHotelId}/requests.json`);
+        if (reqRes.ok) {
+          const reqData = await reqRes.json();
+          if (reqData && typeof reqData === 'object') {
+            const reqPatch = {};
+            Object.entries(reqData).forEach(([k, v]) => {
+              if (!v || typeof v !== 'object') return;
+              if (v.reqStatus && v.reqStatus !== 'pending') {
+                const ts = parseRecordTimestampMs(v);
+                if (ts > 0 && ts < cutoffMs) {
+                  reqPatch[k] = null;
+                  cleanedRequests++;
+                }
+              }
+            });
+            if (cleanedRequests > 0) {
+              await dbPatch(`/public_booking/${currentHotelId}/requests.json`, reqPatch);
+            }
+          }
+        }
+
+        try { localStorage.setItem(throttleKey, String(nowMs)); } catch (e) {}
+
+        const totalCleaned = cleanedSupport + cleanedRequests;
+        if (totalCleaned > 0) {
+          recordAuditAction('Avto-tozalash (30 kun)', `Eski QR-murojaat: ${cleanedSupport} ta • Eski onlayn ariza: ${cleanedRequests} ta o‘chirildi`);
+          fetchSupportTickets(false);
+          fetchIncomingOnlineRequests(false);
+          showToast(`🧹 Baza tozalandi: 30 kundan eski ${totalCleaned} ta yopilgan yozuv o‘chirildi!`, 'success', 3600);
+        } else if (manualTrigger) {
+          showToast('✨ Baza toza! 30 kundan eski yopilgan murojaat yoki onlayn ariza topilmadi.', 'info', 2800);
+        }
+      } catch (e) {
+        if (manualTrigger) showToast('⚠️ Tozalashda ulanish xatosi yuz berdi.', 'error');
+      }
     }
 
     const _rhUrlParams = new URLSearchParams(window.location.search);
