@@ -14,7 +14,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22ReservHotel%20PMS%20%E2%80%94%20Mehmonxona%20Boshqaruv%20Tizimi%22%2C%20%22short_name%22%3A%20%22ReservHotel%22%2C%20%22description%22%3A%20%22Bulutli%20mehmonxona%20va%20xostel%20boshqaruv%20tizimi%20%28Cloud%20PMS%29%22%2C%20%22start_url%22%3A%20%22./%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%23131b3a%22%2C%20%22theme_color%22%3A%20%22%235b54e6%22%2C%20%22orientation%22%3A%20%22any%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22logo.jpg%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image/jpeg%22%7D%2C%20%7B%22src%22%3A%20%22logo.jpg%22%2C%20%22sizes%22%3A%20%22512x512%22%2C%20%22type%22%3A%20%22image/jpeg%22%7D%5D%7D" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
     body {
@@ -5575,7 +5575,7 @@ Davom etasizmi?`, {
             ${statsHtml}
           </td>
           <td class="p-3 font-semibold text-slate-700">
-            <div>${h.ownerEmail}</div>
+            <div>${escHtml(h.ownerEmail)}</div>
             <div class="text-[10px] text-slate-500">${escHtml(h.ownerName || '')}</div>
             ${contactLinks}
           </td>
@@ -6488,7 +6488,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
     function exportDailyToExcel() {
       if (!isCeoCreator() && !isHotelFeatureEnabled('excel')) { showToast('🔒 Excel eksport ushbu tarifda o‘chirilgan.', 'error'); return; }
       const data = getDailyReportData(), hotel = saasRegistry.hotels[currentHotelId] || { name: 'ReservHotel' };
-      const buildShiftExcel = s => `<h3>${s.shiftNum}-SMENA (${s.startTime} – ${s.endTime}) — Admin: ${s.adminName || '-'}</h3><table border="1" cellspacing="0" cellpadding="6"><tr><th>Xona</th><th>Mehmon</th><th>Kirish → Chiqish</th><th>Narxi</th><th>To'langan</th><th>Turi</th></tr>${s.rows.map(r => `<tr><td>№ ${r.room}</td><td>${r.guestName}</td><td>${r.datesText}</td><td>${r.rate}</td><td>${r.paid}</td><td>${r.payType}</td></tr>`).join('') || '<tr><td colspan="6">Yo\'q</td></tr>'}</table><p>Jami: ${s.totalIncome} | Naqd: ${s.cashIn} | Xarajat: ${s.totalExp} | Sof naqd: <b>${s.netCash}</b></p><br/>`;
+      const buildShiftExcel = s => `<h3>${s.shiftNum}-SMENA (${s.startTime} – ${s.endTime}) — Admin: ${escHtml(s.adminName || '-')}</h3><table border="1" cellspacing="0" cellpadding="6"><tr><th>Xona</th><th>Mehmon</th><th>Kirish → Chiqish</th><th>Narxi</th><th>To'langan</th><th>Turi</th></tr>${s.rows.map(r => `<tr><td>№ ${r.room}</td><td>${escHtml(r.guestName)}</td><td>${r.datesText}</td><td>${r.rate}</td><td>${r.paid}</td><td>${r.payType}</td></tr>`).join('') || '<tr><td colspan="6">Yo\'q</td></tr>'}</table><p>Jami: ${s.totalIncome} | Naqd: ${s.cashIn} | Xarajat: ${s.totalExp} | Sof naqd: <b>${s.netCash}</b></p><br/>`;
       const html = `<html><head><meta charset="UTF-8" /></head><body><h2>${hotel.name} — Kunlik Hisobot (${data.selectedDate})</h2>${data.shifts.map(buildShiftExcel).join('')}</body></html>`;
       const blob = new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${hotel.name}_Hisobot_${data.selectedDate}.xls`; a.click();
@@ -6513,7 +6513,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
               <td style="text-align:center;">${idx + 1}</td>
               <td style="font-weight:bold;">${escHtml(x.title)}</td>
               <td style="text-align:center;">${x.time || '-'}</td>
-              <td>${x.createdBy || '-'}</td>
+              <td>${escHtml(x.createdBy || '-')}</td>
               <td style="font-weight:bold;color:#dc2626;text-align:right;">−${formatMoney(x.amount)}</td>
             </tr>`).join('')
         : `<tr><td colspan="5" style="text-align:center;color:#64748b;padding:8px;">Xarajatlar kiritilmagan</td></tr>`;
@@ -6526,7 +6526,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
               <div style="font-size:12px;color:#475569;margin-top:2px;">Ish vaqti: <b>${s.startTime} – ${s.endTime}</b></div>
             </div>
             <div style="text-align:right;font-size:13px;">
-              <div>Mas’ul administrator: <b style="font-size:14px;">${s.adminName || '____________________'}</b></div>
+              <div>Mas’ul administrator: <b style="font-size:14px;">${escHtml(s.adminName || '____________________')}</b></div>
             </div>
           </div>
 
@@ -6587,7 +6587,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
               </tr>
             </table>
             <div style="display:flex;justify-content:space-between;margin-top:16px;font-size:12px;color:#334155;">
-              <div>Topshirdi (${s.adminName || 'Admin'}): ___________________</div>
+              <div>Topshirdi (${escHtml(s.adminName || 'Admin')}): ___________________</div>
               <div>Qabul qildi: ___________________</div>
             </div>
           </div>
@@ -8319,7 +8319,7 @@ Baribir Check-out qilmoqchimisiz?`,
           <td class="p-3.5 font-mono text-[11px] text-slate-500 whitespace-nowrap">${item.time || '-'}</td>
           <td class="p-3.5 font-bold text-[#131b3a]">${escHtml(item.actorName || '-')} <div class="text-[10px] font-normal text-slate-400">${escHtml(item.actorEmail || '')}</div></td>
           <td class="p-3.5"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#eef0ff] text-[#5b54e6]">${item.actionType || 'Amal'}</span></td>
-          <td class="p-3.5 text-slate-700 font-medium">${item.details || '-'}</td>
+          <td class="p-3.5 text-slate-700 font-medium">${escHtml(item.details || '-')}</td>
         </tr>
       `).join('');
     }
@@ -8985,8 +8985,8 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       dd.innerHTML = matches.map((m, idx) => `
         <button type="button" onmousedown="selectReturningGuest(${idx})" class="w-full px-3 py-2 text-left hover:bg-[#eef0ff] flex items-center justify-between gap-2 transition">
           <div class="min-w-0">
-            <div class="font-bold text-[#131b3a] text-xs truncate">${m.guestName}</div>
-            <div class="text-[10.5px] text-slate-500 truncate">${m.phone || 'Tel yo‘q'} ${m.passport ? '• ID: ' + m.passport : ''}</div>
+            <div class="font-bold text-[#131b3a] text-xs truncate">${escHtml(m.guestName)}</div>
+            <div class="text-[10.5px] text-slate-500 truncate">${escHtml(m.phone || 'Tel yo‘q')} ${escHtml(m.passport ? '• ID: ' + m.passport : '')}</div>
           </div>
           <span class="shrink-0 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-extrabold text-[10px]">${m.visits}x kelgan</span>
         </button>
@@ -9137,7 +9137,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
           <td>${escHtml(b.guestName || '')}</td>
           <td>${escHtml(b.phone || '')}</td>
           <td>${escHtml(b.passport || '')}</td>
-          <td>${b.source || ''}</td>
+          <td>${escHtml(b.source || '')}</td>
           <td>${b.checkIn} ${b.checkInTime || ''}</td>
           <td>${b.checkOut} ${b.checkOutTime || ''}</td>
           <td>${b.nights || 1}</td>
@@ -9154,11 +9154,11 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
           <td>${m.date}</td>
           <td>${m.shift}-smena</td>
           <td>№ ${m.room}</td>
-          <td>${m.guestName}</td>
+          <td>${escHtml(m.guestName)}</td>
           <td>${m.datesText}</td>
           <td>${m.paid}</td>
           <td>${m.payType}</td>
-          <td>${m.createdBy || ''}</td>
+          <td>${escHtml(m.createdBy || '')}</td>
         </tr>`).join('');
 
       const expRows = dailyExpenses.map((x, i) => `
@@ -9169,7 +9169,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
           <td>${escHtml(x.title)}</td>
           <td>${x.amount}</td>
           <td>${x.time || ''}</td>
-          <td>${x.createdBy || ''}</td>
+          <td>${escHtml(x.createdBy || '')}</td>
         </tr>`).join('');
 
       const html = `
