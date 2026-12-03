@@ -1963,97 +1963,164 @@
     @media (prefers-reduced-motion: reduce) { .pulse-dot::after, .progress-fill::after { animation: none !important; } }
     @media (max-width: 560px) { .pr-sb-list { flex: 1 1 100%; order: 3; } .pr-shiftbar { padding: 11px 13px; } }
 
-    /* ==================== LIQUID GLASS (shisha uslub) ==================== */
-    :root { --lg-a: .80; --lg-ad: .72; --lg-blur: 20px; }
-    #glassPanel { position: fixed; top: 58px; right: 12px; width: min(272px, calc(100vw - 24px)); z-index: 9400; padding: 14px 15px; border-radius: 20px;
-      background: rgba(255, 255, 255, .86); -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8);
-      border: 1px solid rgba(255, 255, 255, .8); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 24px 60px -18px rgba(19, 27, 58, .45); color: #131b3a; animation: lgPanelIn .25s both; }
+    /* ==================== RH-UI: yagona dizayn (Xodimlar va Oylik uslubida) ==================== */
+    :root { --lg-ca: .64; --lg-cd: .66; --lg-ch: .46; --lg-blur: 20px; }
+    body.rh-ui { --rh-line: #d8defa; --rh-shadow: 0 10px 30px -14px rgba(19, 27, 58, .22); --rh-ease: cubic-bezier(.22, 1, .36, 1); --rh-spring: cubic-bezier(.34, 1.56, .64, 1); }
+    body.rh-ui.dark-mode { --rh-line: rgba(99, 102, 241, .3); --rh-shadow: 0 12px 30px -14px rgba(0, 0, 0, .6); }
+    @keyframes rhRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes rhPop { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
+    @keyframes rhFloatA { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-30px, 18px); } }
+    @keyframes rhFloatB { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(26px, -14px); } }
+
+    body.rh-ui main.tab-content:not(#tab-matrix):not(#tab-payroll) > * { animation: rhRise .55s var(--rh-ease) both; }
+    body.rh-ui main.tab-content > :nth-child(2) { animation-delay: .05s; } body.rh-ui main.tab-content > :nth-child(3) { animation-delay: .1s; }
+    body.rh-ui main.tab-content > :nth-child(4) { animation-delay: .15s; } body.rh-ui main.tab-content > :nth-child(5) { animation-delay: .2s; }
+    body.rh-ui main.tab-content > :nth-child(n+6) { animation-delay: .25s; }
+
+    body.rh-ui #appShell .bg-white.rounded-2xl:not(button):not(input):not(select), body.rh-ui #appShell .bg-white.rounded-3xl:not(button), body.rh-ui #appShell .fin-kpi-card, body.rh-ui #appShell .shift-card, body.rh-ui #appShell .fin-chart-card {
+      border-radius: 20px; border-color: var(--rh-line); box-shadow: var(--rh-shadow); transition: transform .25s var(--rh-ease), box-shadow .25s var(--rh-ease); }
+    body.rh-ui #appShell .bg-white.rounded-xl:not(button):not(input):not(select):not(label):not(span) { border-radius: 16px; border-color: var(--rh-line); }
+    body.rh-ui #appShell .fin-kpi-card:hover, body.rh-ui #appShell .shift-card:hover { transform: translateY(-3px); box-shadow: 0 16px 32px -14px rgba(91, 84, 230, .4); }
+
+    body.rh-ui #appShell main .rh-brand-hero, body.rh-ui #appShell main .bg-gradient-to-r[class*="from-[#131b3a]"][class*="to-[#5b54e6]"]:not(button):not(a) {
+      position: relative; isolation: isolate; overflow: hidden; border-radius: 20px; box-shadow: 0 18px 40px -18px rgba(91, 84, 230, .7); }
+    body.rh-ui #appShell main .rh-brand-hero::before, body.rh-ui #appShell main .bg-gradient-to-r[class*="from-[#131b3a]"][class*="to-[#5b54e6]"]:not(button):not(a)::before {
+      content: ''; position: absolute; z-index: -1; width: 230px; height: 230px; right: -50px; top: -100px; border-radius: 50%; background: #22d3ee; filter: blur(42px); opacity: .5; pointer-events: none; animation: rhFloatA 9s ease-in-out infinite; }
+    body.rh-ui #appShell main .rh-brand-hero::after, body.rh-ui #appShell main .bg-gradient-to-r[class*="from-[#131b3a]"][class*="to-[#5b54e6]"]:not(button):not(a)::after {
+      content: ''; position: absolute; z-index: -1; width: 210px; height: 210px; left: 32%; bottom: -130px; border-radius: 50%; background: #f472b6; filter: blur(42px); opacity: .45; pointer-events: none; animation: rhFloatB 11s ease-in-out infinite; }
+
+    body.rh-ui button.bg-\[\#5b54e6\], body.rh-ui a.bg-\[\#5b54e6\] { background-image: linear-gradient(135deg, #5b54e6, #7c75ff); box-shadow: 0 8px 18px -8px rgba(91, 84, 230, .8); transition: transform .2s var(--rh-ease), box-shadow .2s, filter .2s; }
+    body.rh-ui button.bg-emerald-600, body.rh-ui button.bg-emerald-500 { background-image: linear-gradient(135deg, #059669, #10b981); box-shadow: 0 8px 18px -8px rgba(5, 150, 105, .8); transition: transform .2s var(--rh-ease), filter .2s; }
+    body.rh-ui button.bg-rose-600, body.rh-ui button.bg-rose-500 { background-image: linear-gradient(135deg, #e11d48, #fb7185); box-shadow: 0 8px 18px -8px rgba(225, 29, 72, .7); transition: transform .2s var(--rh-ease), filter .2s; }
+    body.rh-ui button.bg-amber-400, body.rh-ui button.bg-amber-500 { background-image: linear-gradient(135deg, #f59e0b, #fbbf24); box-shadow: 0 8px 18px -8px rgba(245, 158, 11, .7); transition: transform .2s var(--rh-ease), filter .2s; }
+    body.rh-ui :is(button.bg-\[\#5b54e6\], button.bg-emerald-600, button.bg-emerald-500, button.bg-rose-600, button.bg-rose-500, button.bg-amber-400, button.bg-amber-500):hover { transform: translateY(-1px); filter: brightness(1.07); }
+    body.rh-ui :is(button.bg-\[\#5b54e6\], button.bg-emerald-600, button.bg-emerald-500, button.bg-rose-600, button.bg-rose-500, button.bg-amber-400, button.bg-amber-500):active { transform: scale(.97); }
+    body.rh-ui #appShell button:not(.nav-btn):not(.day-cell) { transition: transform .2s var(--rh-ease), background-color .2s, box-shadow .2s, filter .2s; }
+
+    body.rh-ui :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea) { border-radius: 12px; border-color: var(--rh-line); transition: border-color .2s, box-shadow .2s, background-color .2s; }
+    body.rh-ui :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea):focus { outline: none; border-color: #5b54e6; box-shadow: 0 0 0 3px rgba(91, 84, 230, .2); }
+
+    body.rh-ui :is(#tab-bookings, #tab-finance, #tab-daily, #tab-rates, #tab-users, #tab-saas, #tab-online, #tab-support) table thead tr { background: linear-gradient(90deg, #f5f6ff, #eef1ff); }
+    body.rh-ui :is(#tab-bookings, #tab-finance, #tab-daily, #tab-rates, #tab-users, #tab-saas, #tab-online, #tab-support) table tbody tr { transition: background-color .2s; }
+    body.rh-ui :is(#tab-bookings, #tab-finance, #tab-daily, #tab-rates, #tab-users, #tab-saas, #tab-online, #tab-support) table tbody tr:hover { background-color: rgba(91, 84, 230, .06); }
+
+    body.rh-ui .nav-btn { border-radius: 14px; transition: transform .22s var(--rh-ease), background-color .2s, box-shadow .2s; }
+    body.rh-ui .nav-btn:hover { transform: translateX(3px); }
+    body.rh-ui #pageTitle { font-weight: 800; letter-spacing: -.015em; }
+    body.rh-ui #appShell header { box-shadow: 0 8px 24px -18px rgba(19, 27, 58, .55); }
+    body.rh-ui .fixed.inset-0 > div[class*="bg-white"], body.rh-ui .fixed.inset-0 > div > div[class*="bg-white"] { animation: rhPop .35s var(--rh-spring) both; }
+    body.rh-ui .fixed.inset-0[class*="bg-[#090d22]"] { -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
+    body.rh-ui ::-webkit-scrollbar { width: 10px; height: 10px; } body.rh-ui ::-webkit-scrollbar-track { background: transparent; }
+    body.rh-ui ::-webkit-scrollbar-thumb { background: rgba(91, 84, 230, .35); border-radius: 99px; border: 2px solid transparent; background-clip: padding-box; }
+    body.rh-ui ::-webkit-scrollbar-thumb:hover { background: rgba(91, 84, 230, .6); background-clip: padding-box; }
+    @media (prefers-reduced-motion: reduce) { body.rh-ui * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+    /* ==================== Ko'rinish paneli ==================== */
+    #glassPanel { position: fixed; top: 66px; right: 14px; width: min(290px, calc(100vw - 28px)); z-index: 9400; padding: 15px 16px; border-radius: 24px;
+      background: linear-gradient(145deg, rgba(255,255,255,.72), rgba(255,255,255,.5)); -webkit-backdrop-filter: blur(26px) saturate(190%); backdrop-filter: blur(26px) saturate(190%);
+      border: 1px solid rgba(255,255,255,.7); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.35), 0 26px 60px -18px rgba(19,27,58,.5); color: #131b3a; animation: rhPop .35s var(--rh-spring, cubic-bezier(.34,1.56,.64,1)) both; }
     #glassPanel.hidden { display: none; }
-    body.dark-mode #glassPanel { background: rgba(18, 26, 58, .9); border-color: rgba(255,255,255,.14); color: #e8ecff; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 24px 60px -18px rgba(0,0,0,.7); }
-    @keyframes lgPanelIn { from { opacity: 0; transform: translateY(-8px) scale(.97); } to { opacity: 1; transform: none; } }
-    #glassPanel h5 { margin: 0 0 10px; font-size: 13px; font-weight: 800; }
-    #glassPanel .lg-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
-    #glassPanel .lg-sw { width: 38px; height: 22px; border-radius: 99px; background: #cbd5e1; position: relative; border: 0; cursor: pointer; transition: background .25s; padding: 0; flex-shrink: 0; }
-    #glassPanel .lg-sw i { position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); transition: transform .28s cubic-bezier(.34, 1.56, .64, 1); }
-    #glassPanel .lg-sw.on { background: #5b54e6; } #glassPanel .lg-sw.on i { transform: translateX(16px); }
+    body.dark-mode #glassPanel { background: linear-gradient(145deg, rgba(40,52,110,.72), rgba(18,26,58,.8)); border-color: rgba(255,255,255,.16); color: #e8ecff; box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 26px 60px -18px rgba(0,0,0,.75); }
+    #glassPanel h5 { margin: 0 0 12px; font-size: 13.5px; font-weight: 800; }
+    #glassPanel .lg-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; font-weight: 700; margin-bottom: 11px; }
+    #glassPanel .lg-row small { display: block; font-weight: 600; opacity: .62; font-size: 10.5px; margin-top: 1px; }
+    #glassPanel .lg-sw { width: 40px; height: 24px; border-radius: 99px; background: rgba(148,163,184,.55); position: relative; border: 0; cursor: pointer; transition: background .25s; padding: 0; flex-shrink: 0; box-shadow: inset 0 1px 3px rgba(0,0,0,.2); }
+    #glassPanel .lg-sw i { position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.3); transition: transform .3s cubic-bezier(.34, 1.56, .64, 1); }
+    #glassPanel .lg-sw.on { background: #34c759; } #glassPanel .lg-sw.on i { transform: translateX(16px); }
     #glassPanel input[type=range] { width: 100%; accent-color: #5b54e6; }
-    #glassPanel .lg-hint { font-size: 10.5px; line-height: 1.45; opacity: .72; margin-top: 8px; }
+    #glassPanel .lg-hint { font-size: 10.5px; line-height: 1.45; opacity: .7; margin-top: 8px; }
     #glassBtn.on { background: linear-gradient(135deg, rgba(91,84,230,.18), rgba(34,211,238,.2)) !important; border-color: rgba(91,84,230,.45) !important; color: #5b54e6 !important; }
 
+    /* ==================== LIQUID GLASS (Apple uslubiga yaqin: yorug' qirra, to'yingan xiralik, suzuvchi shakllar) ==================== */
     @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
       @media (prefers-reduced-transparency: no-preference) {
-        body.lg-on::before { content: ''; position: fixed; inset: -4%; z-index: -1; pointer-events: none;
-          background: radial-gradient(520px 420px at 8% 12%, rgba(91, 84, 230, .34), transparent 70%), radial-gradient(560px 460px at 92% 16%, rgba(34, 211, 238, .30), transparent 70%),
-            radial-gradient(620px 520px at 80% 92%, rgba(244, 114, 182, .26), transparent 70%), radial-gradient(520px 420px at 12% 90%, rgba(251, 191, 36, .20), transparent 70%);
-          animation: lgDrift 26s ease-in-out infinite alternate; }
-        body.lg-on.dark-mode::before { opacity: .6; }
-        @keyframes lgDrift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-1.5%, 1.2%, 0) scale(1.05); } }
-
+        body.lg-on::before { content: ''; position: fixed; inset: -6%; z-index: -1; pointer-events: none;
+          background: radial-gradient(560px 460px at 6% 10%, rgba(91, 84, 230, .55), transparent 70%), radial-gradient(600px 500px at 94% 14%, rgba(34, 211, 238, .5), transparent 70%),
+            radial-gradient(680px 560px at 82% 94%, rgba(244, 114, 182, .45), transparent 70%), radial-gradient(560px 460px at 10% 92%, rgba(251, 191, 36, .38), transparent 70%),
+            radial-gradient(420px 360px at 50% 48%, rgba(167, 139, 250, .28), transparent 70%);
+          animation: lgDrift 28s ease-in-out infinite alternate; }
+        body.lg-on.dark-mode::before { opacity: .72; }
+        @keyframes lgDrift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-2%, 1.6%, 0) scale(1.08); } }
         body.lg-on #appShell > div.flex-1 { background: transparent !important; }
 
-        body.lg-on #appShell header, body.lg-on .mobile-bottom-nav {
-          background: rgba(255, 255, 255, var(--lg-a)) !important; background-image: none !important;
-          -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.7); backdrop-filter: blur(var(--lg-blur)) saturate(1.7);
-          border-color: rgba(255, 255, 255, .65) !important; box-shadow: inset 0 -1px 0 rgba(255,255,255,.55), 0 8px 28px -16px rgba(31, 38, 135, .3); }
-        body.lg-on.dark-mode #appShell header, body.lg-on.dark-mode .mobile-bottom-nav {
-          background: rgba(15, 22, 48, var(--lg-ad)) !important; border-color: rgba(255, 255, 255, .12) !important; box-shadow: inset 0 -1px 0 rgba(255,255,255,.08), 0 8px 28px -16px rgba(0,0,0,.6); }
-
+        /* --- Suzuvchi yon menyu va sarlavha --- */
+        @media (min-width: 768px) {
+          body.lg-on #sidebar { margin: 12px 0 12px 12px; height: calc(100vh - 24px); border-radius: 30px; overflow: hidden; }
+          body.lg-on #appShell > div.flex-1 > header { margin: 12px 14px 0; border-radius: 24px; }
+        }
         body.lg-on #sidebar {
-          background: linear-gradient(180deg, rgba(34, 44, 100, calc(var(--lg-a) + .02)), rgba(11, 16, 36, calc(var(--lg-a) + .06))) !important;
-          -webkit-backdrop-filter: blur(calc(var(--lg-blur) * 1.3)) saturate(1.8); backdrop-filter: blur(calc(var(--lg-blur) * 1.3)) saturate(1.8);
-          border-right-color: rgba(255, 255, 255, .16) !important; box-shadow: inset -1px 0 0 rgba(255,255,255,.1), 14px 0 40px -22px rgba(11, 16, 36, .7); }
+          background: linear-gradient(165deg, rgba(62, 70, 190, .72) 0%, rgba(30, 38, 112, .74) 45%, rgba(12, 17, 46, .82) 100%) !important;
+          -webkit-backdrop-filter: blur(calc(var(--lg-blur) * 1.5)) saturate(210%) brightness(1.04); backdrop-filter: blur(calc(var(--lg-blur) * 1.5)) saturate(210%) brightness(1.04);
+          border: 1px solid rgba(255, 255, 255, .22) !important;
+          box-shadow: inset 0 1.5px 1px -.5px rgba(255,255,255,.7), inset 0 -1.5px 1px -.5px rgba(255,255,255,.18), inset 1px 0 1px -.5px rgba(255,255,255,.3), inset 0 0 40px rgba(255,255,255,.07), 0 24px 60px -18px rgba(14, 20, 52, .65) !important; }
+        body.lg-on #sidebar .nav-btn.bg-\[\#5b54e6\], body.lg-on #sidebar .nav-btn[class*="bg-[#5b54e6]"] { background-image: linear-gradient(135deg, rgba(255,255,255,.34), rgba(255,255,255,.1)) !important; background-color: rgba(124, 117, 255, .55) !important;
+          box-shadow: inset 0 1px 1px rgba(255,255,255,.7), inset 0 -1px 1px rgba(255,255,255,.2), 0 8px 20px -8px rgba(91,84,230,.8) !important; -webkit-backdrop-filter: blur(10px) saturate(180%); backdrop-filter: blur(10px) saturate(180%); }
 
-        body.lg-on #appShell .bg-white.rounded-2xl,
-        body.lg-on #appShell .bg-white.rounded-3xl,
-        body.lg-on #appShell .bg-white\/95,
-        body.lg-on #appShell .shift-card,
-        body.lg-on #appShell .fin-kpi-card,
-        body.lg-on #appShell .fin-chart-card,
-        body.lg-on #appShell #onboardingGuideCard,
-        body.lg-on .fixed.inset-0 .bg-white.rounded-2xl,
-        body.lg-on .fixed.inset-0 .bg-white.rounded-3xl,
-        body.lg-on #tab-payroll .pr-card,
-        body.lg-on .pr-modal-card,
-        body.lg-on #appShell .bg-white.rounded-xl,
-        body.lg-on .fixed.inset-0 .bg-white.rounded-xl {
-          background-color: rgba(255, 255, 255, var(--lg-a)) !important;
-          background-image: linear-gradient(135deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,.06) 45%, rgba(255,255,255,.26) 100%) !important;
+        body.lg-on #appShell header, body.lg-on .mobile-bottom-nav {
+          background: linear-gradient(145deg, rgba(255,255,255,calc(var(--lg-ch) + .16)), rgba(255,255,255,var(--lg-ch))) !important; background-image: linear-gradient(145deg, rgba(255,255,255,.55), rgba(255,255,255,.05) 45%, rgba(255,255,255,.3)) !important;
+          -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(200%) brightness(1.05); backdrop-filter: blur(var(--lg-blur)) saturate(200%) brightness(1.05);
+          border: 1px solid rgba(255, 255, 255, .7) !important;
+          box-shadow: inset 0 1.5px 1px -.5px rgba(255,255,255,1), inset 0 -1.5px 1px -.5px rgba(255,255,255,.45), inset 0 0 26px rgba(255,255,255,.28), 0 14px 36px -16px rgba(31, 38, 135, .35) !important; }
+        body.lg-on.dark-mode #appShell header, body.lg-on.dark-mode .mobile-bottom-nav {
+          background: linear-gradient(145deg, rgba(60,72,150,.45), rgba(15,22,48,.55)) !important; background-image: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.01) 45%, rgba(255,255,255,.07)) !important;
+          border-color: rgba(255,255,255,.18) !important; box-shadow: inset 0 1.5px 1px -.5px rgba(255,255,255,.45), inset 0 0 26px rgba(255,255,255,.05), 0 14px 36px -16px rgba(0,0,0,.7) !important; }
+
+        body.lg-on #appShell .bg-white.rounded-2xl:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on #appShell .bg-white.rounded-3xl:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on #appShell .fin-kpi-card[class*="from-white"]:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on #appShell .fin-chart-card:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on #appShell .shift-card:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on #appShell #onboardingGuideCard:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on .fixed.inset-0 .bg-white.rounded-2xl:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on .fixed.inset-0 .bg-white.rounded-3xl:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on #tab-payroll .pr-card:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on .pr-modal-card:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on #appShell .bg-white.rounded-xl:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on .fixed.inset-0 .bg-white.rounded-xl:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span) {
+          background-color: rgba(255, 255, 255, var(--lg-ca)) !important; background-image: linear-gradient(135deg, rgba(255,255,255,.6) 0%, rgba(255,255,255,0) 34%, rgba(255,255,255,0) 64%, rgba(255,255,255,.34) 100%) !important; background-size: 220% 220%; background-position: 0 0;
           border-color: rgba(255, 255, 255, .75) !important;
-          box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.3), 0 10px 28px -18px rgba(31, 38, 135, .3) !important;
-        }
-        body.lg-on #appShell .bg-white.rounded-2xl,
-        body.lg-on #appShell .bg-white.rounded-3xl,
-        body.lg-on #appShell .bg-white\/95,
-        body.lg-on #appShell .shift-card,
-        body.lg-on #appShell .fin-kpi-card,
-        body.lg-on #appShell .fin-chart-card,
-        body.lg-on #appShell #onboardingGuideCard,
-        body.lg-on .fixed.inset-0 .bg-white.rounded-2xl,
-        body.lg-on .fixed.inset-0 .bg-white.rounded-3xl,
-        body.lg-on #tab-payroll .pr-card,
-        body.lg-on .pr-modal-card {
-          -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.7); backdrop-filter: blur(var(--lg-blur)) saturate(1.7);
-        }
-        body.lg-on.dark-mode #appShell .bg-white.rounded-2xl,
-        body.lg-on.dark-mode #appShell .bg-white.rounded-3xl,
-        body.lg-on.dark-mode #appShell .bg-white\/95,
-        body.lg-on.dark-mode #appShell .shift-card,
-        body.lg-on.dark-mode #appShell .fin-kpi-card,
-        body.lg-on.dark-mode #appShell .fin-chart-card,
-        body.lg-on.dark-mode #appShell #onboardingGuideCard,
-        body.lg-on.dark-mode .fixed.inset-0 .bg-white.rounded-2xl,
-        body.lg-on.dark-mode .fixed.inset-0 .bg-white.rounded-3xl,
-        body.lg-on.dark-mode #tab-payroll .pr-card,
-        body.lg-on.dark-mode .pr-modal-card,
-        body.lg-on.dark-mode #appShell .bg-white.rounded-xl,
-        body.lg-on.dark-mode .fixed.inset-0 .bg-white.rounded-xl {
-          background-color: rgba(18, 26, 58, var(--lg-ad)) !important;
-          background-image: linear-gradient(135deg, rgba(255,255,255,.1) 0%, rgba(255,255,255,.015) 45%, rgba(255,255,255,.06) 100%) !important;
-          border-color: rgba(255, 255, 255, .14) !important;
-          box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 12px 30px -16px rgba(0, 0, 0, .65) !important;
-        }
-        body.lg-on #tab-payroll .pr-stat, body.lg-on #tab-payroll .pr-tabs { background-color: rgba(245, 246, 255, .55); }
-        body.lg-on.dark-mode #tab-payroll .pr-stat, body.lg-on.dark-mode #tab-payroll .pr-tabs { background-color: rgba(26, 36, 77, .55); }
+          box-shadow: inset 0 1.5px 1px -.5px rgba(255,255,255,1), inset 0 -1.5px 1px -.5px rgba(255,255,255,.45), inset 1px 0 1px -.5px rgba(255,255,255,.6), inset 0 0 26px rgba(255,255,255,.3), 0 14px 38px -16px rgba(31, 38, 135, .34), 0 1px 2px rgba(31,38,135,.06) !important;
+          transition: background-position .9s var(--rh-ease, ease), transform .25s, box-shadow .25s; }
+        body.lg-on #appShell .bg-white.rounded-2xl:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on #appShell .bg-white.rounded-3xl:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on #appShell .fin-kpi-card[class*="from-white"]:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on #appShell .fin-chart-card:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on #appShell .shift-card:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on #appShell #onboardingGuideCard:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on .fixed.inset-0 .bg-white.rounded-2xl:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on .fixed.inset-0 .bg-white.rounded-3xl:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on #tab-payroll .pr-card:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on .pr-modal-card:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on #appShell .bg-white.rounded-xl:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on .fixed.inset-0 .bg-white.rounded-xl:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span):hover { background-position: 100% 100%; }
+        body.lg-on #appShell .bg-white.rounded-2xl:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on #appShell .bg-white.rounded-3xl:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on #appShell .fin-kpi-card[class*="from-white"]:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on #appShell .fin-chart-card:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on #appShell .shift-card:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on #appShell #onboardingGuideCard:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on .fixed.inset-0 .bg-white.rounded-2xl:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on .fixed.inset-0 .bg-white.rounded-3xl:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on #tab-payroll .pr-card:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on .pr-modal-card:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span) { -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(190%); backdrop-filter: blur(var(--lg-blur)) saturate(190%); }
+        body.lg-on .fixed.inset-0 .bg-white.rounded-2xl:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span), body.lg-on .fixed.inset-0 .bg-white.rounded-3xl:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span), body.lg-on .pr-modal-card { background-color: rgba(255, 255, 255, calc(var(--lg-ch) + .3)) !important; -webkit-backdrop-filter: blur(calc(var(--lg-blur) * 1.4)) saturate(200%); backdrop-filter: blur(calc(var(--lg-blur) * 1.4)) saturate(200%); }
+        body.lg-on.dark-mode #appShell .bg-white.rounded-2xl:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on.dark-mode #appShell .bg-white.rounded-3xl:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on.dark-mode #appShell .fin-kpi-card[class*="from-white"]:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on.dark-mode #appShell .fin-chart-card:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on.dark-mode #appShell .shift-card:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on.dark-mode #appShell #onboardingGuideCard:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on.dark-mode .fixed.inset-0 .bg-white.rounded-2xl:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on.dark-mode .fixed.inset-0 .bg-white.rounded-3xl:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on.dark-mode #tab-payroll .pr-card:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on.dark-mode .pr-modal-card:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on.dark-mode #appShell .bg-white.rounded-xl:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span),
+        body.lg-on.dark-mode .fixed.inset-0 .bg-white.rounded-xl:not([class*="from-["]):not([class*="text-white"]):not(button):not(input):not(select):not(label):not(span) {
+          background-color: rgba(22, 30, 70, var(--lg-cd)) !important; background-image: linear-gradient(135deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,0) 34%, rgba(255,255,255,0) 64%, rgba(255,255,255,.07) 100%) !important;
+          border-color: rgba(255, 255, 255, .16) !important;
+          box-shadow: inset 0 1.5px 1px -.5px rgba(255,255,255,.4), inset 0 -1.5px 1px -.5px rgba(255,255,255,.1), inset 0 0 26px rgba(255,255,255,.04), 0 14px 38px -16px rgba(0, 0, 0, .7) !important; }
+        body.lg-on #tab-payroll .pr-stat, body.lg-on #tab-payroll .pr-tabs, body.lg-on #tab-payroll .pr-switch-row { background-color: rgba(255, 255, 255, .45); border-color: rgba(255,255,255,.7); }
+        body.lg-on.dark-mode #tab-payroll .pr-stat, body.lg-on.dark-mode #tab-payroll .pr-tabs, body.lg-on.dark-mode #tab-payroll .pr-switch-row { background-color: rgba(60, 72, 150, .3); border-color: rgba(255,255,255,.14); }
       }
     }
   </style>
@@ -2464,7 +2531,7 @@
             <span class="hidden lg:inline text-slate-500">Qidirish</span>
             <kbd class="hidden 2xl:inline-block px-1.5 py-0.5 text-[10px] font-bold bg-slate-100 border border-slate-200 rounded text-slate-500">Ctrl+K</kbd>
           </button>
-          <button type="button" id="glassBtn" onclick="toggleGlassPanel()" title="Shisha uslub (Liquid Glass)" class="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 shrink-0 transition flex items-center justify-center"><svg class="rh-ico rh-ico-sm" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg></button>
+          <button type="button" id="glassBtn" onclick="toggleGlassPanel()" title="Ko‘rinish: dizayn va shisha effekti" class="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 shrink-0 transition flex items-center justify-center"><svg class="rh-ico rh-ico-sm" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg></button>
           <button type="button" id="themeToggleBtn" onclick="toggleDarkMode()" title="Kunduzgi / Tungi smena rejimi" class="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 shrink-0 transition flex items-center justify-center">
             <svg class="rh-ico rh-ico-sm" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
           </button>
@@ -13113,11 +13180,12 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
     })();
   </script>
   <!-- Xodimlar vazifasi va oylik: oyna -->
-  <div id="glassPanel" class="hidden" role="dialog" aria-label="Shisha uslub">
-    <h5>✨ Shisha uslub (Liquid Glass)</h5>
-    <div class="lg-row"><span>Yoqilgan</span><button type="button" class="lg-sw" id="glassSw" onclick="glassSet({ on: !glassState().on })" aria-label="Shisha uslub"><i></i></button></div>
-    <div class="lg-row" style="margin-bottom:4px"><span>Shaffoflik</span><b id="glassVal">35%</b></div>
-    <input type="range" id="glassRange" min="0" max="100" step="5" value="35" oninput="glassSet({ lvl: +this.value })" />
+  <div id="glassPanel" class="hidden" role="dialog" aria-label="Ko‘rinish">
+    <h5>✨ Ko‘rinish</h5>
+    <div class="lg-row"><span>Yangi dizayn<small>Barcha bo‘limlar yagona uslubda</small></span><button type="button" class="lg-sw" id="uiSw" onclick="glassSet({ ui: !glassState().ui })" aria-label="Yangi dizayn"><i></i></button></div>
+    <div class="lg-row"><span>Shisha effekti<small>Liquid Glass</small></span><button type="button" class="lg-sw" id="glassSw" onclick="glassSet({ on: !glassState().on })" aria-label="Shisha effekti"><i></i></button></div>
+    <div class="lg-row" style="margin-bottom:4px"><span>Shaffoflik</span><b id="glassVal">40%</b></div>
+    <input type="range" id="glassRange" min="0" max="100" step="5" value="40" oninput="glassSet({ lvl: +this.value })" />
     <div class="lg-hint">Matn o‘qishga qiyin bo‘lsa, shaffoflikni pasaytiring yoki o‘chirib qo‘ying.</div>
   </div>
   <div id="prModal" class="pr-modal hidden" data-pr="backdrop"><div class="pr-modal-card" id="prModalCard"></div></div>
@@ -13864,21 +13932,23 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       ['ru', 'en'].forEach(L => I18N_PATTERNS[L].unshift(...PP2[L]));
     }
     const TR = [["Xodimlar vazifasi va oylik", "Задачи и зарплата сотрудников", "Staff tasks & payroll"], ["Vazifa va Oylik", "Задачи и Зарплата", "Tasks & Payroll"], ["Vazifalar va Oylik", "Задачи и Зарплата", "Tasks & Payroll"], ["Vazifalar, davomat va oylik hisob — bitta joyda", "Задачи, посещаемость и расчёт зарплаты — в одном месте", "Tasks, attendance and payroll — in one place"], ["+ Vazifa", "+ Задача", "+ Task"], ["+ Xodim", "+ Сотрудник", "+ Staff"], ["Vazifalar", "Задачи", "Tasks"], ["Davomat", "Посещаемость", "Attendance"], ["Oylik hisob", "Расчёт зарплаты", "Payroll"], ["Xodimlar", "Сотрудники", "Staff"], ["Saqlandi", "Сохранено", "Saved"], ["Saqlanmoqda...", "Сохранение...", "Saving..."], ["Xatolik", "Ошибка", "Error"], ["Ruxsat yo‘q", "Нет доступа", "No access"], ["Offlayn (lokal)", "Офлайн (локально)", "Offline (local)"], ["Vazifa qidirish...", "Поиск задачи...", "Search tasks..."], ["Barcha xodimlar", "Все сотрудники", "All staff"], ["+ Yangi vazifa", "+ Новая задача", "+ New task"], ["Kutilmoqda", "Ожидает", "To do"], ["Jarayonda", "В процессе", "In progress"], ["Bajarildi", "Выполнено", "Done"], ["Bu yerda hozircha vazifa yo‘q", "Здесь пока нет задач", "No tasks here yet"], ["Yuqori", "Высокий", "High"], ["O‘rta", "Средний", "Medium"], ["Past", "Низкий", "Low"], ["Muddati o‘tgan", "Просрочено", "Overdue"], ["Bugun", "Сегодня", "Today"], ["Biriktirilmagan", "Не назначено", "Unassigned"], ["Orqaga", "Назад", "Back"], ["Oldinga", "Вперёд", "Forward"], ["Tahrirlash", "Редактировать", "Edit"], ["O‘chirish", "Удалить", "Delete"], ["Xodimlar samaradorligi", "Эффективность сотрудников", "Staff performance"], ["Vazifalar bajarilishi", "Выполнение задач", "Task completion"], ["Hozircha vazifa yo‘q", "Задач пока нет", "No tasks yet"], ["Faol xodimlar", "Активные сотрудники", "Active staff"], ["Ochiq vazifalar", "Открытые задачи", "Open tasks"], ["Oylik fondi", "Фонд зарплаты", "Payroll fund"], ["To‘langan", "Выплачено", "Paid"], ["Qolgan to‘lov", "Остаток к выплате", "Remaining to pay"], ["✓ Bugun hammasi ishda", "✓ Сегодня все на работе", "✓ Everyone present today"], ["Ish", "Раб.", "Work"], ["Kelmadi", "Не пришёл", "Absent"], ["Yarim kun", "Полдня", "Half day"], ["Ishda", "На работе", "Present"], ["Dam olish", "Выходной", "Day off"], ["Kasal", "Больничный", "Sick"], ["Belgilanmagan", "Не отмечено", "Not marked"], ["Oy bo‘yicha ishda deb belgilash", "Отметить весь месяц как рабочий", "Mark the whole month as present"], ["Katakchani bosing — holat almashadi. Oylik xodim uchun belgilanmagan kunlar ishlangan hisoblanadi, kunbay va smenabay xodim uchun esa faqat belgilangan kunlar hisoblanadi.", "Нажимайте на клетку — статус меняется. Для месячных сотрудников неотмеченные дни считаются отработанными, для посуточных и посменных учитываются только отмеченные дни.", "Click a cell to change the status. For monthly staff, unmarked days count as worked; for daily and per-shift staff only marked days are counted."], ["Xodimlar bo‘yicha taqsimot", "Распределение по сотрудникам", "Distribution by staff"], ["So‘nggi 6 oy oylik fondi", "Фонд зарплаты за 6 месяцев", "Payroll fund, last 6 months"], ["Ma‘lumot hali yo‘q", "Данных пока нет", "No data yet"], ["Stavka", "Ставка", "Rate"], ["Kun", "День", "Day"], ["Smena", "Смена", "Shift"], ["Asosiy", "Основная", "Base"], ["Bonus", "Бонус", "Bonus"], ["Jarima", "Штраф", "Fine"], ["Avans", "Аванс", "Advance"], ["Qo‘lga tegadigan", "К выплате", "Net pay"], ["✔ To‘langan", "✔ Выплачено", "✔ Paid"], ["Oylik", "Месячная", "Monthly"], ["Kunbay", "Посуточная", "Daily"], ["Smenabay", "Посменная", "Per shift"], ["↩ To‘lovni bekor qilish", "↩ Отменить выплату", "↩ Undo payment"], ["💸 To‘lash", "💸 Выплатить", "💸 Pay"], ["± Bonus / Jarima / Avans", "± Бонус / Штраф / Аванс", "± Bonus / Fine / Advance"], ["🧾 Varaqa", "🧾 Расчётный лист", "🧾 Payslip"], ["▾ Tafsilot", "▾ Подробнее", "▾ Details"], ["▴ Yopish", "▴ Свернуть", "▴ Collapse"], ["Oylik stavka", "Месячная ставка", "Monthly rate"], ["Oydagi kunlar", "Дней в месяце", "Days in month"], ["Hisobga olingan kunlar", "Учтённые дни", "Counted days"], ["Kelmadi (kun)", "Не пришёл (дней)", "Absent (days)"], ["Ishlangan hisob", "Отработано (расчёт)", "Worked (calculated)"], ["Bir kun uchun", "За один день", "Per day"], ["Bir smena uchun", "За одну смену", "Per shift"], ["To‘liq ishlangan", "Полностью отработано", "Fully worked"], ["Hisoblangan birlik", "Расчётных единиц", "Counted units"], ["Asosiy hisob", "Основной расчёт", "Base pay"], ["+ Bonus", "+ Бонус", "+ Bonus"], ["− Jarima", "− Штраф", "− Fine"], ["− Avans", "− Аванс", "− Advance"], ["Jami", "Итого", "Total"], ["Qo‘shimchalar", "Дополнительно", "Adjustments"], ["Jami oylik fondi", "Общий фонд зарплаты", "Total payroll fund"], ["Qolgan", "Остаток", "Remaining"], ["Hammasini to‘lash", "Выплатить всем", "Pay all"], ["💸 Hammasini to‘lash", "💸 Выплатить всем", "💸 Pay all"], ["✔ Hammasi to‘langan", "✔ Всё выплачено", "✔ All paid"], ["To‘langandan keyin o‘zgargan", "Изменено после выплаты", "Changed after payment"], ["Hali xodim qo‘shilmagan", "Сотрудники ещё не добавлены", "No staff added yet"], ["Avval xodimlarni qo‘shing — keyin ularga vazifa berish, davomat belgilash va oylik hisoblash mumkin bo‘ladi.", "Сначала добавьте сотрудников — потом можно давать задачи, отмечать посещаемость и считать зарплату.", "Add your staff first — then you can assign tasks, mark attendance and calculate payroll."], ["+ Xodim qo‘shish", "+ Добавить сотрудника", "+ Add staff"], ["Tizim foydalanuvchilaridan olish", "Взять из пользователей системы", "Import from system users"], ["Ishdan ketgan", "Уволен", "Left"], ["Faol", "Активен", "Active"], ["Turi", "Тип", "Type"], ["Telefon", "Телефон", "Phone"], ["Ishga kirgan", "Принят", "Hired"], ["Yangi vazifa", "Новая задача", "New task"], ["Vazifani tahrirlash", "Редактировать задачу", "Edit task"], ["Vazifa nomi *", "Название задачи *", "Task name *"], ["Izoh", "Комментарий", "Note"], ["Kimga biriktiriladi", "Кому назначить", "Assign to"], ["Muhimligi", "Приоритет", "Priority"], ["Muddati", "Срок", "Due date"], ["Holati", "Статус", "Status"], ["— Biriktirilmagan —", "— Не назначено —", "— Unassigned —"], ["Saqlash", "Сохранить", "Save"], ["Bekor qilish", "Отмена", "Cancel"], ["Xodim", "Сотрудник", "Staff"], ["Yangi xodim", "Новый сотрудник", "New staff member"], ["Xodimni tahrirlash", "Редактировать сотрудника", "Edit staff member"], ["Ismi (F.I.SH) *", "Имя (ФИО) *", "Name (full) *"], ["Lavozimi", "Должность", "Position"], ["Maosh turi", "Тип оплаты", "Pay type"], ["Oylik (oyiga)", "Месячная (за месяц)", "Monthly (per month)"], ["Kunbay (kuniga)", "Посуточная (за день)", "Daily (per day)"], ["Smenabay (smena uchun)", "Посменная (за смену)", "Per shift"], ["Stavka (so‘m) *", "Ставка (сум) *", "Rate (UZS) *"], ["Ishga kirgan sana", "Дата приёма", "Hire date"], ["Ishdan ketgan sana", "Дата увольнения", "Leave date"], ["Bonus / Jarima / Avans", "Бонус / Штраф / Аванс", "Bonus / Fine / Advance"], ["Bonus (+)", "Бонус (+)", "Bonus (+)"], ["Jarima (−)", "Штраф (−)", "Fine (−)"], ["Avans (−)", "Аванс (−)", "Advance (−)"], ["Summa (so‘m) *", "Сумма (сум) *", "Amount (UZS) *"], ["Sana", "Дата", "Date"], ["Qo‘shish", "Добавить", "Add"], ["Summani kiriting", "Введите сумму", "Enter an amount"], ["Avval xodim qo‘shing", "Сначала добавьте сотрудника", "Add a staff member first"], ["Qo‘shiladigan yangi foydalanuvchi yo‘q", "Нет новых пользователей для добавления", "No new users to add"], ["Bugungi sana tanlangan oyda emas", "Сегодняшняя дата не в выбранном месяце", "Today is not in the selected month"], ["Vazifa o‘chirilsinmi?", "Удалить задачу?", "Delete this task?"], ["🎉 Vazifa bajarildi!", "🎉 Задача выполнена!", "🎉 Task completed!"], ["🔄 Yangilanmoqda...", "🔄 Обновление...", "🔄 Refreshing..."], ["⚠️ Firebase Rules da payroll ruxsatini tekshiring", "⚠️ Проверьте права payroll в Firebase Rules", "⚠️ Check payroll permissions in Firebase Rules"], ["Oynani ochishga ruxsat bering", "Разрешите открытие окон", "Allow pop-ups"], ["Oylik varaqasi", "Расчётный лист", "Payslip"], ["Rahbar imzosi", "Подпись руководителя", "Manager signature"], ["Xodim imzosi", "Подпись сотрудника", "Employee signature"], ["Hammasi allaqachon belgilangan", "Все уже отмечены", "Everyone is already marked"], ["Ya", "Вс", "Su"], ["Du", "Пн", "Mo"], ["Se", "Вт", "Tu"], ["Ch", "Ср", "We"], ["Pa", "Чт", "Th"], ["Ju", "Пт", "Fr"], ["Sh", "Сб", "Sa"]];
-    TR.push(...([["Xodimlar va Oylik", "Сотрудники и зарплата", "Staff & Payroll"], ["Xodimlar va oylik", "Сотрудники и зарплата", "Staff & Payroll"], ["Smena, vazifa, KPI bonus va oylik — bitta joyda", "Смены, задачи, KPI-бонусы и зарплата — в одном месте", "Shifts, tasks, KPI bonuses and payroll — in one place"], ["Ovozli bildirishnoma", "Звуковое уведомление", "Sound notification"], ["Excel vedomost yuklab olish", "Скачать Excel-ведомость", "Download Excel payroll sheet"], ["Hozir smenada", "Сейчас на смене", "On shift now"], ["Qolgan to‘lov balansi", "Баланс к выплате", "Remaining balance"], ["Hozircha hech kim smenada emas — xodim kartochkasidagi tugma orqali smenani boshlang", "Пока никого нет на смене — начните смену кнопкой на карточке сотрудника", "Nobody is on shift yet — start a shift with the button on the staff card"], ["Avans va oylik shu smena chiqimiga yoziladi", "Аванс и зарплата записываются в расходы этой смены", "Advances and salaries are posted to this shift's expenses"], ["💵 Kassa", "💵 Касса", "💵 Cash"], ["Smenada", "На смене", "On shift"], ["Smenani boshlash", "Начать смену", "Start shift"], ["Vazifa biriktirilmagan", "Задачи не назначены", "No tasks assigned"], ["Qoldiq", "Остаток", "Balance due"], ["Bu oyda hisoblanmaydi", "В этом месяце не начисляется", "Not counted this month"], ["💸 Avans", "💸 Аванс", "💸 Advance"], ["Avans va oylik Kassaga chiqim bo‘lib yozilsin", "Записывать аванс и зарплату в расходы Кассы", "Post advances and salaries as Cash expenses"], ["📊 Excel vedomost (.xlsx)", "📊 Excel-ведомость (.xlsx)", "📊 Excel payroll sheet (.xlsx)"], ["Oddiy", "Обычная", "Normal"], ["Shoshilinch", "Срочная", "Urgent"], ["VIP Nazorat", "VIP-контроль", "VIP control"], ["Nazorat darajasi", "Уровень контроля", "Control level"], ["Mukofot summasi (so‘m)", "Сумма награды (сум)", "Reward amount (UZS)"], ["Vazifa bajarilganda summa xodim oyligiga bonus bo‘lib avtomatik qo‘shiladi", "При выполнении задачи сумма автоматически добавляется к зарплате сотрудника как бонус", "When the task is done, the amount is added to the staff member's pay as a bonus automatically"], ["Mukofot", "Награда", "Reward"], ["Kassa chiqimiga yozish (faqat avans uchun)", "Записать в расходы Кассы (только для аванса)", "Post to Cash expenses (advance only)"], ["💵 Kassa chiqimiga yozildi", "💵 Записано в расходы Кассы", "💵 Posted to Cash expenses"], ["⚠️ Kassa smenasi yopilgan — chiqim yozilmadi", "⚠️ Смена кассы закрыта — расход не записан", "⚠️ Cash shift is closed — expense not posted"], ["⚠️ Kassa chiqimi yopiq smenada — Kassa bo‘limidan o‘zingiz o‘chiring", "⚠️ Расход в закрытой смене — удалите его вручную в разделе Касса", "⚠️ The expense is in a closed shift — delete it manually in the Cash section"], ["↩ Kassa chiqimi o‘chirildi", "↩ Расход Кассы удалён", "↩ Cash expense removed"], ["📊 Vedomost yuklab olindi", "📊 Ведомость скачана", "📊 Payroll sheet downloaded"], ["Vedomostga xodim yo‘q", "Нет сотрудников для ведомости", "No staff for the payroll sheet"], ["Oylik fiks + Bonus", "Оклад + бонус", "Fixed salary + bonus"], ["Smenabay (stavka × smena soni)", "Посменная (ставка × число смен)", "Per shift (rate × shifts)"], ["F.I.SH", "ФИО", "Full name"], ["Lavozim", "Должность", "Position"], ["Hisoblangan kun/smena", "Отработано (дни/смены)", "Counted days/shifts"], ["Asosiy maosh", "Основная зарплата", "Base pay"], ["KPI bonus", "KPI-бонус", "KPI bonus"], ["Boshqa bonus", "Прочие бонусы", "Other bonuses"], ["To‘lov holati", "Статус выплаты", "Payment status"], ["Oylik vedomost", "Зарплатная ведомость", "Payroll sheet"], ["✨ Shisha uslub (Liquid Glass)", "✨ Стеклянный стиль (Liquid Glass)", "✨ Glass style (Liquid Glass)"], ["Shisha uslub (Liquid Glass)", "Стеклянный стиль (Liquid Glass)", "Glass style (Liquid Glass)"], ["Yoqilgan", "Включено", "Enabled"], ["Shaffoflik", "Прозрачность", "Transparency"], ["Matn o‘qishga qiyin bo‘lsa, shaffoflikni pasaytiring yoki o‘chirib qo‘ying.", "Если текст читается плохо, уменьшите прозрачность или выключите стиль.", "If text is hard to read, lower the transparency or turn the style off."]]));
+    TR.push(...([["Xodimlar va Oylik", "Сотрудники и зарплата", "Staff & Payroll"], ["Xodimlar va oylik", "Сотрудники и зарплата", "Staff & Payroll"], ["Smena, vazifa, KPI bonus va oylik — bitta joyda", "Смены, задачи, KPI-бонусы и зарплата — в одном месте", "Shifts, tasks, KPI bonuses and payroll — in one place"], ["Ovozli bildirishnoma", "Звуковое уведомление", "Sound notification"], ["Excel vedomost yuklab olish", "Скачать Excel-ведомость", "Download Excel payroll sheet"], ["Hozir smenada", "Сейчас на смене", "On shift now"], ["Qolgan to‘lov balansi", "Баланс к выплате", "Remaining balance"], ["Hozircha hech kim smenada emas — xodim kartochkasidagi tugma orqali smenani boshlang", "Пока никого нет на смене — начните смену кнопкой на карточке сотрудника", "Nobody is on shift yet — start a shift with the button on the staff card"], ["Avans va oylik shu smena chiqimiga yoziladi", "Аванс и зарплата записываются в расходы этой смены", "Advances and salaries are posted to this shift's expenses"], ["💵 Kassa", "💵 Касса", "💵 Cash"], ["Smenada", "На смене", "On shift"], ["Smenani boshlash", "Начать смену", "Start shift"], ["Vazifa biriktirilmagan", "Задачи не назначены", "No tasks assigned"], ["Qoldiq", "Остаток", "Balance due"], ["Bu oyda hisoblanmaydi", "В этом месяце не начисляется", "Not counted this month"], ["💸 Avans", "💸 Аванс", "💸 Advance"], ["Avans va oylik Kassaga chiqim bo‘lib yozilsin", "Записывать аванс и зарплату в расходы Кассы", "Post advances and salaries as Cash expenses"], ["📊 Excel vedomost (.xlsx)", "📊 Excel-ведомость (.xlsx)", "📊 Excel payroll sheet (.xlsx)"], ["Oddiy", "Обычная", "Normal"], ["Shoshilinch", "Срочная", "Urgent"], ["VIP Nazorat", "VIP-контроль", "VIP control"], ["Nazorat darajasi", "Уровень контроля", "Control level"], ["Mukofot summasi (so‘m)", "Сумма награды (сум)", "Reward amount (UZS)"], ["Vazifa bajarilganda summa xodim oyligiga bonus bo‘lib avtomatik qo‘shiladi", "При выполнении задачи сумма автоматически добавляется к зарплате сотрудника как бонус", "When the task is done, the amount is added to the staff member's pay as a bonus automatically"], ["Mukofot", "Награда", "Reward"], ["Kassa chiqimiga yozish (faqat avans uchun)", "Записать в расходы Кассы (только для аванса)", "Post to Cash expenses (advance only)"], ["💵 Kassa chiqimiga yozildi", "💵 Записано в расходы Кассы", "💵 Posted to Cash expenses"], ["⚠️ Kassa smenasi yopilgan — chiqim yozilmadi", "⚠️ Смена кассы закрыта — расход не записан", "⚠️ Cash shift is closed — expense not posted"], ["⚠️ Kassa chiqimi yopiq smenada — Kassa bo‘limidan o‘zingiz o‘chiring", "⚠️ Расход в закрытой смене — удалите его вручную в разделе Касса", "⚠️ The expense is in a closed shift — delete it manually in the Cash section"], ["↩ Kassa chiqimi o‘chirildi", "↩ Расход Кассы удалён", "↩ Cash expense removed"], ["📊 Vedomost yuklab olindi", "📊 Ведомость скачана", "📊 Payroll sheet downloaded"], ["Vedomostga xodim yo‘q", "Нет сотрудников для ведомости", "No staff for the payroll sheet"], ["Oylik fiks + Bonus", "Оклад + бонус", "Fixed salary + bonus"], ["Smenabay (stavka × smena soni)", "Посменная (ставка × число смен)", "Per shift (rate × shifts)"], ["F.I.SH", "ФИО", "Full name"], ["Lavozim", "Должность", "Position"], ["Hisoblangan kun/smena", "Отработано (дни/смены)", "Counted days/shifts"], ["Asosiy maosh", "Основная зарплата", "Base pay"], ["KPI bonus", "KPI-бонус", "KPI bonus"], ["Boshqa bonus", "Прочие бонусы", "Other bonuses"], ["To‘lov holati", "Статус выплаты", "Payment status"], ["Oylik vedomost", "Зарплатная ведомость", "Payroll sheet"], ["✨ Ko‘rinish", "✨ Внешний вид", "✨ Appearance"], ["Yangi dizayn", "Новый дизайн", "New design"], ["Barcha bo‘limlar yagona uslubda", "Все разделы в едином стиле", "All sections in one style"], ["Shisha effekti", "Стеклянный эффект", "Glass effect"], ["Ko‘rinish: dizayn va shisha effekti", "Внешний вид: дизайн и стеклянный эффект", "Appearance: design and glass effect"], ["✨ Shisha uslub (Liquid Glass)", "✨ Стеклянный стиль (Liquid Glass)", "✨ Glass style (Liquid Glass)"], ["Shisha uslub (Liquid Glass)", "Стеклянный стиль (Liquid Glass)", "Glass style (Liquid Glass)"], ["Yoqilgan", "Включено", "Enabled"], ["Shaffoflik", "Прозрачность", "Transparency"], ["Matn o‘qishga qiyin bo‘lsa, shaffoflikni pasaytiring yoki o‘chirib qo‘ying.", "Если текст читается плохо, уменьшите прозрачность или выключите стиль.", "If text is hard to read, lower the transparency or turn the style off."]]));
     if (typeof I18N_MAP !== 'undefined') { ['ru', 'en'].forEach((L, i) => { TR.forEach(r => { if (I18N_MAP[L][r[0]] === undefined) I18N_MAP[L][r[0]] = r[i + 1]; }); }); }
   })();
   </script>
 <script>
 (function () {
   'use strict';
-  const KEY = 'rh_glass'; const st = { on: true, lvl: 35 };
-  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s === 'object') { st.on = s.on !== false; const l = Number(s.lvl); if (isFinite(l)) st.lvl = Math.max(0, Math.min(100, l)); } } catch (e) {}
+  const KEY = 'rh_glass'; const st = { ui: true, on: true, lvl: 40 };
+  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s === 'object') { st.on = s.on !== false; st.ui = s.ui !== false; const l = Number(s.lvl); if (isFinite(l)) st.lvl = Math.max(0, Math.min(100, l)); } } catch (e) {}
   function apply() {
-    document.body.classList.toggle('lg-on', st.on);
+    document.body.classList.toggle('rh-ui', st.ui); document.body.classList.toggle('lg-on', st.on);
     const r = document.documentElement.style, k = st.lvl / 100;
-    r.setProperty('--lg-a', (0.92 - 0.34 * k).toFixed(2));
-    r.setProperty('--lg-ad', (0.90 - 0.30 * k).toFixed(2));
-    r.setProperty('--lg-blur', Math.round(14 + 16 * k) + 'px');
+    r.setProperty('--lg-ca', (0.80 - 0.44 * k).toFixed(2));
+    r.setProperty('--lg-cd', (0.82 - 0.42 * k).toFixed(2));
+    r.setProperty('--lg-ch', (0.62 - 0.40 * k).toFixed(2));
+    r.setProperty('--lg-blur', Math.round(14 + 18 * k) + 'px');
+    const us = document.getElementById('uiSw'); if (us) us.classList.toggle('on', st.ui);
     const sw = document.getElementById('glassSw'); if (sw) sw.classList.toggle('on', st.on);
     const rg = document.getElementById('glassRange'); if (rg && Number(rg.value) !== st.lvl) rg.value = st.lvl;
     const v = document.getElementById('glassVal'); if (v) v.textContent = st.lvl + '%';
