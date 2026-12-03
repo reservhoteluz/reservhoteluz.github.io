@@ -2123,6 +2123,58 @@
         body.lg-on.dark-mode #tab-payroll .pr-stat, body.lg-on.dark-mode #tab-payroll .pr-tabs, body.lg-on.dark-mode #tab-payroll .pr-switch-row { background-color: rgba(60, 72, 150, .3); border-color: rgba(255,255,255,.14); }
       }
     }
+
+    /* ==================== MOBIL (telefon) qulayligi ==================== */
+    @media (max-width: 767px) {
+      /* Sarlavha: sig'adigan, nom to'liq ko'rinadi */
+      #appShell header { height: 56px; padding-left: 10px; padding-right: 10px; gap: 6px; }
+      #appShell header #pageTitle { font-size: 15px; max-width: 100%; }
+      #appShell header > div:first-child { flex: 1 1 auto; min-width: 0; }
+      #appShell header button[onclick^="syncFromCloud"] { display: none; }
+      #appShell header #headerCreateBookingBtn { padding: 0; width: 38px; height: 38px; justify-content: center; border-radius: 12px; }
+      #appShell header #headerCreateBookingBtn span { display: none; }
+      #appShell header #headerCreateBookingBtn svg { width: 20px; height: 20px; }
+      #appShell header button { min-width: 38px; min-height: 38px; border-radius: 12px; }
+      #appShell header .flex.items-center.gap-1\.5.shrink-0 { gap: 6px; }
+      #glassPanel { top: 62px; right: 10px; }
+
+      /* Pastki menyu: matn orqasidan ko'rinmasin, bosish oson */
+      .mobile-bottom-nav { padding: 6px 8px calc(6px + env(safe-area-inset-bottom)) !important; background: rgba(255,255,255,.97) !important; -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%); box-shadow: 0 -8px 24px -12px rgba(19,27,58,.35) !important; }
+      .mobile-bottom-nav button, .mobile-bottom-nav a { min-height: 52px; border-radius: 16px; font-size: 11px; }
+      body.dark-mode .mobile-bottom-nav { background: rgba(15,22,48,.97) !important; }
+      body.lg-on .mobile-bottom-nav { background: rgba(255,255,255,.97) !important; background-image: none !important; }
+      body.lg-on.dark-mode .mobile-bottom-nav { background: rgba(15,22,48,.97) !important; background-image: none !important; }
+      body.lg-on #appShell > div.flex-1 > header { margin: 0; border-radius: 0 0 22px 22px; }
+
+      /* Kontent pastki menyu tagida qolib ketmasin */
+      main.tab-content { padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important; }
+      main.tab-content:not(#tab-matrix) { padding-left: 10px !important; padding-right: 10px !important; }
+
+      /* Katta bosiladigan tugma va maydonlar (iOS'da yaqinlashib ketmasligi uchun 16px) */
+      #appShell input:not([type=checkbox]):not([type=radio]):not([type=range]), #appShell select, #appShell textarea { font-size: 16px; min-height: 44px; }
+      #appShell main button { min-height: 40px; }
+      #appShell main .grid { gap: 10px; }
+
+      /* Jadvallar: yon tomonga suriladi, ichi siqilmaydi */
+      #appShell main .overflow-x-auto, #appShell main .overflow-auto { -webkit-overflow-scrolling: touch; }
+      #appShell main table { font-size: 12.5px; }
+
+      /* Modal oynalar butun ekranga yaqin, ichida skroll */
+      .fixed.inset-0 > div[class*="bg-white"], .fixed.inset-0 > div > div[class*="bg-white"] { max-height: 92vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+      .fixed.inset-0.items-center { align-items: flex-end !important; padding: 0 !important; }
+      .fixed.inset-0 > div[class*="bg-white"].rounded-2xl, .fixed.inset-0 > div[class*="bg-white"].rounded-3xl { border-bottom-left-radius: 0; border-bottom-right-radius: 0; width: 100% !important; max-width: 100% !important; }
+
+      /* Xodimlar va Oylik */
+      #tab-payroll .pr-tabs { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+      #tab-payroll .pr-tabs::-webkit-scrollbar { display: none; }
+      #tab-payroll .pr-tabs button { white-space: nowrap; flex: 0 0 auto; }
+      #tab-payroll .pr-hero { padding: 16px; border-radius: 20px; }
+      #tab-payroll .pr-stats, #tab-payroll .pr-kpis { grid-template-columns: repeat(2, 1fr); }
+      body.rh-ui #appShell main .rh-brand-hero { border-radius: 18px; }
+      #appShell .fin-kpi-card { padding: 14px 16px; }
+      #appShell .fin-kpi-card .text-3xl, #appShell .fin-kpi-card .text-4xl { font-size: 24px; line-height: 1.2; }
+      #tab-payroll .staff-card { padding: 14px; }
+    }
   </style>
 </head>
 <body class="h-screen flex flex-col">
