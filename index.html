@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>ReservHotel PMS — Mehmonxona Boshqaruv Tizimi</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <link rel="shortcut icon" type="image/jpeg" href="logo.jpg" />
@@ -2033,7 +2033,7 @@
 
     /* ==================== LIQUID GLASS (Apple uslubiga yaqin: yorug' qirra, to'yingan xiralik, suzuvchi shakllar) ==================== */
     @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-      @media (prefers-reduced-transparency: no-preference) {
+      @media all {
         body.lg-on::before { content: ''; position: fixed; inset: 0; width: 100%; height: 100%; max-width: 100vw; z-index: -1; pointer-events: none;
           background: radial-gradient(560px 460px at 6% 10%, rgba(91, 84, 230, .55), transparent 70%), radial-gradient(600px 500px at 94% 14%, rgba(34, 211, 238, .5), transparent 70%),
             radial-gradient(680px 560px at 82% 94%, rgba(244, 114, 182, .45), transparent 70%), radial-gradient(560px 460px at 10% 92%, rgba(251, 191, 36, .38), transparent 70%),
@@ -2200,7 +2200,8 @@
       #appShell header #pageTitle { font-size: 14px !important; max-width: none !important; }
       #appShell header .flex.items-center.gap-1\.5.shrink-0 { gap: 4px; }
       #appShell header #headerCleaningQueueBtn, #appShell header #headerSupportBtn, #appShell header #headerOnlineReqBtn { padding: 5px 7px; font-size: 11px; }
-      #appShell header #glassBtn { display: none; }
+      #appShell header #glassBtn { display: inline-flex; }
+      #appShell header #headerCleaningQueueBtn span:not(#headerCleaningCount) { display: none; }
       #sidebar { padding-top: env(safe-area-inset-top); }
       body.lg-on #appShell > div.flex-1 > header { margin: 0; border-radius: 0 0 18px 18px; }
       .matrix-container { max-height: calc(100dvh - 150px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important; }
@@ -2218,6 +2219,11 @@
       .mobile-bottom-nav button, .mobile-bottom-nav a { min-height: 46px; font-size: 10.5px; }
       /* Ko'rinish paneli sarlavha tagidan chiqsin */
       #glassPanel { top: calc(52px + env(safe-area-inset-top)); }
+    }
+
+    @media (max-width: 767px) {
+      /* iOS: maydonga bosganda sahifa o'zi kattalashib ketmasin */
+      input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { font-size: 16px !important; }
     }
   </style>
 </head>
@@ -14038,7 +14044,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
   const KEY = 'rh_glass'; const st = { ui: true, on: true, lvl: 40 };
   try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s === 'object') { st.on = s.on !== false; st.ui = s.ui !== false; const l = Number(s.lvl); if (isFinite(l)) st.lvl = Math.max(0, Math.min(100, l)); } } catch (e) {}
   function apply() {
-    document.body.classList.toggle('rh-ui', st.ui); document.body.classList.toggle('lg-on', st.on);
+    document.body.classList.toggle('rh-ui', st.ui); var rt = false; try { rt = window.matchMedia && window.matchMedia('(prefers-reduced-transparency: reduce)').matches; } catch (_) {} document.body.classList.toggle('lg-on', st.on && !rt);
     const r = document.documentElement.style, k = st.lvl / 100;
     r.setProperty('--lg-ca', (0.80 - 0.44 * k).toFixed(2));
     r.setProperty('--lg-cd', (0.82 - 0.42 * k).toFixed(2));
