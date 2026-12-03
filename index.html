@@ -2186,6 +2186,39 @@
       #appShell #tab-matrix button { min-height: 0; }
       .mobile-bottom-nav { width: 100%; max-width: 100vw; left: 0; right: 0; box-sizing: border-box; }
     }
+
+    /* ==================== iPhone (Uy ekraniga qo'shilgan ilova) — ixcham va qotib turadigan qobiq ==================== */
+    @media (max-width: 767px) {
+      /* Ilova ochiq bo'lganda sahifaning o'zi hech qachon siljimasin (sarlavha yo'qolmasin) */
+      html:has(#appShell:not(.hidden)), body:has(#appShell:not(.hidden)) { position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; }
+      #appShell:not(.hidden) { height: 100% !important; }
+      /* Sarlavha status-bar (soat/batareya) tagida qolib ketmasin */
+      #appShell header { box-sizing: border-box; height: calc(46px + env(safe-area-inset-top)) !important; padding-top: env(safe-area-inset-top) !important; padding-left: max(8px, env(safe-area-inset-left)) !important; padding-right: max(8px, env(safe-area-inset-right)) !important; gap: 5px !important; }
+      #appShell header button { min-width: 34px; min-height: 34px; padding: 5px; border-radius: 11px; }
+      #appShell header #headerCreateBookingBtn { width: 34px; height: 34px; }
+      #appShell header #headerCreateBookingBtn svg, #appShell header button svg { width: 18px; height: 18px; }
+      #appShell header #pageTitle { font-size: 14px !important; max-width: none !important; }
+      #appShell header .flex.items-center.gap-1\.5.shrink-0 { gap: 4px; }
+      #appShell header #headerCleaningQueueBtn, #appShell header #headerSupportBtn, #appShell header #headerOnlineReqBtn { padding: 5px 7px; font-size: 11px; }
+      #appShell header #glassBtn { display: none; }
+      #sidebar { padding-top: env(safe-area-inset-top); }
+      body.lg-on #appShell > div.flex-1 > header { margin: 0; border-radius: 0 0 18px 18px; }
+      .matrix-container { max-height: calc(100dvh - 150px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important; }
+
+      /* Ichki kontent: faqat o'zi skroll bo'ladi, yon tomonga siljimaydi */
+      #appShell main.tab-content { overflow-x: hidden !important; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-top: 8px !important; padding-bottom: calc(80px + env(safe-area-inset-bottom)) !important; padding-left: 8px !important; padding-right: 8px !important; }
+      #appShell main .p-6, #appShell main .p-5 { padding: 12px !important; }
+      #appShell main .px-6 { padding-left: 12px !important; padding-right: 12px !important; }
+      #appShell main .py-6 { padding-top: 12px !important; padding-bottom: 12px !important; }
+      #appShell main .gap-6 { gap: 10px !important; } #appShell main .gap-5 { gap: 10px !important; } #appShell main .space-y-6 > * + * { margin-top: 10px !important; }
+      #appShell main .mb-6 { margin-bottom: 10px !important; } #appShell main .mb-5 { margin-bottom: 10px !important; }
+      #appShell #onboardingGuideCard { padding: 10px !important; }
+      /* Pastki menyu ixcham */
+      .mobile-bottom-nav { padding: 4px 6px calc(4px + env(safe-area-inset-bottom)) !important; }
+      .mobile-bottom-nav button, .mobile-bottom-nav a { min-height: 46px; font-size: 10.5px; }
+      /* Ko'rinish paneli sarlavha tagidan chiqsin */
+      #glassPanel { top: calc(52px + env(safe-area-inset-top)); }
+    }
   </style>
 </head>
 <body class="h-screen flex flex-col">
@@ -14027,6 +14060,23 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { const p = document.getElementById('glassPanel'); if (p) p.classList.add('hidden'); } });
   apply();
+})();
+
+/* iOS: sahifa/qobiq yon yoki yuqoriga siljib qolsa, darhol joyiga qaytaramiz */
+(function () {
+  function fix() {
+    try {
+      var sh = document.getElementById('appShell');
+      if (!sh || sh.classList.contains('hidden') || window.innerWidth > 767) return;
+      if (window.scrollX || window.scrollY) window.scrollTo(0, 0);
+      [document.documentElement, document.body, sh].forEach(function (e) { if (e && (e.scrollLeft || e.scrollTop)) { e.scrollLeft = 0; e.scrollTop = 0; } });
+      document.querySelectorAll('#appShell > div, #appShell main.tab-content').forEach(function (e) { if (e.scrollLeft) e.scrollLeft = 0; });
+    } catch (_) {}
+  }
+  window.addEventListener('scroll', fix, { passive: true });
+  window.addEventListener('resize', fix);
+  document.addEventListener('scroll', fix, { passive: true, capture: true });
+  document.addEventListener('focusin', function () { setTimeout(fix, 60); setTimeout(fix, 350); });
 })();
 
 </script>
