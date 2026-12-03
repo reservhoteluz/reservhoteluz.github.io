@@ -5208,7 +5208,7 @@
       return Boolean(currentUser && currentUser.isCeo);
     }
     function isHotelOwnerOrMaster() {
-      return Boolean(currentUser && (currentUser.isCeo || currentUser.isOwner || currentUser.role === 'Admin'));
+      return Boolean(currentUser && (currentUser.isCeo || currentUser.isOwner || (typeof isHotelChiefAdmin === 'function' && isHotelChiefAdmin())));
     }
     function storageKey(s) { return `rh_${currentHotelId}_${s}`; }
     function getFallbackRooms() { return currentHotelId === DEFAULT_HOTEL_ID ? DEFAULT_FAYZ_ROOMS : DEFAULT_NEW_HOTEL_ROOMS; }
@@ -6480,6 +6480,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       { const _np = document.getElementById('nav-payroll'); if (_np) _np.classList.toggle('hidden', !isHotelOwnerOrMaster()); }
       if (isMasterAdmin()) document.getElementById('nav-saas').classList.remove('hidden');
       else document.getElementById('nav-saas').classList.add('hidden');
+      applyRoleVisibility();
 
       loadLocalHotelCache(); updateHotelSwitcherUI();
       if (isMobileViewport()) {
@@ -7473,7 +7474,14 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       }
     }
 
+    function isReceptionRole() { return Boolean(currentUser && !currentUser.isCeo && !currentUser.isOwner && /reception|resepshn|ресепшн/i.test(String(currentUser.role || '')) && !isHotelChiefAdmin()); }
+    function applyRoleVisibility() {
+      const rc = isReceptionRole();
+      ['nav-finance', 'nav-rates'].forEach(id => { const e = document.getElementById(id); if (e) e.classList.toggle('hidden', rc); });
+      document.querySelectorAll("#mobileBottomNav [onclick=\"switchTab('finance')\"]").forEach(e => e.classList.toggle('hidden', rc));
+    }
     function switchTab(tabName) {
+      if ((tabName === 'finance' || tabName === 'rates') && isReceptionRole()) return;
       if (tabName === 'users' && !isHotelOwnerOrMaster()) return;
       if (tabName === 'payroll' && !isHotelOwnerOrMaster()) return;
       if (tabName === 'saas' && !isMasterAdmin()) return;
