@@ -42,8 +42,6 @@
     @media (max-width: 767px) {
       body { height: 100dvh; }
       #appShell { height: 100dvh; }
-      #appShell header { padding-left: 10px !important; padding-right: 10px !important; gap: 6px !important; height: 52px !important; }
-      #pageTitle { font-size: 13.5px !important; max-width: 145px; overflow: hidden; text-overflow: ellipsis; }
       .matrix-container {
         max-height: calc(100dvh - 176px);
         border-radius: 12px;
@@ -1963,6 +1961,13 @@
     @media (prefers-reduced-motion: reduce) { .pulse-dot::after, .progress-fill::after { animation: none !important; } }
     @media (max-width: 560px) { .pr-sb-list { flex: 1 1 100%; order: 3; } .pr-shiftbar { padding: 11px 13px; } }
 
+    /* Tarix (o'zgarishlar jurnali) */
+    #tab-payroll .pr-log { max-height: 60vh; overflow-y: auto; }
+    #tab-payroll .pr-log-row { display: grid; grid-template-columns: 92px minmax(120px, 190px) 1fr auto; gap: 10px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--pr-line, #e5e9ff); font-size: 12.5px; }
+    #tab-payroll .pr-log-row:last-child { border-bottom: 0; }
+    #tab-payroll .pr-log-t { color: #64748b; font-variant-numeric: tabular-nums; } #tab-payroll .pr-log-a { font-weight: 800; } #tab-payroll .pr-log-by { color: #5b54e6; font-weight: 700; font-size: 11.5px; }
+    @media (max-width: 767px) { #tab-payroll .pr-log-row { grid-template-columns: 1fr auto; } #tab-payroll .pr-log-t, #tab-payroll .pr-log-d { grid-column: 1 / -1; } }
+
     /* ==================== RH-UI: yagona dizayn (Xodimlar va Oylik uslubida) ==================== */
     :root { --lg-ca: .64; --lg-cd: .66; --lg-ch: .46; --lg-blur: 20px; }
     body.rh-ui { --rh-line: #d8defa; --rh-shadow: 0 10px 30px -14px rgba(19, 27, 58, .22); --rh-ease: cubic-bezier(.22, 1, .36, 1); --rh-spring: cubic-bezier(.34, 1.56, .64, 1); }
@@ -2125,46 +2130,43 @@
     }
 
     /* ==================== MOBIL (telefon) qulayligi ==================== */
+    
+
+    /* iOS Safari: sahifa yon tomonga kengayib ketmasin, qobiq o'z-o'zidan siljimasin */
+    html, body { max-width: 100%; overflow-x: hidden; overscroll-behavior-x: none; }
+    @supports (overflow: clip) { html, body { overflow-x: clip; } #appShell { overflow: clip !important; } }
+    
+
+    /* ==================== iPhone (Uy ekraniga qo'shilgan ilova) — ixcham va qotib turadigan qobiq ==================== */
+
+    /* ==================== MOBIL (telefon): bitta joyda ==================== */
     @media (max-width: 767px) {
-      /* Sarlavha: sig'adigan, nom to'liq ko'rinadi */
-      #appShell header { height: 56px; padding-left: 10px; padding-right: 10px; gap: 6px; }
-      #appShell header #pageTitle { font-size: 15px; max-width: 100%; }
+      #appShell header { height: calc(46px + env(safe-area-inset-top)); padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); gap: 5px; box-sizing: border-box; padding-top: env(safe-area-inset-top); }
+      #appShell header #pageTitle { font-size: 14px; max-width: none; }
       #appShell header > div:first-child { flex: 1 1 auto; min-width: 0; }
       #appShell header button[onclick^="syncFromCloud"] { display: none; }
-      #appShell header #headerCreateBookingBtn { padding: 0; width: 38px; height: 38px; justify-content: center; border-radius: 12px; }
+      #appShell header #headerCreateBookingBtn { padding: 0; width: 34px; height: 34px; justify-content: center; border-radius: 12px; }
       #appShell header #headerCreateBookingBtn span { display: none; }
       #appShell header #headerCreateBookingBtn svg { width: 20px; height: 20px; }
-      #appShell header button { min-width: 38px; min-height: 38px; border-radius: 12px; }
-      #appShell header .flex.items-center.gap-1\.5.shrink-0 { gap: 6px; }
-      #glassPanel { top: 62px; right: 10px; }
-
-      /* Pastki menyu: matn orqasidan ko'rinmasin, bosish oson */
-      .mobile-bottom-nav { padding: 6px 8px calc(6px + env(safe-area-inset-bottom)) !important; background: rgba(255,255,255,.97) !important; -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%); box-shadow: 0 -8px 24px -12px rgba(19,27,58,.35) !important; }
-      .mobile-bottom-nav button, .mobile-bottom-nav a { min-height: 52px; border-radius: 16px; font-size: 11px; }
+      #appShell header button { min-width: 34px; min-height: 34px; border-radius: 11px; padding: 5px; }
+      #appShell header .flex.items-center.gap-1\.5.shrink-0 { gap: 4px; }
+      #glassPanel { top: calc(52px + env(safe-area-inset-top)); right: 10px; }
+      .mobile-bottom-nav { padding: 4px 6px calc(4px + env(safe-area-inset-bottom)) !important; background: rgba(255,255,255,.97) !important; -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%); box-shadow: 0 -8px 24px -12px rgba(19,27,58,.35) !important; width: 100%; max-width: 100vw; left: 0; right: 0; box-sizing: border-box; }
+      .mobile-bottom-nav button, .mobile-bottom-nav a { min-height: 46px; border-radius: 16px; font-size: 10.5px; }
       body.dark-mode .mobile-bottom-nav { background: rgba(15,22,48,.97) !important; }
       body.lg-on .mobile-bottom-nav { background: rgba(255,255,255,.97) !important; background-image: none !important; }
       body.lg-on.dark-mode .mobile-bottom-nav { background: rgba(15,22,48,.97) !important; background-image: none !important; }
-      body.lg-on #appShell > div.flex-1 > header { margin: 0; border-radius: 0 0 22px 22px; }
-
-      /* Kontent pastki menyu tagida qolib ketmasin */
+      body.lg-on #appShell > div.flex-1 > header { margin: 0; border-radius: 0 0 18px 18px; }
       main.tab-content { padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important; }
       main.tab-content:not(#tab-matrix) { padding-left: 10px !important; padding-right: 10px !important; }
-
-      /* Katta bosiladigan tugma va maydonlar (iOS'da yaqinlashib ketmasligi uchun 16px) */
       #appShell input:not([type=checkbox]):not([type=radio]):not([type=range]), #appShell select, #appShell textarea { font-size: 16px; min-height: 44px; }
       #appShell main button { min-height: 40px; }
       #appShell main .grid { gap: 10px; }
-
-      /* Jadvallar: yon tomonga suriladi, ichi siqilmaydi */
       #appShell main .overflow-x-auto, #appShell main .overflow-auto { -webkit-overflow-scrolling: touch; }
       #appShell main table { font-size: 12.5px; }
-
-      /* Modal oynalar butun ekranga yaqin, ichida skroll */
       .fixed.inset-0 > div[class*="bg-white"], .fixed.inset-0 > div > div[class*="bg-white"] { max-height: 92vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
       .fixed.inset-0.items-center { align-items: flex-end !important; padding: 0 !important; }
       .fixed.inset-0 > div[class*="bg-white"].rounded-2xl, .fixed.inset-0 > div[class*="bg-white"].rounded-3xl { border-bottom-left-radius: 0; border-bottom-right-radius: 0; width: 100% !important; max-width: 100% !important; }
-
-      /* Xodimlar va Oylik */
       #tab-payroll .pr-tabs { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
       #tab-payroll .pr-tabs::-webkit-scrollbar { display: none; }
       #tab-payroll .pr-tabs button { white-space: nowrap; flex: 0 0 auto; }
@@ -2174,56 +2176,30 @@
       #appShell .fin-kpi-card { padding: 14px 16px; }
       #appShell .fin-kpi-card .text-3xl, #appShell .fin-kpi-card .text-4xl { font-size: 24px; line-height: 1.2; }
       #tab-payroll .staff-card { padding: 14px; }
-    }
-
-    /* iOS Safari: sahifa yon tomonga kengayib ketmasin, qobiq o'z-o'zidan siljimasin */
-    html, body { max-width: 100%; overflow-x: hidden; overscroll-behavior-x: none; }
-    @supports (overflow: clip) { html, body { overflow-x: clip; } #appShell { overflow: clip !important; } }
-    @media (max-width: 767px) {
       body.lg-on::before { animation: none; }
       #appShell main button:not(.day-cell) { min-height: 0; }
       #appShell main :is(.rh-brand-hero, .fin-kpi-card, .staff-card, .pr-card, .bg-white.rounded-2xl) button { min-height: 40px; }
       #appShell #tab-matrix button { min-height: 0; }
-      .mobile-bottom-nav { width: 100%; max-width: 100vw; left: 0; right: 0; box-sizing: border-box; }
-    }
-
-    /* ==================== iPhone (Uy ekraniga qo'shilgan ilova) — ixcham va qotib turadigan qobiq ==================== */
-    @media (max-width: 767px) {
-      /* Ilova ochiq bo'lganda sahifaning o'zi hech qachon siljimasin (sarlavha yo'qolmasin) */
       html:has(#appShell:not(.hidden)), body:has(#appShell:not(.hidden)) { position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; }
-      #appShell:not(.hidden) { height: 100% !important; }
-      /* Sarlavha status-bar (soat/batareya) tagida qolib ketmasin */
-      #appShell header { box-sizing: border-box; height: calc(46px + env(safe-area-inset-top)) !important; padding-top: env(safe-area-inset-top) !important; padding-left: max(8px, env(safe-area-inset-left)) !important; padding-right: max(8px, env(safe-area-inset-right)) !important; gap: 5px !important; }
-      #appShell header button { min-width: 34px; min-height: 34px; padding: 5px; border-radius: 11px; }
-      #appShell header #headerCreateBookingBtn { width: 34px; height: 34px; }
+      #appShell:not(.hidden) { height: 100%; }
       #appShell header #headerCreateBookingBtn svg, #appShell header button svg { width: 18px; height: 18px; }
-      #appShell header #pageTitle { font-size: 14px !important; max-width: none !important; }
-      #appShell header .flex.items-center.gap-1\.5.shrink-0 { gap: 4px; }
       #appShell header #headerCleaningQueueBtn, #appShell header #headerSupportBtn, #appShell header #headerOnlineReqBtn { padding: 5px 7px; font-size: 11px; }
       #appShell header #glassBtn { display: inline-flex; }
       #appShell header #headerCleaningQueueBtn span:not(#headerCleaningCount) { display: none; }
       #sidebar { padding-top: env(safe-area-inset-top); }
-      body.lg-on #appShell > div.flex-1 > header { margin: 0; border-radius: 0 0 18px 18px; }
       .matrix-container { max-height: calc(100dvh - 150px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important; }
-
-      /* Ichki kontent: faqat o'zi skroll bo'ladi, yon tomonga siljimaydi */
       #appShell main.tab-content { overflow-x: hidden !important; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-top: 8px !important; padding-bottom: calc(80px + env(safe-area-inset-bottom)) !important; padding-left: 8px !important; padding-right: 8px !important; }
       #appShell main .p-6, #appShell main .p-5 { padding: 12px !important; }
       #appShell main .px-6 { padding-left: 12px !important; padding-right: 12px !important; }
       #appShell main .py-6 { padding-top: 12px !important; padding-bottom: 12px !important; }
-      #appShell main .gap-6 { gap: 10px !important; } #appShell main .gap-5 { gap: 10px !important; } #appShell main .space-y-6 > * + * { margin-top: 10px !important; }
-      #appShell main .mb-6 { margin-bottom: 10px !important; } #appShell main .mb-5 { margin-bottom: 10px !important; }
+      #appShell main .gap-6 { gap: 10px !important; }
+      #appShell main .gap-5 { gap: 10px !important; }
+      #appShell main .space-y-6 > * + * { margin-top: 10px !important; }
+      #appShell main .mb-6 { margin-bottom: 10px !important; }
+      #appShell main .mb-5 { margin-bottom: 10px !important; }
       #appShell #onboardingGuideCard { padding: 10px !important; }
-      /* Pastki menyu ixcham */
-      .mobile-bottom-nav { padding: 4px 6px calc(4px + env(safe-area-inset-bottom)) !important; }
-      .mobile-bottom-nav button, .mobile-bottom-nav a { min-height: 46px; font-size: 10.5px; }
-      /* Ko'rinish paneli sarlavha tagidan chiqsin */
-      #glassPanel { top: calc(52px + env(safe-area-inset-top)); }
-    }
-
-    @media (max-width: 767px) {
-      /* iOS: maydonga bosganda sahifa o'zi kattalashib ketmasin */
       input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { font-size: 16px !important; }
+      #appShell input[type=date] { font-size: 14px; min-width: 0; padding-left: 8px; padding-right: 6px; }
     }
   </style>
 </head>
@@ -3407,6 +3383,7 @@
           <button type="button" class="pr-tab" data-pr="tab" data-tab="tasks"><span>📋</span><span>Vazifalar</span></button>
           <button type="button" class="pr-tab" data-pr="tab" data-tab="att"><span>🗓️</span><span>Davomat</span></button>
           <button type="button" class="pr-tab" data-pr="tab" data-tab="salary"><span>💰</span><span>Oylik hisob</span></button>
+          <button type="button" class="pr-tab" data-pr="tab" data-tab="log"><span>🧾</span><span>Tarix</span></button>
         </nav>
         <div id="prBody"></div>
       </main>
@@ -4335,6 +4312,7 @@
     const MIN_PASSWORD_LENGTH = 6;
     function safeJsonParse(s, fb) { try { return JSON.parse(s); } catch (e) { return (fb === undefined ? null : fb); } }
 
+    function rhUid(prefix) { return (prefix || '') + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
     function escHtml(str) {
       return String(str ?? '')
         .replace(/&/g, '&amp;')
@@ -5411,7 +5389,7 @@
         if (left < 0) {
           banner.classList.add('bg-rose-50', 'text-rose-800', 'border-rose-200');
           banner.innerHTML = `
-            <div>⚠️ <b>${hotel.name}</b> sinov muddati <b>${expDate}</b> kuni tugagan (mijozlar kira olmaydi, ma’lumotlari saqlangan).</div>
+            <div>⚠️ <b>${escHtml(hotel.name)}</b> sinov muddati <b>${expDate}</b> kuni tugagan (mijozlar kira olmaydi, ma’lumotlari saqlangan).</div>
             <div class="flex items-center gap-2">
               <button onclick="upgradeHotelToLifetime('${hotel.id}')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px]">💎 Umrbodga o‘tkazish</button>
               <button onclick="extendHotelTrial('${hotel.id}', 7)" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-bold text-[11px]">+7 kun uzaytirish</button>
@@ -5505,6 +5483,93 @@
       }
     }
 
+    // Formada xato ko'rsatish (hamma joyda bir xil)
+    function showFormError(box, msg) { box.textContent = msg; box.classList.remove('hidden'); }
+
+    // Foydalanuvchi sessiyasini boshlash va ilovani ochish
+    function startSession(user, hotelId) {
+      currentUser = user;
+      currentHotelId = hotelId;
+      sessionStorage.setItem('rh_saas_session', JSON.stringify(currentUser));
+      sessionStorage.setItem('rh_active_hotel', currentHotelId);
+      playStartupSound();
+      initApp();
+    }
+
+    // CEO yoki asosiy mehmonxona bosh admini bilan kirish
+    async function loginCeoOrMaster(email, pin, errBox) {
+      const ceoObj = saasRegistry.ceo || {};
+      const ceoName = ceoObj.name ? String(ceoObj.name) : 'CEO / Creator';
+      const isCeoMatch = await verifyPinAgainst(pin, ceoObj.pin, ceoObj.pinHash || localStorage.getItem('rh_saas_ceo_hash'), CEO_FALLBACK_HASH);
+
+      if (isCeoMatch) {
+        if (!ceoObj.pinHash || ceoObj.pin) {
+          const newHash = await hashPin(pin);
+          saasRegistry.ceo = { email: CEO_CREATOR_EMAIL, name: ceoName, pinHash: newHash, updatedAt: new Date().toISOString() };
+          localStorage.setItem('rh_saas_ceo_hash', newHash);
+          localStorage.removeItem('rh_saas_ceo_pin');
+          await saveSaasRegistry();
+        }
+        startSession({
+          email: CEO_CREATOR_EMAIL,
+          name: ceoName,
+          role: 'CEO / Creator',
+          hotelId: DEFAULT_HOTEL_ID,
+          isCeo: true,
+          isOwner: true,
+          isMaster: true
+        }, DEFAULT_HOTEL_ID);
+        return;
+      }
+
+      const hotelOwnerEntry = saasRegistry.emailMap[email] || { pinHash: MASTER_FALLBACK_HASH, name: 'Fayz House Bosh Admini' };
+      const isMasterHotelMatch = await verifyPinAgainst(pin, hotelOwnerEntry.pin, hotelOwnerEntry.pinHash, MASTER_FALLBACK_HASH);
+      if (isMasterHotelMatch) {
+        const mainHotel = saasRegistry.hotels && saasRegistry.hotels[DEFAULT_HOTEL_ID];
+        if (mainHotel && mainHotel.active === false) {
+          showFormError(errBox, 'Ushbu mehmonxona litsenziyasi vaqtincha bloklangan! Bog‘lanish: +998 90 127 77 33');
+          return;
+        }
+        startSession({
+          email: CEO_CREATOR_EMAIL,
+          name: hotelOwnerEntry.name || 'Fayz House Bosh Admini',
+          role: 'Fayz House Bosh Admini',
+          hotelId: DEFAULT_HOTEL_ID,
+          isCeo: false,
+          isOwner: true,
+          isMaster: false
+        }, DEFAULT_HOTEL_ID);
+        return;
+      }
+
+      showFormError(errBox, 'Noto‘g‘ri parol!');
+      return;
+    }
+
+    // Yangi mehmonxonaning boshlang'ich bazasi (faqat ma'lumot tuzadi)
+    function buildNewHotelDb(f) {
+      const { hotelName, ownerName, ownerPhone, ownerEmail, ownerPinHash, todayIso, trialExpiresAt } = f;
+      return {
+          bookings: [],
+          rooms: DEFAULT_NEW_HOTEL_ROOMS,
+          users: [{ email: ownerEmail, name: ownerName, phone: ownerPhone, role: 'Admin', pinHash: ownerPinHash, active: true, isOwner: true }],
+          dailyExpenses: [],
+          dailyManualEntries: [],
+          dailyShiftAdmins: {},
+          dailyShiftLocks: {},
+          auditLogs: [{
+            id: rhUid('aud_'),
+            time: `${todayIso} ${getCurrentTimeStr()}`,
+            actorName: ownerName,
+            actorEmail: ownerEmail,
+            actionType: '14 kunlik Demo ochildi',
+            details: `${hotelName} • Tel: ${ownerPhone} (${trialExpiresAt} gacha)`
+          }],
+          hotelShiftCount: 2,
+          updatedAt: new Date().toISOString()
+        };
+    }
+
     async function handleSelfRegisterDemo(e) {
       e.preventDefault();
       const hotelName = String(document.getElementById('regHotelName').value || '').trim();
@@ -5517,14 +5582,12 @@
 
       errBox.classList.add('hidden');
       if (!hotelName || !ownerName || !ownerPhone || !ownerEmail || !ownerPin) {
-        errBox.textContent = 'Iltimos, barcha maydonlarni to‘ldiring!';
-        errBox.classList.remove('hidden');
+        showFormError(errBox, 'Iltimos, barcha maydonlarni to‘ldiring!');
         return;
       }
       const pwdErr = validatePasswordLength(ownerPin);
       if (pwdErr) {
-        errBox.textContent = pwdErr;
-        errBox.classList.remove('hidden');
+        showFormError(errBox, pwdErr);
         return;
       }
 
@@ -5534,25 +5597,23 @@
         const authRes = await firebaseAuthSignUp(ownerEmail, ownerPin);
         if (!authRes.ok) {
           const isDup = String(authRes.code || '').includes('EMAIL_EXISTS');
-          errBox.textContent = isDup
+          showFormError(errBox, isDup
             ? 'Ushbu Gmail manzili tizimda allaqachon ro‘yxatdan o‘tgan! «Tizimga kirish» bo‘limidan kiring.'
-            : 'Kirish hisobini yaratishda xatolik yuz berdi. Qayta urinib ko‘ring.';
-          errBox.classList.remove('hidden');
+            : 'Kirish hisobini yaratishda xatolik yuz berdi. Qayta urinib ko‘ring.');
           btn.disabled = false;
           btn.textContent = '🚀 14 kunlik bepul Demo boshlash →';
           return;
         }
         await loadSaasRegistry();
         if (ownerEmail === CEO_CREATOR_EMAIL.toLowerCase() || (saasRegistry.emailMap && saasRegistry.emailMap[ownerEmail])) {
-          errBox.textContent = 'Ushbu Gmail manzili tizimda allaqachon ro‘yxatdan o‘tgan! «Tizimga kirish» bo‘limidan kiring.';
-          errBox.classList.remove('hidden');
+          showFormError(errBox, 'Ushbu Gmail manzili tizimda allaqachon ro‘yxatdan o‘tgan! «Tizimga kirish» bo‘limidan kiring.');
           btn.disabled = false;
           btn.textContent = '🚀 14 kunlik bepul Demo boshlash →';
           return;
         }
 
         const slug = hotelName.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'hotel';
-        const newHotelId = `${slug}_${Date.now().toString().slice(-4)}`;
+        const newHotelId = `${slug}_${Date.now().toString(36).slice(-4)}${Math.random().toString(36).slice(2, 4)}`;
         const todayIso = toIsoDate(new Date());
         const trialDays = 14;
         const trialExpiresAt = addDays(todayIso, trialDays);
@@ -5587,46 +5648,21 @@
         });
         if (regRes && !regRes.ok) throw new Error('SAAS_REG_DENIED');
 
-        await dbPut(`/hotels/${newHotelId}.json`, {
-          bookings: [],
-          rooms: DEFAULT_NEW_HOTEL_ROOMS,
-          users: [{ email: ownerEmail, name: ownerName, phone: ownerPhone, role: 'Admin', pinHash: ownerPinHash, active: true, isOwner: true }],
-          dailyExpenses: [],
-          dailyManualEntries: [],
-          dailyShiftAdmins: {},
-          dailyShiftLocks: {},
-          auditLogs: [{
-            id: 'aud_' + Date.now(),
-            time: `${todayIso} ${getCurrentTimeStr()}`,
-            actorName: ownerName,
-            actorEmail: ownerEmail,
-            actionType: '14 kunlik Demo ochildi',
-            details: `${hotelName} • Tel: ${ownerPhone} (${trialExpiresAt} gacha)`
-          }],
-          hotelShiftCount: 2,
-          updatedAt: new Date().toISOString()
-        });
+        await dbPut(`/hotels/${newHotelId}.json`, buildNewHotelDb({ hotelName, ownerName, ownerPhone, ownerEmail, ownerPinHash, todayIso, trialExpiresAt }));
 
-        currentUser = {
+        startSession({
           email: ownerEmail,
           name: ownerName,
           role: 'Admin',
           hotelId: newHotelId,
           isOwner: true,
           isMaster: false
-        };
-        currentHotelId = newHotelId;
-        sessionStorage.setItem('rh_saas_session', JSON.stringify(currentUser));
-        sessionStorage.setItem('rh_active_hotel', currentHotelId);
-
-        playStartupSound();
-        initApp();
+        }, newHotelId);
         setTimeout(() => {
           showToast(`🎉 Tabriklaymiz! "${hotelName}" uchun 14 kunlik bepul Demo ochildi (${trialExpiresAt} gacha).`, 'success', 5500);
         }, 400);
       } catch (err) {
-        errBox.textContent = 'Internet yoki bulut bazaga ulanishda xatolik yuz berdi. Qayta urinib ko‘ring.';
-        errBox.classList.remove('hidden');
+        showFormError(errBox, 'Internet yoki bulut bazaga ulanishda xatolik yuz berdi. Qayta urinib ko‘ring.');
       } finally {
         btn.disabled = false;
         btn.textContent = '🚀 14 kunlik bepul Demo boshlash →';
@@ -5640,15 +5676,13 @@
       const btn = document.getElementById('loginBtn');
 
       if (!email || !pin) {
-        errBox.textContent = 'Iltimos, Gmail manzilingiz va parolni kiriting!';
-        errBox.classList.remove('hidden');
+        showFormError(errBox, 'Iltimos, Gmail manzilingiz va parolni kiriting!');
         return;
       }
 
       const pwdErr = validatePasswordLength(pin);
       if (pwdErr) {
-        errBox.textContent = pwdErr;
-        errBox.classList.remove('hidden');
+        showFormError(errBox, pwdErr);
         return;
       }
 
@@ -5656,113 +5690,44 @@
       try {
         const authLoginRes = await firebaseAuthSignInOrCreate(email, pin);
         if (!authLoginRes.ok) {
-          errBox.textContent = authLoginRes.code === 'WRONG_PASSWORD'
+          showFormError(errBox, authLoginRes.code === 'WRONG_PASSWORD'
             ? 'Noto‘g‘ri parol!'
-            : 'Kirishni tekshirishda xatolik yuz berdi. Internetni tekshiring.';
-          errBox.classList.remove('hidden');
+            : 'Kirishni tekshirishda xatolik yuz berdi. Internetni tekshiring.');
           return;
         }
         await loadSaasRegistry();
       } catch (err) {
-        errBox.textContent = 'Internet sekin yoki serverga ulanib bo‘lmadi. Qayta urinib ko‘ring.';
-        errBox.classList.remove('hidden');
+        showFormError(errBox, 'Internet sekin yoki serverga ulanib bo‘lmadi. Qayta urinib ko‘ring.');
         return;
       } finally {
         btn.disabled = false;
         btn.textContent = typeof translateUiString === 'function' ? translateUiString('Tizimga kirish →') : 'Tizimga kirish →';
       }
 
-      if (email === CEO_CREATOR_EMAIL.toLowerCase()) {
-        const ceoObj = saasRegistry.ceo || {};
-        const ceoName = ceoObj.name ? String(ceoObj.name) : 'CEO / Creator';
-        const isCeoMatch = await verifyPinAgainst(pin, ceoObj.pin, ceoObj.pinHash || localStorage.getItem('rh_saas_ceo_hash'), CEO_FALLBACK_HASH);
-
-        if (isCeoMatch) {
-          if (!ceoObj.pinHash || ceoObj.pin) {
-            const newHash = await hashPin(pin);
-            saasRegistry.ceo = { email: CEO_CREATOR_EMAIL, name: ceoName, pinHash: newHash, updatedAt: new Date().toISOString() };
-            localStorage.setItem('rh_saas_ceo_hash', newHash);
-            localStorage.removeItem('rh_saas_ceo_pin');
-            await saveSaasRegistry();
-          }
-          currentUser = {
-            email: CEO_CREATOR_EMAIL,
-            name: ceoName,
-            role: 'CEO / Creator',
-            hotelId: DEFAULT_HOTEL_ID,
-            isCeo: true,
-            isOwner: true,
-            isMaster: true
-          };
-          currentHotelId = DEFAULT_HOTEL_ID;
-          sessionStorage.setItem('rh_saas_session', JSON.stringify(currentUser));
-          sessionStorage.setItem('rh_active_hotel', currentHotelId);
-          playStartupSound();
-          initApp();
-          return;
-        }
-
-        const hotelOwnerEntry = saasRegistry.emailMap[email] || { pinHash: MASTER_FALLBACK_HASH, name: 'Fayz House Bosh Admini' };
-        const isMasterHotelMatch = await verifyPinAgainst(pin, hotelOwnerEntry.pin, hotelOwnerEntry.pinHash, MASTER_FALLBACK_HASH);
-        if (isMasterHotelMatch) {
-          const mainHotel = saasRegistry.hotels && saasRegistry.hotels[DEFAULT_HOTEL_ID];
-          if (mainHotel && mainHotel.active === false) {
-            errBox.textContent = 'Ushbu mehmonxona litsenziyasi vaqtincha bloklangan! Bog‘lanish: +998 90 127 77 33';
-            errBox.classList.remove('hidden');
-            return;
-          }
-          currentUser = {
-            email: CEO_CREATOR_EMAIL,
-            name: hotelOwnerEntry.name || 'Fayz House Bosh Admini',
-            role: 'Fayz House Bosh Admini',
-            hotelId: DEFAULT_HOTEL_ID,
-            isCeo: false,
-            isOwner: true,
-            isMaster: false
-          };
-          currentHotelId = DEFAULT_HOTEL_ID;
-          sessionStorage.setItem('rh_saas_session', JSON.stringify(currentUser));
-          sessionStorage.setItem('rh_active_hotel', currentHotelId);
-          playStartupSound();
-          initApp();
-          return;
-        }
-
-        errBox.textContent = 'Noto‘g‘ri parol!';
-        errBox.classList.remove('hidden');
-        return;
-      }
+      if (email === CEO_CREATOR_EMAIL.toLowerCase()) { await loginCeoOrMaster(email, pin, errBox); return; }
 
       const mapped = saasRegistry.emailMap[email];
       if (!mapped || !mapped.active) {
-        errBox.textContent = 'Kirish rad etildi! Ushbu Gmail manzili tizimda ro‘yxatdan o‘tmagan yoki bloklangan.';
-        errBox.classList.remove('hidden');
+        showFormError(errBox, 'Kirish rad etildi! Ushbu Gmail manzili tizimda ro‘yxatdan o‘tmagan yoki bloklangan.');
         return;
       }
       const hotelInfo = saasRegistry.hotels[mapped.hotelId];
       if (!hotelInfo || hotelInfo.active === false) {
-        errBox.textContent = 'Ushbu mehmonxona litsenziyasi faol emas! Bog‘lanish: +998 90 127 77 33';
-        errBox.classList.remove('hidden');
+        showFormError(errBox, 'Ushbu mehmonxona litsenziyasi faol emas! Bog‘lanish: +998 90 127 77 33');
         return;
       }
       if (isTrialExpired(hotelInfo)) {
         const expDate = getTrialExpiryDate(hotelInfo);
-        errBox.textContent = `⏳ Sinov muddati tugadi (${expDate}). Barcha ma’lumotlaringiz saqlangan — davom ettirish uchun bog‘laning: +998 90 127 77 33`;
-        errBox.classList.remove('hidden');
+        showFormError(errBox, `⏳ Sinov muddati tugadi (${expDate}). Barcha ma’lumotlaringiz saqlangan — davom ettirish uchun bog‘laning: +998 90 127 77 33`);
         return;
       }
       const isStaffPinOk = await verifyPinAgainst(pin, mapped.pin, mapped.pinHash);
       if (!isStaffPinOk) {
-        errBox.textContent = 'Noto‘g‘ri parol!';
-        errBox.classList.remove('hidden');
+        showFormError(errBox, 'Noto‘g‘ri parol!');
         return;
       }
 
-      currentUser = { email, name: mapped.name, role: mapped.role || 'Admin', hotelId: mapped.hotelId, isOwner: Boolean(mapped.isOwner), isMaster: false };
-      currentHotelId = mapped.hotelId;
-      sessionStorage.setItem('rh_saas_session', JSON.stringify(currentUser));
-      sessionStorage.setItem('rh_active_hotel', currentHotelId);
-      playStartupSound(); initApp();
+      startSession({ email, name: mapped.name, role: mapped.role || 'Admin', hotelId: mapped.hotelId, isOwner: Boolean(mapped.isOwner), isMaster: false }, mapped.hotelId);
     }
 
     function logout() { try { const ks = Object.keys(localStorage).filter(k => k.startsWith('rh_')); const pend = ks.some(k => k.endsWith('pending_offline_sync') && localStorage.getItem(k) === '1'); if (!pend) ks.filter(k => k !== 'rh_dark_mode').forEach(k => localStorage.removeItem(k)); } catch (e) {} clearAuthSession(); sessionStorage.removeItem('rh_saas_session'); sessionStorage.removeItem('rh_active_hotel'); location.reload(); }
@@ -5846,7 +5811,7 @@
       if (saasRegistry.emailMap[ownerEmail]) { showToast('Bu Gmail manzili tizimda allaqachon ro‘yxatdan o‘tgan!', 'info'); return; }
 
       const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'hotel';
-      const newHotelId = `${slug}_${Date.now().toString().slice(-4)}`;
+      const newHotelId = `${slug}_${Date.now().toString(36).slice(-4)}${Math.random().toString(36).slice(2, 4)}`;
 
       const lp = plan.toLowerCase();
       const isDemoPlan = lp.includes('sinov') || lp.includes('tekin') || lp.includes('demo');
@@ -6091,10 +6056,8 @@ Davom etasizmi?`, {
       }
     }
 
-    function renderSaasHotels() {
-      if (!isMasterAdmin()) return;
-      updateCeoGhostUI();
-
+    // Mijozlar bo'limi: translyatsiya va Telegram bot formalarini to'ldirish
+    function syncSaasSettingsForm() {
       // Sync Broadcast form inputs
       const bc = saasRegistry.broadcast || { active: false, type: 'info', text: '' };
       const bcAct = document.getElementById('saasBroadcastActive');
@@ -6116,8 +6079,11 @@ Davom etasizmi?`, {
           : 'px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-bold';
       }
 
+    }
+
+    // Mijozlar bo'limi: KPI kartalar
+    function paintSaasKpis(allHotels) {
       // Compute SaaS Analytics KPIs
-      const allHotels = Object.values(saasRegistry.hotels || {});
       let activeCount = 0, blockedCount = 0, yearlyCount = 0, lifetimeCount = 0, demoActiveCount = 0, demoExpiredCount = 0, expiringSoonCount = 0;
       allHotels.forEach(h => {
         if (h.active === false) blockedCount++; else activeCount++;
@@ -6150,6 +6116,10 @@ Davom etasizmi?`, {
       setTxt('saasKpiDemoSub', `Faol demo: ${demoActiveCount} • Tugagan: ${demoExpiredCount}`);
       setTxt('saasKpiExpiring', `${expiringSoonCount} ta`);
 
+    }
+
+    // Mijozlar bo'limi: mehmonxonalar jadvali
+    function paintSaasHotelRows(allHotels) {
       const tbody = document.getElementById('saasHotelsBody');
       tbody.innerHTML = allHotels.map(h => {
         const isMain = h.id === DEFAULT_HOTEL_ID, isCurrent = h.id === currentHotelId;
@@ -6221,6 +6191,15 @@ Davom etasizmi?`, {
           </td>
         </tr>`;
       }).join('');
+    }
+
+    function renderSaasHotels() {
+      if (!isMasterAdmin()) return;
+      updateCeoGhostUI();
+      syncSaasSettingsForm();
+      const allHotels = Object.values(saasRegistry.hotels || {});
+      paintSaasKpis(allHotels);
+      paintSaasHotelRows(allHotels);
     }
 
     async function toggleTenantHotelActive(hotelId) {
@@ -6772,7 +6751,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
         const amt = Number(p.amount) || 0;
         if (amt <= 0) return;
         const entry = {
-          id: `auto_${bookingObj.id}_${Date.now()}_${idx}`,
+          id: rhUid(`auto_${bookingObj.id}_`) + `_${idx}`,
           date: target.date,
           shift: target.shift,
           room: bookingObj.room,
@@ -6852,7 +6831,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
           if (patchObj) addCollectionPatchItem(patchObj, 'dailyManualEntries', m.id, m);
         } else {
           const newEntry = {
-            id: `auto_${bookingObj.id}_${Date.now()}_${idx}`,
+            id: rhUid(`auto_${bookingObj.id}_`) + `_${idx}`,
             date: targetNow.date,
             shift: targetNow.shift,
             room: bookingObj.room,
@@ -6936,7 +6915,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       const paid = Number(document.getElementById(`manPaid_${shiftNum}`).value) || 0;
       const payType = document.getElementById(`manPayType_${shiftNum}`).value || 'Naqd pul';
       const newEntry = {
-        id: 'man_' + Date.now(), date: dateIso, shift: shiftNum, room, guestName,
+        id: rhUid('man_'), date: dateIso, shift: shiftNum, room, guestName,
         inDate, inTime, outDate, outTime, datesText: `${inDate} (${inTime}) → ${outDate} (${outTime})`,
         rate: Number(document.getElementById(`manRate_${shiftNum}`).value) || 0, paid,
         payType, createdBy: currentUser ? currentUser.name : 'Admin'
@@ -6969,7 +6948,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       const title = document.getElementById(`expTitle_${shiftNum}`).value.trim(), amount = Number(document.getElementById(`expAmount_${shiftNum}`).value) || 0;
       if (!title || amount <= 0) return;
       const meta = getShiftMetaInfo(dateIso, shiftNum);
-      const newExp = { id: 'exp_' + Date.now(), date: dateIso, shift: shiftNum, title, amount, time: getCurrentTimeStr(), createdBy: meta.adminName || (currentUser ? currentUser.name : 'Admin') };
+      const newExp = { id: rhUid('exp_'), date: dateIso, shift: shiftNum, title, amount, time: getCurrentTimeStr(), createdBy: meta.adminName || (currentUser ? currentUser.name : 'Admin') };
       dailyExpenses.push(newExp);
       recordAuditAction(`${shiftNum}-smena xarajati`, `${title} — −${formatMoney(amount)}`);
       sendHotelTelegramNotification('onExpense', `💸 <b>Yangi xarajat (${shiftNum}-smena)</b>
@@ -7102,7 +7081,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       if (!isCeoCreator() && !isHotelFeatureEnabled('excel')) { showToast('🔒 Excel eksport ushbu tarifda o‘chirilgan.', 'error'); return; }
       const data = getDailyReportData(), hotel = saasRegistry.hotels[currentHotelId] || { name: 'ReservHotel' };
       const buildShiftExcel = s => `<h3>${s.shiftNum}-SMENA (${s.startTime} – ${s.endTime}) — Admin: ${escHtml(s.adminName || '-')}</h3><table border="1" cellspacing="0" cellpadding="6"><tr><th>Xona</th><th>Mehmon</th><th>Kirish → Chiqish</th><th>Narxi</th><th>To'langan</th><th>Turi</th></tr>${s.rows.map(r => `<tr><td>№ ${r.room}</td><td>${escHtml(r.guestName)}</td><td>${r.datesText}</td><td>${r.rate}</td><td>${r.paid}</td><td>${r.payType}</td></tr>`).join('') || '<tr><td colspan="6">Yo\'q</td></tr>'}</table><p>Jami: ${s.totalIncome} | Naqd: ${s.cashIn} | Xarajat: ${s.totalExp} | Sof naqd: <b>${s.netCash}</b></p><br/>`;
-      const html = `<html><head><meta charset="UTF-8" /></head><body><h2>${hotel.name} — Kunlik Hisobot (${data.selectedDate})</h2>${data.shifts.map(buildShiftExcel).join('')}</body></html>`;
+      const html = `<html><head><meta charset="UTF-8" /></head><body><h2>${escHtml(hotel.name)} — Kunlik Hisobot (${data.selectedDate})</h2>${data.shifts.map(buildShiftExcel).join('')}</body></html>`;
       const blob = new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${hotel.name}_Hisobot_${data.selectedDate}.xls`; a.click();
     }
@@ -7216,7 +7195,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       if (!win) return;
       win.document.write(`<html><head><meta charset="UTF-8" /><title>${escHtml(hotel.name)} — ${shiftNum}-smena (${data.selectedDate})</title></head><body style="font-family:Arial,sans-serif;font-size:12px;padding:14px;color:#0f172a;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <h2 style="margin:0;font-size:18px;">${hotel.name} — Kunlik Smena Hisoboti</h2>
+          <h2 style="margin:0;font-size:18px;">${escHtml(hotel.name)} — Kunlik Smena Hisoboti</h2>
           <div style="font-size:14px;font-weight:bold;">Sana: ${data.selectedDate}</div>
         </div>
         ${buildShiftPrintHtml(targetShift)}
@@ -7237,7 +7216,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       const win = window.open('', '_blank', 'width=950,height=780'); if (!win) return;
       win.document.write(`<html><head><meta charset="UTF-8" /><title>${escHtml(hotel.name)} — Hisobot (${data.selectedDate})</title></head><body style="font-family:Arial,sans-serif;font-size:12px;padding:14px;color:#0f172a;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <h2 style="margin:0;font-size:18px;">${hotel.name} — Kunlik Hisobot</h2>
+          <h2 style="margin:0;font-size:18px;">${escHtml(hotel.name)} — Kunlik Hisobot</h2>
           <div style="font-size:14px;font-weight:bold;">Sana: ${data.selectedDate}</div>
         </div>
         ${shiftsToPrint.map(buildShiftPrintHtml).join('')}
@@ -9064,7 +9043,21 @@ Baribir Check-out qilmoqchimisiz?`,
       return Math.max(0, Math.round((new Date(end + 'T00:00:00') - new Date(start + 'T00:00:00')) / 86400000));
     }
 
-    function renderFinance() {
+    function makeFinanceDonut(canvasId, prevInstance, dataMap, colors) {
+      if (prevInstance) prevInstance.destroy();
+      const keys = Object.keys(dataMap), vals = Object.values(dataMap);
+      return new Chart(document.getElementById(canvasId).getContext('2d'), {
+        type: 'doughnut',
+        data: {
+          labels: keys.length ? keys : ['Yo‘q'],
+          datasets: [{ data: vals.length ? vals : [1], backgroundColor: vals.length ? colors : ['#e2e8f0'], borderWidth: 2, borderColor: '#ffffff', hoverOffset: 8 }]
+        },
+        options: { cutout: '72%', animation: { animateRotate: true, animateScale: true, duration: 700 }, plugins: { legend: { display: false } } }
+      });
+    }
+
+    // 1) Ma'lumotni yig'ish (faqat hisoblaydi, ekranga tegmaydi)
+    function collectFinanceData() {
       const from = document.getElementById('finFrom').value, to = document.getElementById('finTo').value;
       const list = bookings.filter(b => isValidBookingRecord(b) && b.status !== 'Bekor qilingan' && b.status !== "Ta'mirda" && (!from || toIsoDate(b.checkIn) >= from) && (!to || toIsoDate(b.checkIn) <= to));
       let expected = 0, paid = 0, debt = 0, debtCount = 0, nights = 0, roomOnlyRevenue = 0;
@@ -9100,6 +9093,12 @@ Baribir Check-out qilmoqchimisiz?`,
         bySrc[sr] = (bySrc[sr] || 0) + t;
       });
 
+      return { expected, paid, debt, debtCount, nights, roomOnlyRevenue, byPay, bySrc, byDayPaid, byDayExp, from, to, list };
+    }
+
+    // 2) Ko'rsatkichlar (KPI kartalar) va ro'yxatlar
+    function paintFinanceKpis(F) {
+      const { expected, paid, debt, debtCount, nights, roomOnlyRevenue, byPay, bySrc, byDayPaid, byDayExp, from, to, list } = F;
       animateCounter(document.getElementById('finTotalExpected'), expected, ' so‘m');
       animateCounter(document.getElementById('finTotalPaid'), paid, ' so‘m');
       animateCounter(document.getElementById('finTotalDebt'), debt, ' so‘m');
@@ -9159,53 +9158,19 @@ Baribir Check-out qilmoqchimisiz?`,
       document.getElementById('payChartCenterVal').textContent = formatCompactMoney(paid);
       document.getElementById('sourceChartCenterVal').textContent = formatCompactMoney(expected);
 
+    }
+
+    // 3) Grafiklar
+    function paintFinanceCharts(F) {
+      const { expected, paid, debt, debtCount, nights, roomOnlyRevenue, byPay, bySrc, byDayPaid, byDayExp, from, to, list } = F;
       const payColors = ['#10b981', '#5b54e6', '#8b5cf6', '#f59e0b', '#ec4899', '#06b6d4', '#64748b'];
       const srcColors = ['#5b54e6', '#14b8a6', '#f43f5e', '#f97316', '#84cc16', '#8b5cf6'];
 
       renderFinanceBreakdown('payBreakdownList', byPay, payColors);
       renderFinanceBreakdown('sourceBreakdownList', bySrc, srcColors);
 
-      // Donut 1: To'lov turlari
-      if (payChartInstance) payChartInstance.destroy();
-      payChartInstance = new Chart(document.getElementById('payChart').getContext('2d'), {
-        type: 'doughnut',
-        data: {
-          labels: Object.keys(byPay).length ? Object.keys(byPay) : ['Yo‘q'],
-          datasets: [{
-            data: Object.values(byPay).length ? Object.values(byPay) : [1],
-            backgroundColor: Object.values(byPay).length ? payColors : ['#e2e8f0'],
-            borderWidth: 2,
-            borderColor: '#ffffff',
-            hoverOffset: 8
-          }]
-        },
-        options: {
-          cutout: '72%',
-          animation: { animateRotate: true, animateScale: true, duration: 700 },
-          plugins: { legend: { display: false } }
-        }
-      });
-
-      // Donut 2: Bron manbalari
-      if (sourceChartInstance) sourceChartInstance.destroy();
-      sourceChartInstance = new Chart(document.getElementById('sourceChart').getContext('2d'), {
-        type: 'doughnut',
-        data: {
-          labels: Object.keys(bySrc).length ? Object.keys(bySrc) : ['Yo‘q'],
-          datasets: [{
-            data: Object.values(bySrc).length ? Object.values(bySrc) : [1],
-            backgroundColor: Object.values(bySrc).length ? srcColors : ['#e2e8f0'],
-            borderWidth: 2,
-            borderColor: '#ffffff',
-            hoverOffset: 8
-          }]
-        },
-        options: {
-          cutout: '72%',
-          animation: { animateRotate: true, animateScale: true, duration: 700 },
-          plugins: { legend: { display: false } }
-        }
-      });
+      payChartInstance = makeFinanceDonut('payChart', payChartInstance, byPay, payColors);
+      sourceChartInstance = makeFinanceDonut('sourceChart', sourceChartInstance, bySrc, srcColors);
 
       // Kunlik dinamika grafigi
       const trendDates = [];
@@ -9275,6 +9240,12 @@ Baribir Check-out qilmoqchimisiz?`,
           }
         });
       }
+    }
+
+    function renderFinance() {
+      const F = collectFinanceData();
+      paintFinanceKpis(F);
+      paintFinanceCharts(F);
     }
 
     function escapeTgHtml(str) {
@@ -9670,7 +9641,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
         <body>
           <div class="receipt">
             <div class="center">
-              <div style="font-size:20px;font-weight:900;letter-spacing:0.5px;">${hotel.name}</div>
+              <div style="font-size:20px;font-weight:900;letter-spacing:0.5px;">${escHtml(hotel.name)}</div>
               <div style="font-size:11px;color:#64748b;margin-top:2px;">MEHMONXONA TO‘LOV KVITANSIYASI</div>
               <div style="font-size:11px;font-weight:700;color:#4338ca;margin-top:4px;">Chek № ${receiptNo} • ${toIsoDate(new Date())} ${getCurrentTimeStr()}</div>
             </div>
@@ -9789,7 +9760,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
 
       const html = `
         <html><head><meta charset="UTF-8" /></head><body>
-          <h2>${hotel.name} — To‘liq Baza Arxivi (${dateStr})</h2>
+          <h2>${escHtml(hotel.name)} — To‘liq Baza Arxivi (${dateStr})</h2>
           <h3>1. Barcha Bronlar va Mehmonlar (${validBookings.length} ta)</h3>
           <table border="1" cellspacing="0" cellpadding="5">
             <tr><th>№</th><th>Xona</th><th>Mehmon F.I.SH</th><th>Telefon</th><th>Pasport</th><th>Manba</th><th>Kirish</th><th>Chiqish</th><th>Tun</th><th>Jami</th><th>To‘langan</th><th>Qarz</th><th>To‘lov turi</th><th>Holati</th></tr>
@@ -11597,6 +11568,22 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       clearTimeout(i18nObserverTimer);
       i18nObserverTimer = setTimeout(() => applyLanguageToSubtree(document.body), 240);
     });
+
+    // ---- Umumiy xato ushlagich: kutilmagan xato bo'lsa foydalanuvchiga tushunarli xabar ----
+    (function () {
+      let last = 0, shown = 0;
+      function report(kind, err) {
+        try {
+          const msg = String((err && (err.message || err.reason && err.reason.message)) || err || '');
+          if (/ResizeObserver|Script error|AbortError|NetworkError when attempting|Load failed|cancelled/i.test(msg)) return;
+          const now = Date.now(); if (now - last < 6000 || shown >= 5) return; last = now; shown++;
+          const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+          if (typeof showToast === 'function') showToast(offline ? '📡 Internet yo‘q. Ma’lumotlar telefonda saqlanadi, ulanganda yuboriladi.' : '⚠️ Kutilmagan xato yuz berdi. Sahifani yangilab ko‘ring; muammo takrorlansa, adminga ayting.', offline ? 'info' : 'error', 5200);
+        } catch (_) {}
+      }
+      window.addEventListener('unhandledrejection', function (e) { report('promise', e); });
+      window.addEventListener('error', function (e) { if (e && e.message) report('error', e); });
+    })();
     function bootLoginShowcaseNow() {
       if (window._rhShowcaseBooted) return;
       window._rhShowcaseBooted = true;
@@ -13357,7 +13344,38 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       el.className = 'pr-save ' + (st === 'saved' ? '' : st);
       $('prSaveTxt').textContent = SAVE_TXT[st] || st;
     }
+    /* ---------- O'zgarishlar tarixi (kim, qachon, nima) ---------- */
+    function auditSnap() {
+      const d = PR.data, o = {};
+      const nm = id => { const e = (d.employees || {})[id]; return e ? e.name : '—'; };
+      Object.values(d.employees || {}).filter(Boolean).forEach(e => { o['e:' + e.id] = { a: 'Xodim', l: e.name, v: [e.name, e.position, e.type, e.rate, e.active].join('|') }; });
+      Object.values(d.adjustments || {}).filter(Boolean).forEach(a => { const T = { bonus: 'Bonus', fine: 'Jarima', advance: 'Avans' }[a.type] || a.type; o['a:' + a.id] = { a: T, l: nm(a.empId) + ' — ' + fmt(a.amount) + ' so‘m' + (a.note ? ' (' + a.note + ')' : ''), v: [a.type, a.amount, a.note, a.empId].join('|') }; });
+      Object.keys(d.payments || {}).forEach(ym => Object.keys(d.payments[ym] || {}).forEach(id => { const p = d.payments[ym][id]; if (p) o['p:' + ym + ':' + id] = { a: 'Oylik to‘lovi', l: nm(id) + ' — ' + ym + ': ' + fmt(p.amount) + ' so‘m', v: [p.paid, p.amount].join('|') }; }));
+      Object.values(d.tasks || {}).filter(Boolean).forEach(t => { o['t:' + t.id] = { a: 'Vazifa', l: t.title + ' → ' + nm(t.assignee), v: [t.title, t.assignee, t.reward, t.level].join('|') }; });
+      return o;
+    }
+    function auditDiff() {
+      if (!PR.data) return;
+      if (PR._snapData !== PR.data) { PR._snapData = PR.data; PR._snap = auditSnap(); return; }
+      const before = PR._snap || {}, after = auditSnap(), out = [];
+      Object.keys(after).forEach(k => { if (!before[k]) out.push(['Qo‘shildi', after[k]]); else if (before[k].v !== after[k].v) out.push(['O‘zgartirildi', after[k]]); });
+      Object.keys(before).forEach(k => { if (!after[k]) out.push(['O‘chirildi', before[k]]); });
+      PR._snap = after;
+      if (!out.length) return;
+      if (!Array.isArray(PR.data.log)) PR.data.log = [];
+      const who = (typeof currentUser !== 'undefined' && currentUser && currentUser.name) || 'Admin';
+      const t = new Date().toISOString();
+      out.slice(0, 20).forEach(x => PR.data.log.unshift({ t, by: who, a: x[0] + ': ' + x[1].a, d: x[1].l }));
+      if (PR.data.log.length > 300) PR.data.log.length = 300;
+    }
+    function renderLog() {
+      const box = $('prLog'); if (!box) return;
+      const L = Array.isArray(PR.data.log) ? PR.data.log : [];
+      if (!L.length) { box.innerHTML = '<div class="pr-empty">Hozircha o‘zgarishlar yo‘q. Xodim, bonus, jarima, avans yoki to‘lov o‘zgarsa, shu yerda ko‘rinadi.</div>'; return; }
+      box.innerHTML = L.slice(0, 150).map(x => { const dt = new Date(x.t); const tm = isNaN(dt) ? '' : (String(dt.getDate()).padStart(2, '0') + '.' + String(dt.getMonth() + 1).padStart(2, '0') + ' ' + String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0')); return `<div class="pr-log-row"><span class="pr-log-t">${esc(tm)}</span><span class="pr-log-a">${esc(x.a)}</span><span class="pr-log-d">${esc(x.d)}</span><span class="pr-log-by">${esc(x.by)}</span></div>`; }).join('');
+    }
     function dirty() {
+      try { auditDiff(); } catch (e) {}
       PR.data.updatedAt = new Date().toISOString();
       cache();
       try { localStorage.setItem(dirtyKey(), '1'); } catch (e) {}
@@ -13526,6 +13544,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
     function renderAll() {
       if (!PR.data) return;
       if (!PR.month) PR.month = todayIso().slice(0, 7);
+      if (PR._snapData !== PR.data) { PR._snapData = PR.data; try { PR._snap = auditSnap(); } catch (e) {} }
       renderHeader(); renderKpis(); renderShiftBar(); renderTab();
     }
     function soft() { renderKpis(); renderShiftBar(); renderInner(); applyLang(); }
@@ -13548,6 +13567,8 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
         h = `<div class="pr-pane"><div class="pr-toolbar"><input type="text" id="prQ" class="pr-input" data-prinput="q" placeholder="Vazifa qidirish..." value="${esc(PR.q)}" /><select class="pr-select" data-prchange="emp" id="prEmpSel">${empOptions(PR.emp, 'Barcha xodimlar')}</select><span class="pr-grow"></span><button type="button" class="pr-btn pr-btn-main" data-pr="task-new">+ Yangi vazifa</button></div><div id="prBoard" class="pr-board"></div><div id="prPerf" class="pr-card pr-perf"></div></div>`;
       } else if (PR.tab === 'att') {
         h = `<div class="pr-pane"><div class="pr-toolbar"><button type="button" class="pr-btn pr-btn-ok" data-pr="att-today">✓ Bugun hammasi ishda</button><span class="pr-grow"></span></div><div class="pr-card" style="padding:0;overflow:hidden"><div class="pr-att-wrap" id="prAttWrap"></div></div><div class="pr-legend">${ATT.slice(1).map(a => `<span><em class="pr-cell ${a.cls}" style="cursor:default;width:20px;height:20px;font-size:11px">${a.sym}</em><span>${a.name}</span></span>`).join('')}</div><div class="pr-note">Katakchani bosing — holat almashadi. Oylik xodim uchun belgilanmagan kunlar ishlangan hisoblanadi, kunbay va smenabay xodim uchun esa faqat belgilangan kunlar hisoblanadi.</div></div>`;
+      } else if (PR.tab === 'log') {
+        h = `<div class="pr-pane"><div class="pr-card" style="padding:0;overflow:hidden"><div id="prLog" class="pr-log"></div></div></div>`;
       } else {
         h = `<div class="pr-pane"><div class="pr-toolbar">${cashSwitch()}<span class="pr-grow"></span><button type="button" class="pr-btn pr-btn-main" data-pr="export">📊 Excel vedomost (.xlsx)</button></div><div class="pr-two"><div class="pr-card pr-chart"><h4 class="pr-h4">Xodimlar bo‘yicha taqsimot</h4><div class="pr-chart-box"><canvas id="prDonut"></canvas><div class="pr-empty pr-chart-note" id="prDonutNote"><big>📊</big>Ma‘lumot hali yo‘q</div></div></div><div class="pr-card pr-chart"><h4 class="pr-h4">So‘nggi 6 oy oylik fondi</h4><div class="pr-chart-box"><canvas id="prBars"></canvas></div></div></div><div class="pr-sal-grid" id="prSalList"></div><div class="pr-card pr-totalbar" id="prTotal"></div></div>`;
       }
@@ -13559,6 +13580,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       if (PR.tab === 'staff') renderStaff();
       else if (PR.tab === 'tasks') { renderBoard(); renderPerf(); }
       else if (PR.tab === 'att') renderAtt();
+      else if (PR.tab === 'log') renderLog();
       else { renderSalary(); renderCharts(); }
       animateCounts($('prBody')); growBars($('prBody'));
     }
@@ -14034,7 +14056,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       ['ru', 'en'].forEach(L => I18N_PATTERNS[L].unshift(...PP2[L]));
     }
     const TR = [["Xodimlar vazifasi va oylik", "Задачи и зарплата сотрудников", "Staff tasks & payroll"], ["Vazifa va Oylik", "Задачи и Зарплата", "Tasks & Payroll"], ["Vazifalar va Oylik", "Задачи и Зарплата", "Tasks & Payroll"], ["Vazifalar, davomat va oylik hisob — bitta joyda", "Задачи, посещаемость и расчёт зарплаты — в одном месте", "Tasks, attendance and payroll — in one place"], ["+ Vazifa", "+ Задача", "+ Task"], ["+ Xodim", "+ Сотрудник", "+ Staff"], ["Vazifalar", "Задачи", "Tasks"], ["Davomat", "Посещаемость", "Attendance"], ["Oylik hisob", "Расчёт зарплаты", "Payroll"], ["Xodimlar", "Сотрудники", "Staff"], ["Saqlandi", "Сохранено", "Saved"], ["Saqlanmoqda...", "Сохранение...", "Saving..."], ["Xatolik", "Ошибка", "Error"], ["Ruxsat yo‘q", "Нет доступа", "No access"], ["Offlayn (lokal)", "Офлайн (локально)", "Offline (local)"], ["Vazifa qidirish...", "Поиск задачи...", "Search tasks..."], ["Barcha xodimlar", "Все сотрудники", "All staff"], ["+ Yangi vazifa", "+ Новая задача", "+ New task"], ["Kutilmoqda", "Ожидает", "To do"], ["Jarayonda", "В процессе", "In progress"], ["Bajarildi", "Выполнено", "Done"], ["Bu yerda hozircha vazifa yo‘q", "Здесь пока нет задач", "No tasks here yet"], ["Yuqori", "Высокий", "High"], ["O‘rta", "Средний", "Medium"], ["Past", "Низкий", "Low"], ["Muddati o‘tgan", "Просрочено", "Overdue"], ["Bugun", "Сегодня", "Today"], ["Biriktirilmagan", "Не назначено", "Unassigned"], ["Orqaga", "Назад", "Back"], ["Oldinga", "Вперёд", "Forward"], ["Tahrirlash", "Редактировать", "Edit"], ["O‘chirish", "Удалить", "Delete"], ["Xodimlar samaradorligi", "Эффективность сотрудников", "Staff performance"], ["Vazifalar bajarilishi", "Выполнение задач", "Task completion"], ["Hozircha vazifa yo‘q", "Задач пока нет", "No tasks yet"], ["Faol xodimlar", "Активные сотрудники", "Active staff"], ["Ochiq vazifalar", "Открытые задачи", "Open tasks"], ["Oylik fondi", "Фонд зарплаты", "Payroll fund"], ["To‘langan", "Выплачено", "Paid"], ["Qolgan to‘lov", "Остаток к выплате", "Remaining to pay"], ["✓ Bugun hammasi ishda", "✓ Сегодня все на работе", "✓ Everyone present today"], ["Ish", "Раб.", "Work"], ["Kelmadi", "Не пришёл", "Absent"], ["Yarim kun", "Полдня", "Half day"], ["Ishda", "На работе", "Present"], ["Dam olish", "Выходной", "Day off"], ["Kasal", "Больничный", "Sick"], ["Belgilanmagan", "Не отмечено", "Not marked"], ["Oy bo‘yicha ishda deb belgilash", "Отметить весь месяц как рабочий", "Mark the whole month as present"], ["Katakchani bosing — holat almashadi. Oylik xodim uchun belgilanmagan kunlar ishlangan hisoblanadi, kunbay va smenabay xodim uchun esa faqat belgilangan kunlar hisoblanadi.", "Нажимайте на клетку — статус меняется. Для месячных сотрудников неотмеченные дни считаются отработанными, для посуточных и посменных учитываются только отмеченные дни.", "Click a cell to change the status. For monthly staff, unmarked days count as worked; for daily and per-shift staff only marked days are counted."], ["Xodimlar bo‘yicha taqsimot", "Распределение по сотрудникам", "Distribution by staff"], ["So‘nggi 6 oy oylik fondi", "Фонд зарплаты за 6 месяцев", "Payroll fund, last 6 months"], ["Ma‘lumot hali yo‘q", "Данных пока нет", "No data yet"], ["Stavka", "Ставка", "Rate"], ["Kun", "День", "Day"], ["Smena", "Смена", "Shift"], ["Asosiy", "Основная", "Base"], ["Bonus", "Бонус", "Bonus"], ["Jarima", "Штраф", "Fine"], ["Avans", "Аванс", "Advance"], ["Qo‘lga tegadigan", "К выплате", "Net pay"], ["✔ To‘langan", "✔ Выплачено", "✔ Paid"], ["Oylik", "Месячная", "Monthly"], ["Kunbay", "Посуточная", "Daily"], ["Smenabay", "Посменная", "Per shift"], ["↩ To‘lovni bekor qilish", "↩ Отменить выплату", "↩ Undo payment"], ["💸 To‘lash", "💸 Выплатить", "💸 Pay"], ["± Bonus / Jarima / Avans", "± Бонус / Штраф / Аванс", "± Bonus / Fine / Advance"], ["🧾 Varaqa", "🧾 Расчётный лист", "🧾 Payslip"], ["▾ Tafsilot", "▾ Подробнее", "▾ Details"], ["▴ Yopish", "▴ Свернуть", "▴ Collapse"], ["Oylik stavka", "Месячная ставка", "Monthly rate"], ["Oydagi kunlar", "Дней в месяце", "Days in month"], ["Hisobga olingan kunlar", "Учтённые дни", "Counted days"], ["Kelmadi (kun)", "Не пришёл (дней)", "Absent (days)"], ["Ishlangan hisob", "Отработано (расчёт)", "Worked (calculated)"], ["Bir kun uchun", "За один день", "Per day"], ["Bir smena uchun", "За одну смену", "Per shift"], ["To‘liq ishlangan", "Полностью отработано", "Fully worked"], ["Hisoblangan birlik", "Расчётных единиц", "Counted units"], ["Asosiy hisob", "Основной расчёт", "Base pay"], ["+ Bonus", "+ Бонус", "+ Bonus"], ["− Jarima", "− Штраф", "− Fine"], ["− Avans", "− Аванс", "− Advance"], ["Jami", "Итого", "Total"], ["Qo‘shimchalar", "Дополнительно", "Adjustments"], ["Jami oylik fondi", "Общий фонд зарплаты", "Total payroll fund"], ["Qolgan", "Остаток", "Remaining"], ["Hammasini to‘lash", "Выплатить всем", "Pay all"], ["💸 Hammasini to‘lash", "💸 Выплатить всем", "💸 Pay all"], ["✔ Hammasi to‘langan", "✔ Всё выплачено", "✔ All paid"], ["To‘langandan keyin o‘zgargan", "Изменено после выплаты", "Changed after payment"], ["Hali xodim qo‘shilmagan", "Сотрудники ещё не добавлены", "No staff added yet"], ["Avval xodimlarni qo‘shing — keyin ularga vazifa berish, davomat belgilash va oylik hisoblash mumkin bo‘ladi.", "Сначала добавьте сотрудников — потом можно давать задачи, отмечать посещаемость и считать зарплату.", "Add your staff first — then you can assign tasks, mark attendance and calculate payroll."], ["+ Xodim qo‘shish", "+ Добавить сотрудника", "+ Add staff"], ["Tizim foydalanuvchilaridan olish", "Взять из пользователей системы", "Import from system users"], ["Ishdan ketgan", "Уволен", "Left"], ["Faol", "Активен", "Active"], ["Turi", "Тип", "Type"], ["Telefon", "Телефон", "Phone"], ["Ishga kirgan", "Принят", "Hired"], ["Yangi vazifa", "Новая задача", "New task"], ["Vazifani tahrirlash", "Редактировать задачу", "Edit task"], ["Vazifa nomi *", "Название задачи *", "Task name *"], ["Izoh", "Комментарий", "Note"], ["Kimga biriktiriladi", "Кому назначить", "Assign to"], ["Muhimligi", "Приоритет", "Priority"], ["Muddati", "Срок", "Due date"], ["Holati", "Статус", "Status"], ["— Biriktirilmagan —", "— Не назначено —", "— Unassigned —"], ["Saqlash", "Сохранить", "Save"], ["Bekor qilish", "Отмена", "Cancel"], ["Xodim", "Сотрудник", "Staff"], ["Yangi xodim", "Новый сотрудник", "New staff member"], ["Xodimni tahrirlash", "Редактировать сотрудника", "Edit staff member"], ["Ismi (F.I.SH) *", "Имя (ФИО) *", "Name (full) *"], ["Lavozimi", "Должность", "Position"], ["Maosh turi", "Тип оплаты", "Pay type"], ["Oylik (oyiga)", "Месячная (за месяц)", "Monthly (per month)"], ["Kunbay (kuniga)", "Посуточная (за день)", "Daily (per day)"], ["Smenabay (smena uchun)", "Посменная (за смену)", "Per shift"], ["Stavka (so‘m) *", "Ставка (сум) *", "Rate (UZS) *"], ["Ishga kirgan sana", "Дата приёма", "Hire date"], ["Ishdan ketgan sana", "Дата увольнения", "Leave date"], ["Bonus / Jarima / Avans", "Бонус / Штраф / Аванс", "Bonus / Fine / Advance"], ["Bonus (+)", "Бонус (+)", "Bonus (+)"], ["Jarima (−)", "Штраф (−)", "Fine (−)"], ["Avans (−)", "Аванс (−)", "Advance (−)"], ["Summa (so‘m) *", "Сумма (сум) *", "Amount (UZS) *"], ["Sana", "Дата", "Date"], ["Qo‘shish", "Добавить", "Add"], ["Summani kiriting", "Введите сумму", "Enter an amount"], ["Avval xodim qo‘shing", "Сначала добавьте сотрудника", "Add a staff member first"], ["Qo‘shiladigan yangi foydalanuvchi yo‘q", "Нет новых пользователей для добавления", "No new users to add"], ["Bugungi sana tanlangan oyda emas", "Сегодняшняя дата не в выбранном месяце", "Today is not in the selected month"], ["Vazifa o‘chirilsinmi?", "Удалить задачу?", "Delete this task?"], ["🎉 Vazifa bajarildi!", "🎉 Задача выполнена!", "🎉 Task completed!"], ["🔄 Yangilanmoqda...", "🔄 Обновление...", "🔄 Refreshing..."], ["⚠️ Firebase Rules da payroll ruxsatini tekshiring", "⚠️ Проверьте права payroll в Firebase Rules", "⚠️ Check payroll permissions in Firebase Rules"], ["Oynani ochishga ruxsat bering", "Разрешите открытие окон", "Allow pop-ups"], ["Oylik varaqasi", "Расчётный лист", "Payslip"], ["Rahbar imzosi", "Подпись руководителя", "Manager signature"], ["Xodim imzosi", "Подпись сотрудника", "Employee signature"], ["Hammasi allaqachon belgilangan", "Все уже отмечены", "Everyone is already marked"], ["Ya", "Вс", "Su"], ["Du", "Пн", "Mo"], ["Se", "Вт", "Tu"], ["Ch", "Ср", "We"], ["Pa", "Чт", "Th"], ["Ju", "Пт", "Fr"], ["Sh", "Сб", "Sa"]];
-    TR.push(...([["Xodimlar va Oylik", "Сотрудники и зарплата", "Staff & Payroll"], ["Xodimlar va oylik", "Сотрудники и зарплата", "Staff & Payroll"], ["Smena, vazifa, KPI bonus va oylik — bitta joyda", "Смены, задачи, KPI-бонусы и зарплата — в одном месте", "Shifts, tasks, KPI bonuses and payroll — in one place"], ["Ovozli bildirishnoma", "Звуковое уведомление", "Sound notification"], ["Excel vedomost yuklab olish", "Скачать Excel-ведомость", "Download Excel payroll sheet"], ["Hozir smenada", "Сейчас на смене", "On shift now"], ["Qolgan to‘lov balansi", "Баланс к выплате", "Remaining balance"], ["Hozircha hech kim smenada emas — xodim kartochkasidagi tugma orqali smenani boshlang", "Пока никого нет на смене — начните смену кнопкой на карточке сотрудника", "Nobody is on shift yet — start a shift with the button on the staff card"], ["Avans va oylik shu smena chiqimiga yoziladi", "Аванс и зарплата записываются в расходы этой смены", "Advances and salaries are posted to this shift's expenses"], ["💵 Kassa", "💵 Касса", "💵 Cash"], ["Smenada", "На смене", "On shift"], ["Smenani boshlash", "Начать смену", "Start shift"], ["Vazifa biriktirilmagan", "Задачи не назначены", "No tasks assigned"], ["Qoldiq", "Остаток", "Balance due"], ["Bu oyda hisoblanmaydi", "В этом месяце не начисляется", "Not counted this month"], ["💸 Avans", "💸 Аванс", "💸 Advance"], ["Avans va oylik Kassaga chiqim bo‘lib yozilsin", "Записывать аванс и зарплату в расходы Кассы", "Post advances and salaries as Cash expenses"], ["📊 Excel vedomost (.xlsx)", "📊 Excel-ведомость (.xlsx)", "📊 Excel payroll sheet (.xlsx)"], ["Oddiy", "Обычная", "Normal"], ["Shoshilinch", "Срочная", "Urgent"], ["VIP Nazorat", "VIP-контроль", "VIP control"], ["Nazorat darajasi", "Уровень контроля", "Control level"], ["Mukofot summasi (so‘m)", "Сумма награды (сум)", "Reward amount (UZS)"], ["Vazifa bajarilganda summa xodim oyligiga bonus bo‘lib avtomatik qo‘shiladi", "При выполнении задачи сумма автоматически добавляется к зарплате сотрудника как бонус", "When the task is done, the amount is added to the staff member's pay as a bonus automatically"], ["Mukofot", "Награда", "Reward"], ["Kassa chiqimiga yozish (faqat avans uchun)", "Записать в расходы Кассы (только для аванса)", "Post to Cash expenses (advance only)"], ["💵 Kassa chiqimiga yozildi", "💵 Записано в расходы Кассы", "💵 Posted to Cash expenses"], ["⚠️ Kassa smenasi yopilgan — chiqim yozilmadi", "⚠️ Смена кассы закрыта — расход не записан", "⚠️ Cash shift is closed — expense not posted"], ["⚠️ Kassa chiqimi yopiq smenada — Kassa bo‘limidan o‘zingiz o‘chiring", "⚠️ Расход в закрытой смене — удалите его вручную в разделе Касса", "⚠️ The expense is in a closed shift — delete it manually in the Cash section"], ["↩ Kassa chiqimi o‘chirildi", "↩ Расход Кассы удалён", "↩ Cash expense removed"], ["📊 Vedomost yuklab olindi", "📊 Ведомость скачана", "📊 Payroll sheet downloaded"], ["Vedomostga xodim yo‘q", "Нет сотрудников для ведомости", "No staff for the payroll sheet"], ["Oylik fiks + Bonus", "Оклад + бонус", "Fixed salary + bonus"], ["Smenabay (stavka × smena soni)", "Посменная (ставка × число смен)", "Per shift (rate × shifts)"], ["F.I.SH", "ФИО", "Full name"], ["Lavozim", "Должность", "Position"], ["Hisoblangan kun/smena", "Отработано (дни/смены)", "Counted days/shifts"], ["Asosiy maosh", "Основная зарплата", "Base pay"], ["KPI bonus", "KPI-бонус", "KPI bonus"], ["Boshqa bonus", "Прочие бонусы", "Other bonuses"], ["To‘lov holati", "Статус выплаты", "Payment status"], ["Oylik vedomost", "Зарплатная ведомость", "Payroll sheet"], ["✨ Ko‘rinish", "✨ Внешний вид", "✨ Appearance"], ["Yangi dizayn", "Новый дизайн", "New design"], ["Barcha bo‘limlar yagona uslubda", "Все разделы в едином стиле", "All sections in one style"], ["Shisha effekti", "Стеклянный эффект", "Glass effect"], ["Ko‘rinish: dizayn va shisha effekti", "Внешний вид: дизайн и стеклянный эффект", "Appearance: design and glass effect"], ["✨ Shisha uslub (Liquid Glass)", "✨ Стеклянный стиль (Liquid Glass)", "✨ Glass style (Liquid Glass)"], ["Shisha uslub (Liquid Glass)", "Стеклянный стиль (Liquid Glass)", "Glass style (Liquid Glass)"], ["Yoqilgan", "Включено", "Enabled"], ["Shaffoflik", "Прозрачность", "Transparency"], ["Matn o‘qishga qiyin bo‘lsa, shaffoflikni pasaytiring yoki o‘chirib qo‘ying.", "Если текст читается плохо, уменьшите прозрачность или выключите стиль.", "If text is hard to read, lower the transparency or turn the style off."]]));
+    TR.push(...([["Xodimlar va Oylik", "Сотрудники и зарплата", "Staff & Payroll"], ["Xodimlar va oylik", "Сотрудники и зарплата", "Staff & Payroll"], ["Smena, vazifa, KPI bonus va oylik — bitta joyda", "Смены, задачи, KPI-бонусы и зарплата — в одном месте", "Shifts, tasks, KPI bonuses and payroll — in one place"], ["Ovozli bildirishnoma", "Звуковое уведомление", "Sound notification"], ["Excel vedomost yuklab olish", "Скачать Excel-ведомость", "Download Excel payroll sheet"], ["Hozir smenada", "Сейчас на смене", "On shift now"], ["Qolgan to‘lov balansi", "Баланс к выплате", "Remaining balance"], ["Hozircha hech kim smenada emas — xodim kartochkasidagi tugma orqali smenani boshlang", "Пока никого нет на смене — начните смену кнопкой на карточке сотрудника", "Nobody is on shift yet — start a shift with the button on the staff card"], ["Avans va oylik shu smena chiqimiga yoziladi", "Аванс и зарплата записываются в расходы этой смены", "Advances and salaries are posted to this shift's expenses"], ["💵 Kassa", "💵 Касса", "💵 Cash"], ["Smenada", "На смене", "On shift"], ["Smenani boshlash", "Начать смену", "Start shift"], ["Vazifa biriktirilmagan", "Задачи не назначены", "No tasks assigned"], ["Qoldiq", "Остаток", "Balance due"], ["Bu oyda hisoblanmaydi", "В этом месяце не начисляется", "Not counted this month"], ["💸 Avans", "💸 Аванс", "💸 Advance"], ["Avans va oylik Kassaga chiqim bo‘lib yozilsin", "Записывать аванс и зарплату в расходы Кассы", "Post advances and salaries as Cash expenses"], ["📊 Excel vedomost (.xlsx)", "📊 Excel-ведомость (.xlsx)", "📊 Excel payroll sheet (.xlsx)"], ["Oddiy", "Обычная", "Normal"], ["Shoshilinch", "Срочная", "Urgent"], ["VIP Nazorat", "VIP-контроль", "VIP control"], ["Nazorat darajasi", "Уровень контроля", "Control level"], ["Mukofot summasi (so‘m)", "Сумма награды (сум)", "Reward amount (UZS)"], ["Vazifa bajarilganda summa xodim oyligiga bonus bo‘lib avtomatik qo‘shiladi", "При выполнении задачи сумма автоматически добавляется к зарплате сотрудника как бонус", "When the task is done, the amount is added to the staff member's pay as a bonus automatically"], ["Mukofot", "Награда", "Reward"], ["Kassa chiqimiga yozish (faqat avans uchun)", "Записать в расходы Кассы (только для аванса)", "Post to Cash expenses (advance only)"], ["💵 Kassa chiqimiga yozildi", "💵 Записано в расходы Кассы", "💵 Posted to Cash expenses"], ["⚠️ Kassa smenasi yopilgan — chiqim yozilmadi", "⚠️ Смена кассы закрыта — расход не записан", "⚠️ Cash shift is closed — expense not posted"], ["⚠️ Kassa chiqimi yopiq smenada — Kassa bo‘limidan o‘zingiz o‘chiring", "⚠️ Расход в закрытой смене — удалите его вручную в разделе Касса", "⚠️ The expense is in a closed shift — delete it manually in the Cash section"], ["↩ Kassa chiqimi o‘chirildi", "↩ Расход Кассы удалён", "↩ Cash expense removed"], ["📊 Vedomost yuklab olindi", "📊 Ведомость скачана", "📊 Payroll sheet downloaded"], ["Vedomostga xodim yo‘q", "Нет сотрудников для ведомости", "No staff for the payroll sheet"], ["Oylik fiks + Bonus", "Оклад + бонус", "Fixed salary + bonus"], ["Smenabay (stavka × smena soni)", "Посменная (ставка × число смен)", "Per shift (rate × shifts)"], ["F.I.SH", "ФИО", "Full name"], ["Lavozim", "Должность", "Position"], ["Hisoblangan kun/smena", "Отработано (дни/смены)", "Counted days/shifts"], ["Asosiy maosh", "Основная зарплата", "Base pay"], ["KPI bonus", "KPI-бонус", "KPI bonus"], ["Boshqa bonus", "Прочие бонусы", "Other bonuses"], ["To‘lov holati", "Статус выплаты", "Payment status"], ["Oylik vedomost", "Зарплатная ведомость", "Payroll sheet"], ["Tarix", "История", "History"], ["Hozircha o‘zgarishlar yo‘q. Xodim, bonus, jarima, avans yoki to‘lov o‘zgarsa, shu yerda ko‘rinadi.", "Изменений пока нет. Здесь появятся правки сотрудников, бонусов, штрафов, авансов и выплат.", "No changes yet. Edits to staff, bonuses, fines, advances and payments will appear here."], ["📡 Internet yo‘q. Ma’lumotlar telefonda saqlanadi, ulanganda yuboriladi.", "📡 Нет интернета. Данные сохранены на телефоне и отправятся при подключении.", "📡 No internet. Data is kept on your phone and will be sent when you reconnect."], ["⚠️ Kutilmagan xato yuz berdi. Sahifani yangilab ko‘ring; muammo takrorlansa, adminga ayting.", "⚠️ Произошла непредвиденная ошибка. Обновите страницу; если повторится, сообщите администратору.", "⚠️ An unexpected error occurred. Refresh the page; if it repeats, tell your admin."], ["✨ Ko‘rinish", "✨ Внешний вид", "✨ Appearance"], ["Yangi dizayn", "Новый дизайн", "New design"], ["Barcha bo‘limlar yagona uslubda", "Все разделы в едином стиле", "All sections in one style"], ["Shisha effekti", "Стеклянный эффект", "Glass effect"], ["Ko‘rinish: dizayn va shisha effekti", "Внешний вид: дизайн и стеклянный эффект", "Appearance: design and glass effect"], ["✨ Shisha uslub (Liquid Glass)", "✨ Стеклянный стиль (Liquid Glass)", "✨ Glass style (Liquid Glass)"], ["Shisha uslub (Liquid Glass)", "Стеклянный стиль (Liquid Glass)", "Glass style (Liquid Glass)"], ["Yoqilgan", "Включено", "Enabled"], ["Shaffoflik", "Прозрачность", "Transparency"], ["Matn o‘qishga qiyin bo‘lsa, shaffoflikni pasaytiring yoki o‘chirib qo‘ying.", "Если текст читается плохо, уменьшите прозрачность или выключите стиль.", "If text is hard to read, lower the transparency or turn the style off."]]));
     if (typeof I18N_MAP !== 'undefined') { ['ru', 'en'].forEach((L, i) => { TR.forEach(r => { if (I18N_MAP[L][r[0]] === undefined) I18N_MAP[L][r[0]] = r[i + 1]; }); }); }
   })();
   </script>
