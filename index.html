@@ -2201,6 +2201,226 @@
       input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { font-size: 16px !important; }
       #appShell input[type=date] { font-size: 14px; min-width: 0; padding-left: 8px; padding-right: 6px; }
     }
+
+    @media (max-width: 767px) {
+      #tab-finance #finFrom, #tab-finance #finTo { min-width: 0 !important; width: 100% !important; font-size: 14px !important; padding-left: 2px !important; padding-right: 2px !important; }
+      #tab-finance div:has(> #finFrom) { width: 100% !important; box-sizing: border-box; max-width: 100%; }
+      #tab-finance #finFrom, #tab-finance #finTo { flex: 1 1 0 !important; }
+      #tab-finance input[type="date"] { max-width: 100%; }
+      #tab-finance .flex.items-center.gap-1\.5.bg-white { width: 100%; }
+      #taxCard input, #taxCard select { font-size: 16px; }
+    }
+
+    /* ===== KIRISH OYNASI: Apple uslubidagi Liquid Glass + animatsiya ===== */
+    @keyframes lgAurora {
+      0%   { transform: translate3d(-3%, -2%, 0) scale(1.05) rotate(0deg); }
+      50%  { transform: translate3d(3%, 2%, 0) scale(1.14) rotate(4deg); }
+      100% { transform: translate3d(-2%, 3%, 0) scale(1.08) rotate(-3deg); }
+    }
+    @keyframes lgRise {
+      from { opacity: 0; transform: translateY(26px) scale(.97); filter: blur(10px); }
+      to   { opacity: 1; transform: none; filter: blur(0); }
+    }
+    @keyframes lgItem {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes lgSheen {
+      0%, 55% { transform: translateX(-130%) skewX(-18deg); }
+      100%    { transform: translateX(230%) skewX(-18deg); }
+    }
+    @keyframes lgShimmer {
+      0%, 60% { background-position: -160% 0; }
+      100%    { background-position: 260% 0; }
+    }
+    @keyframes lgPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, .55); }
+      50%      { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+    }
+    @keyframes lgFloat {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-5px); }
+    }
+
+    #loginScreen {
+      background:
+        radial-gradient(120% 90% at 8% 0%, #2a2f8c 0%, rgba(11, 16, 36, 0) 60%),
+        linear-gradient(160deg, #0b1024 0%, #101a45 55%, #0b1024 100%) !important;
+      isolation: isolate;
+    }
+    #loginScreen::before {
+      content: ''; position: fixed; inset: -10%; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(34% 34% at 18% 26%, rgba(99, 102, 241, .85), transparent 70%),
+        radial-gradient(30% 30% at 84% 18%, rgba(56, 189, 248, .6), transparent 70%),
+        radial-gradient(34% 34% at 76% 86%, rgba(236, 72, 153, .5), transparent 70%),
+        radial-gradient(30% 30% at 12% 88%, rgba(16, 185, 129, .42), transparent 70%);
+      filter: blur(28px) saturate(1.25);
+      animation: lgAurora 24s ease-in-out infinite alternate;
+    }
+    #loginScreen > div {
+      position: relative;
+      background: rgba(255, 255, 255, .09) !important;
+      border: 1px solid rgba(255, 255, 255, .3) !important;
+      -webkit-backdrop-filter: blur(30px) saturate(1.9); backdrop-filter: blur(30px) saturate(1.9);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .6), inset 0 -1px 0 rgba(255, 255, 255, .15),
+                  0 40px 90px -30px rgba(2, 6, 30, .8), 0 0 0 1px rgba(255, 255, 255, .04) !important;
+      border-radius: 30px !important;
+      animation: lgRise .85s cubic-bezier(.2, .8, .2, 1) both;
+    }
+    #loginScreen > div::after {
+      content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 36%; pointer-events: none; z-index: 5;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .16), transparent);
+      animation: lgSheen 9s ease-in-out 1.2s infinite; mix-blend-mode: soft-light;
+    }
+
+    /* chap panel */
+    #loginScreen #appleLoginPromoPanel {
+      background: linear-gradient(160deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .015)) !important;
+    }
+    #loginScreen #appleLoginPromoPanel > * { animation: lgItem .7s cubic-bezier(.2, .8, .2, 1) both; }
+    #loginScreen #appleLoginPromoPanel > *:nth-child(1) { animation-delay: .15s; }
+    #loginScreen #appleLoginPromoPanel > *:nth-child(2) { animation-delay: .25s; }
+    #loginScreen #appleLoginPromoPanel > *:nth-child(3) { animation-delay: .35s; }
+    #loginScreen #appleLoginPromoPanel > *:nth-child(4) { animation-delay: .45s; }
+    #loginScreen .beam-shell {
+      background: linear-gradient(150deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .04)) !important;
+      border-radius: 22px !important;
+    }
+    #loginScreen .beam-inner {
+      background: rgba(10, 16, 44, .55) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
+      border: 1px solid rgba(255, 255, 255, .16) !important;
+      border-radius: 21px !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25) !important;
+    }
+    #loginScreen .stage-tab-btn {
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      transition: transform .25s cubic-bezier(.2, .8, .2, 1), background-color .25s, color .25s, border-color .25s;
+    }
+    #loginScreen .stage-tab-btn:hover { transform: translateY(-2px); }
+    #loginScreen .stage-tab-btn.active {
+      background: linear-gradient(180deg, rgba(255, 255, 255, .32), rgba(255, 255, 255, .12)) !important;
+      border-color: rgba(255, 255, 255, .5) !important; color: #fff !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 8px 18px -8px rgba(99, 102, 241, .8);
+    }
+    #loginScreen .panel-enter > * { animation: lgItem .55s cubic-bezier(.2, .8, .2, 1) both; }
+    #loginScreen .panel-enter > *:nth-child(2) { animation-delay: .08s; }
+    #loginScreen .panel-enter > *:nth-child(3) { animation-delay: .16s; }
+    #loginScreen .panel-enter > *:nth-child(4) { animation-delay: .24s; }
+    #loginScreen #trustStrip > div {
+      background: rgba(255, 255, 255, .08) !important; border-color: rgba(255, 255, 255, .22) !important;
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
+    }
+    #loginScreen .lang-seg-wrap {
+      background: rgba(255, 255, 255, .1) !important; border: 1px solid rgba(255, 255, 255, .25) !important;
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    }
+    #loginScreen .lang-btn.active { background: rgba(255, 255, 255, .92) !important; color: #131b3a !important; box-shadow: 0 2px 8px rgba(0, 0, 0, .18); }
+
+    /* o'ng forma kartasi */
+    #loginScreen #loginFormCard {
+      background: linear-gradient(160deg, rgba(255, 255, 255, .86), rgba(244, 246, 255, .72)) !important;
+      -webkit-backdrop-filter: blur(26px) saturate(1.6); backdrop-filter: blur(26px) saturate(1.6);
+      border-left: 1px solid rgba(255, 255, 255, .6);
+    }
+    #loginScreen #loginFormCard > div { background: transparent !important; border-color: rgba(15, 23, 42, .06) !important; }
+    #loginScreen #loginFormCard > * { animation: lgItem .7s cubic-bezier(.2, .8, .2, 1) .2s both; }
+    #loginScreen #loginFormCard input:not([type="checkbox"]), #loginScreen #loginFormCard select, #loginScreen #loginFormCard textarea {
+      background: rgba(255, 255, 255, .62) !important; border: 1px solid rgba(255, 255, 255, .95) !important;
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, .1), 0 1px 0 rgba(255, 255, 255, .8), 0 0 0 1px rgba(99, 102, 241, .08);
+      border-radius: 14px !important;
+      transition: box-shadow .25s, background-color .25s, transform .2s;
+    }
+    #loginScreen #loginFormCard input:focus, #loginScreen #loginFormCard select:focus {
+      background: rgba(255, 255, 255, .95) !important;
+      box-shadow: 0 0 0 4px rgba(91, 84, 230, .22), inset 0 1px 2px rgba(15, 23, 42, .06) !important;
+      transform: translateY(-1px);
+    }
+    #loginScreen #loginFormCard .bg-slate-100 {
+      background: rgba(255, 255, 255, .5) !important; border-color: rgba(255, 255, 255, .85) !important;
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, .08); border-radius: 15px !important;
+    }
+    #loginScreen #loginFormCard button.bg-\[\#5b54e6\], #loginScreen #loginFormCard #loginBtn, #loginScreen #loginFormCard [type="submit"] {
+      background-color: #5b54e6 !important;
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, .38) 0%, rgba(255, 255, 255, 0) 52%), linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .5) 50%, transparent 70%) !important;
+      background-size: 100% 100%, 220% 100% !important; background-repeat: no-repeat !important;
+      animation: lgShimmer 5.5s ease-in-out 1.5s infinite;
+      border-radius: 14px !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -2px 6px rgba(35, 30, 130, .35), 0 12px 26px -10px rgba(91, 84, 230, .85) !important;
+      transition: transform .2s cubic-bezier(.2, .8, .2, 1), box-shadow .25s;
+    }
+    #loginScreen #loginFormCard button.bg-\[\#5b54e6\]:hover, #loginScreen #loginFormCard #loginBtn:hover { transform: translateY(-2px); }
+    #loginScreen #loginFormCard button:active { transform: scale(.97) !important; }
+
+    /* Demo tugmasi */
+    #rhDemoBtn {
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 14px; border-radius: 14px; font-size: 13px; font-weight: 800; color: #131b3a;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .95), rgba(236, 240, 255, .75));
+      border: 1px solid rgba(255, 255, 255, .95);
+      box-shadow: inset 0 1px 0 #fff, 0 8px 20px -12px rgba(30, 41, 100, .55);
+      transition: transform .2s cubic-bezier(.2, .8, .2, 1), box-shadow .25s;
+    }
+    #rhDemoBtn:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 #fff, 0 14px 26px -12px rgba(30, 41, 100, .6); }
+    #rhDemoBtn .dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; animation: lgPulse 2s infinite; }
+    #rhDemoOr { display: flex; align-items: center; gap: 10px; color: #94a3b8; font-size: 11px; font-weight: 700; }
+    #rhDemoOr::before, #rhDemoOr::after { content: ''; flex: 1; height: 1px; background: rgba(100, 116, 139, .25); }
+
+    /* Demo rol oynasi */
+    #rhDemoModal { position: fixed; inset: 0; z-index: 99995; display: none; align-items: center; justify-content: center; padding: 16px;
+      background: rgba(6, 9, 30, .55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    #rhDemoModal.on { display: flex; animation: lgItem .35s both; }
+    #rhDemoModal .card { width: 100%; max-width: 420px; border-radius: 28px; padding: 22px; color: #0f172a;
+      background: linear-gradient(160deg, rgba(255, 255, 255, .92), rgba(240, 243, 255, .8));
+      -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8);
+      border: 1px solid rgba(255, 255, 255, .9); box-shadow: inset 0 1.5px 0 #fff, 0 40px 80px -24px rgba(0, 0, 0, .6);
+      animation: lgRise .5s cubic-bezier(.2, .8, .2, 1) both; }
+    #rhDemoModal h3 { font-size: 18px; font-weight: 900; color: #131b3a; }
+    #rhDemoModal p { font-size: 12px; color: #64748b; margin-top: 2px; }
+    #rhDemoModal .role { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; margin-top: 10px; padding: 12px 14px; border-radius: 18px;
+      background: rgba(255, 255, 255, .7); border: 1px solid rgba(255, 255, 255, .95); box-shadow: inset 0 1px 0 #fff, 0 6px 16px -10px rgba(30, 41, 100, .4);
+      transition: transform .2s cubic-bezier(.2, .8, .2, 1), box-shadow .25s; }
+    #rhDemoModal .role:hover { transform: translateY(-2px) scale(1.01); box-shadow: inset 0 1px 0 #fff, 0 14px 26px -12px rgba(91, 84, 230, .55); }
+    #rhDemoModal .role b { display: block; font-size: 14px; color: #131b3a; }
+    #rhDemoModal .role span.s { display: block; font-size: 11.5px; color: #64748b; }
+    #rhDemoModal .role .ic { width: 40px; height: 40px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 19px; background: linear-gradient(135deg, #eef0ff, #dfe3ff); }
+    #rhDemoModal .x { margin-top: 14px; width: 100%; font-size: 12px; font-weight: 700; color: #64748b; padding: 8px; }
+
+    /* Demo rejim chizig'i (dastur ichida) */
+    #rhDemoBar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; flex-shrink: 0;
+      background: linear-gradient(90deg, #fef3c7, #fde68a); color: #78350f; font-size: 12px; font-weight: 700; border-bottom: 1px solid rgba(120, 53, 15, .15); }
+    #rhDemoBar button { padding: 6px 12px; border-radius: 10px; font-size: 11.5px; font-weight: 800; }
+    #rhDemoBar .go { background: #131b3a; color: #fff; box-shadow: 0 6px 14px -6px rgba(19, 27, 58, .7); animation: lgPulse 2.4s ease-in-out infinite; }
+    #rhDemoBar .sw { background: rgba(255, 255, 255, .7); color: #78350f; border: 1px solid rgba(120, 53, 15, .2); }
+
+    @media (max-width: 767px) {
+      #loginScreen > div { border-radius: 24px !important; -webkit-backdrop-filter: blur(20px) saturate(1.7); backdrop-filter: blur(20px) saturate(1.7); }
+      #loginScreen > div::after { display: none; }
+      #loginScreen::before { filter: blur(22px) saturate(1.2); animation-duration: 34s; }
+      #loginScreen #loginFormCard input, #loginScreen #loginFormCard select { font-size: 16px !important; }
+      #loginScreen #loginFormCard #loginBtn, #loginScreen #loginFormCard [type="submit"] { animation: none; }
+    }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      #loginScreen > div { background: rgba(20, 28, 70, .92) !important; }
+      #loginScreen #loginFormCard { background: #fff !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #loginScreen::before, #loginScreen > div, #loginScreen > div::after, #loginScreen #appleLoginPromoPanel > *, #loginScreen #loginFormCard > *,
+      #loginScreen #loginFormCard #loginBtn, #loginScreen .panel-enter > *, #rhDemoBar .go { animation: none !important; }
+    }
+
+    /* Dastur ichida: yumshoq o'tishlar (hamma sahifalarga) */
+    body.rh-ui button, body.rh-ui .nav-btn { transition: transform .18s cubic-bezier(.2, .8, .2, 1), box-shadow .22s, background-color .2s, color .2s, border-color .2s; }
+    body.rh-ui button:not(:disabled):active { transform: scale(.97); }
+    body.rh-ui #tdRoot > div { animation: lgItem .5s cubic-bezier(.2, .8, .2, 1) both; }
+    body.rh-ui #tdRoot > div:nth-child(2) { animation-delay: .06s; }
+    body.rh-ui #tdRoot > div:nth-child(3) { animation-delay: .12s; }
+    body.rh-ui #tdRoot > div:nth-child(4) { animation-delay: .18s; }
+    body.rh-ui #tdRoot .grid > div { transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s; }
+    body.rh-ui #tdRoot .grid > div:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -18px rgba(49, 46, 129, .45); }
+    @media (prefers-reduced-motion: reduce) { body.rh-ui #tdRoot > div { animation: none; } body.rh-ui button:active { transform: none; } }
   </style>
 </head>
 <body class="h-screen flex flex-col">
@@ -2286,7 +2506,7 @@
 
         <!-- 3. INTERACTIVE SHOWCASE (CLEAN, NO NEON/TILT) -->
         <div class="relative z-10 space-y-2.5" onmouseenter="pauseShowcaseCycle(true)" onmouseleave="pauseShowcaseCycle(false)">
-          <div id="stageTabsRow" class="flex sm:grid sm:grid-cols-5 gap-1.5 overflow-x-auto pb-1 sm:pb-0"></div>
+          <div id="stageTabsRow" class="flex sm:grid sm:grid-cols-6 gap-1.5 overflow-x-auto pb-1 sm:pb-0"></div>
 
           <div id="tiltCard" class="beam-shell">
             <div class="beam-inner p-4 min-h-[248px] flex flex-col justify-between gap-3">
@@ -2496,6 +2716,9 @@
         </div>
 
         <nav class="p-3 space-y-1 text-[13px]">
+          <button onclick="switchTab('today')" id="nav-today" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-indigo-100/85 hover:bg-white/10 font-medium">
+            <span class="opacity-85"><svg class="rh-ico" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span> <span>Bugun</span>
+          </button>
           <button onclick="switchTab('matrix')" id="nav-matrix" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-[#5b54e6] text-white font-medium shadow-xs">
             <span class="opacity-95"><svg class="rh-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span> <span>Bronlar kalendari</span>
           </button>
@@ -2644,6 +2867,8 @@
       <div id="trialStatusBanner" class="hidden px-5 py-2.5 text-xs font-semibold flex flex-wrap items-center justify-between gap-2 shrink-0 border-b"></div>
 
       <!-- ==================== TAB 1: BRONLAR KALENDARI ==================== -->
+      <main id="tab-today" class="tab-content hidden flex-1 min-w-0 w-full overflow-y-auto p-5"><div id="tdRoot" class="space-y-4"></div></main>
+
       <main id="tab-matrix" class="tab-content flex-1 min-w-0 w-full flex flex-col p-2.5 sm:p-4 overflow-hidden">
         <!-- YANGI DEMO MIJOZLAR UCHUN 3 QADAMLI TEZ BOSHLASH (ONBOARDING) -->
         <div id="onboardingGuideCard" class="hidden mb-2.5 p-3 rounded-xl bg-gradient-to-r from-[#eef0ff] via-white to-emerald-50/70 border border-[#5b54e6]/30 shadow-2xs">
@@ -2856,6 +3081,8 @@
           </div>
         </div>
 
+        <div id="finInsight" class="hidden bg-white/95 rounded-xl border border-[#d8defa] p-4"></div>
+
         <!-- 4 ta Premium KPI Karta -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="fin-kpi-card bg-white/95 p-5 rounded-2xl border border-[#d8defa] shadow-sm">
@@ -2991,6 +3218,7 @@
             </div>
           </div>
         </div>
+        <div id="taxCard" class="bg-white/95 rounded-xl border border-[#d8defa] p-4"></div>
       </main>
 
       <!-- TAB 5: XONALAR VA NARXLAR (DINAMIK QO'SHISH) -->
@@ -3418,7 +3646,7 @@
           <div class="bg-gradient-to-br from-white to-emerald-50/70 p-4 rounded-2xl border border-emerald-200 shadow-sm">
             <div class="text-[11px] font-bold text-emerald-700 uppercase">💰 Taxminiy SaaS Daromad</div>
             <div id="saasKpiRevenue" class="text-2xl font-extrabold text-emerald-600 mt-1">$0</div>
-            <div id="saasKpiPaidSub" class="text-[11px] text-slate-600 font-semibold mt-1">Yillik ($99): 0 • Umrbod ($299): 0</div>
+            <div id="saasKpiPaidSub" class="text-[11px] text-slate-600 font-semibold mt-1">Oylik ($20): 0 • Yillik ($200): 0</div>
           </div>
           <div class="bg-gradient-to-br from-white to-indigo-50/70 p-4 rounded-2xl border border-[#5b54e6]/30 shadow-sm">
             <div class="text-[11px] font-bold text-[#5b54e6] uppercase">🎁 Faol Demolar & Konversiya</div>
@@ -3551,21 +3779,21 @@
           <!-- 1 YILLIK TARIF -->
           <div class="rounded-2xl border border-[#d8defa] bg-[#f8f9ff] p-4 flex flex-col justify-between space-y-3">
             <div>
-              <div class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-indigo-100 text-[#5b54e6] font-bold text-[10px] uppercase">Hamyonbop</div>
-              <h4 class="text-base font-extrabold text-[#131b3a] mt-2">📅 1 Yillik Obuna</h4>
+              <div class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-indigo-100 text-[#5b54e6] font-bold text-[10px] uppercase">Moslashuvchan</div>
+              <h4 class="text-base font-extrabold text-[#131b3a] mt-2">📆 Oylik Obuna</h4>
               <div class="mt-1 flex items-baseline gap-1.5">
-                <span class="text-2xl font-extrabold text-[#5b54e6]">$99</span>
-                <span class="text-[11px] text-slate-500 font-semibold">/ yil (~$8.25 / oy)</span>
+                <span class="text-2xl font-extrabold text-[#5b54e6]">$20</span>
+                <span class="text-[11px] text-slate-500 font-semibold">/ oy</span>
               </div>
               <ul class="mt-3 space-y-1.5 text-[11.5px] text-slate-700">
                 <li>✅ Barcha funksiyalar (Bronlar kalendari, 2 smena kassa, Moliya)</li>
                 <li>✅ Cheksiz xona, bron va xodimlar</li>
                 <li>✅ Telefon va kompyuterdan 24/7 bulutli kirish</li>
-                <li>✅ Boshlanishi uchun eng qulay va arzon kirish</li>
+                <li>✅ Majburiyatsiz: istalgan oyda to‘xtatish mumkin</li>
               </ul>
             </div>
             <a href="https://t.me/+998901277733" target="_blank" class="block w-full py-2.5 text-center rounded-xl bg-[#131b3a] hover:bg-[#090d22] text-white font-bold transition">
-              ✈️ 1 Yillik tarifni ulash
+              ✈️ Oylik tarifni ulash
             </a>
           </div>
 
@@ -3573,20 +3801,20 @@
           <div class="rounded-2xl border-2 border-[#5b54e6] bg-gradient-to-b from-[#eef0ff] to-white p-4 flex flex-col justify-between space-y-3 relative shadow-sm">
             <div>
               <div class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-400 text-[#131b3a] font-extrabold text-[10px] uppercase">⭐ Eng foydali tanlov</div>
-              <h4 class="text-base font-extrabold text-[#131b3a] mt-2">💎 Umrbod Litsenziya</h4>
+              <h4 class="text-base font-extrabold text-[#131b3a] mt-2">📅 Yillik Obuna</h4>
               <div class="mt-1 flex items-baseline gap-1.5">
-                <span class="text-2xl font-extrabold text-[#5b54e6]">$299</span>
-                <span class="text-[11px] text-slate-500 font-semibold">/ bir martalik to‘lov</span>
+                <span class="text-2xl font-extrabold text-[#5b54e6]">$200</span>
+                <span class="text-[11px] text-slate-500 font-semibold">/ yil (~$16.7 / oy)</span>
               </div>
               <ul class="mt-3 space-y-1.5 text-[11.5px] text-slate-700">
-                <li>✅ Hech qanday oylik va yillik to‘lovsiz — abadiy</li>
-                <li>✅ 3 yilda o‘zini to‘liq oqlaydi, undan keyin 100% bepul</li>
+                <li>✅ Oylikka nisbatan $40 tejaysiz (2 oy bepul)</li>
+                <li>✅ Narx butun yil davomida o‘zgarmaydi</li>
                 <li>✅ Barcha funksiyalar + Amallar tarixi nazorati</li>
                 <li>✅ Ustuvor texnik yordam va bepul sozlash</li>
               </ul>
             </div>
             <a href="https://t.me/+998901277733" target="_blank" class="block w-full py-2.5 text-center rounded-xl bg-[#5b54e6] hover:bg-[#4942d4] text-white font-bold shadow-sm transition">
-              💎 Umrbod litsenziyani ulash
+              📅 Yillik tarifni ulash
             </a>
           </div>
         </div>
@@ -3618,40 +3846,40 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="rounded-2xl border border-[#d8defa] bg-[#f8f9ff] p-4 flex flex-col justify-between space-y-3">
             <div>
-              <div class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-indigo-100 text-[#5b54e6] font-bold text-[10px] uppercase">Hamyonbop</div>
-              <h4 class="text-base font-extrabold text-[#131b3a] mt-2">📅 1 Yillik Obuna</h4>
+              <div class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-indigo-100 text-[#5b54e6] font-bold text-[10px] uppercase">Moslashuvchan</div>
+              <h4 class="text-base font-extrabold text-[#131b3a] mt-2">📆 Oylik Obuna</h4>
               <div class="mt-1 flex items-baseline gap-1.5">
-                <span class="text-2xl font-extrabold text-[#5b54e6]">$99</span>
-                <span class="text-[11px] text-slate-500 font-semibold">/ yil (~$8.25 / oy)</span>
+                <span class="text-2xl font-extrabold text-[#5b54e6]">$20</span>
+                <span class="text-[11px] text-slate-500 font-semibold">/ oy</span>
               </div>
               <ul class="mt-3 space-y-1.5 text-[11.5px] text-slate-700">
                 <li>✅ Barcha funksiyalar (Bronlar kalendari, 2 smena kassa, Moliya)</li>
                 <li>✅ Cheksiz xona, bron va xodimlar</li>
                 <li>✅ Telefon va kompyuterdan 24/7 bulutli kirish</li>
-                <li>✅ Boshlanishi uchun eng qulay va arzon kirish</li>
+                <li>✅ Majburiyatsiz: istalgan oyda to‘xtatish mumkin</li>
               </ul>
             </div>
             <a href="https://t.me/+998901277733" target="_blank" class="block w-full py-2.5 text-center rounded-xl bg-[#131b3a] hover:bg-[#090d22] text-white font-bold transition">
-              ✈️ 1 Yillik ($99) ulash
+              ✈️ Oylik ($20) ulash
             </a>
           </div>
           <div class="rounded-2xl border-2 border-[#5b54e6] bg-gradient-to-b from-[#eef0ff] to-white p-4 flex flex-col justify-between space-y-3 shadow-sm">
             <div>
               <div class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-400 text-[#131b3a] font-extrabold text-[10px] uppercase">⭐ Eng foydali tanlov</div>
-              <h4 class="text-base font-extrabold text-[#131b3a] mt-2">💎 Umrbod Litsenziya</h4>
+              <h4 class="text-base font-extrabold text-[#131b3a] mt-2">📅 Yillik Obuna</h4>
               <div class="mt-1 flex items-baseline gap-1.5">
-                <span class="text-2xl font-extrabold text-[#5b54e6]">$299</span>
-                <span class="text-[11px] text-slate-500 font-semibold">/ bir martalik to‘lov</span>
+                <span class="text-2xl font-extrabold text-[#5b54e6]">$200</span>
+                <span class="text-[11px] text-slate-500 font-semibold">/ yil (~$16.7 / oy)</span>
               </div>
               <ul class="mt-3 space-y-1.5 text-[11.5px] text-slate-700">
-                <li>✅ Hech qanday oylik va yillik to‘lovsiz — abadiy</li>
-                <li>✅ 3 yilda o‘zini to‘liq oqlaydi, undan keyin 100% bepul</li>
+                <li>✅ Oylikka nisbatan $40 tejaysiz (2 oy bepul)</li>
+                <li>✅ Narx butun yil davomida o‘zgarmaydi</li>
                 <li>✅ Barcha funksiyalar + Amallar tarixi nazorati</li>
                 <li>✅ Ustuvor texnik yordam va bepul sozlash</li>
               </ul>
             </div>
             <a href="https://t.me/+998901277733" target="_blank" class="block w-full py-2.5 text-center rounded-xl bg-[#5b54e6] hover:bg-[#4942d4] text-white font-bold shadow-sm transition">
-              💎 Umrbod ($299) ulash
+              📅 Yillik ($200) ulash
             </a>
           </div>
         </div>
@@ -3667,7 +3895,7 @@
   <div id="createHotelModal" class="fixed inset-0 z-[70] hidden bg-[#090d22]/75 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-[#d8defa] overflow-hidden">
       <div class="px-6 py-4 bg-gradient-to-r from-[#131b3a] to-[#5b54e6] text-white flex items-center justify-between">
-        <div><h3 class="font-bold text-base">🏨 Yangi Mehmonxona Yaratish</h3><p class="text-[11px] text-indigo-100">Mijoz uchun alohida yopiq baza va umrbod litsenziya ochiladi</p></div>
+        <div><h3 class="font-bold text-base">🏨 Yangi Mehmonxona Yaratish</h3><p class="text-[11px] text-indigo-100">Mijoz uchun alohida yopiq baza va tarif (sinov, oylik yoki yillik) ochiladi</p></div>
         <button onclick="closeCreateHotelModal()" class="text-indigo-200 hover:text-white text-lg">✕</button>
       </div>
       <form onsubmit="createNewTenantHotel(event)" class="p-6 space-y-4 text-xs">
@@ -3681,8 +3909,8 @@
           <label class="block font-bold text-[#131b3a] mb-1">Litsenziya turi</label>
           <select id="newHotelPlan" onchange="toggleNewHotelTrialField()" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl font-semibold">
             <option value="14 kunlik bepul sinov (Demo)">⏳ 14 kunlik bepul sinov (Demo)</option>
-            <option value="1 yillik obuna ($99)">📅 1 yillik obuna ($99 / yil)</option>
-            <option value="Umrbod litsenziya ($299)">💎 Umrbod litsenziya ($299 — bir martalik)</option>
+            <option value="Oylik obuna ($20)">📆 Oylik obuna ($20 / oy)</option>
+            <option value="1 yillik obuna ($200)">📅 1 yillik obuna ($200 / yil)</option>
           </select>
         </div>
         <div id="newHotelTrialDaysBox" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3.5 space-y-2.5">
@@ -3880,7 +4108,10 @@
 
 
   <!-- MOBIL ILOVA PASTKI MENYUSI (MOBILE BOTTOM NAV) -->
-  <nav id="mobileBottomNav" class="mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 border-t border-slate-200 px-2 py-1.5 grid grid-cols-5 gap-1 shadow-lg">
+  <nav id="mobileBottomNav" class="mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 border-t border-slate-200 px-2 py-1.5 grid grid-cols-6 gap-1 shadow-lg">
+    <button type="button" onclick="switchTab('today')" data-mob-nav="today" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold text-slate-500">
+      <svg class="rh-ico" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span class="mt-1">Bugun</span>
+    </button>
     <button type="button" onclick="switchTab('matrix')" data-mob-nav="matrix" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold text-[#5b54e6] bg-[#eef0ff]">
       <svg class="rh-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="mt-1">Kalendar</span>
     </button>
@@ -4966,6 +5197,8 @@
     let rooms = [], bookings = [], allowedUsers = [], dailyExpenses = [], dailyManualEntries = [], dailyShiftAdmins = {}, dailyShiftLocks = {}, auditLogs = [];
     const DEFAULT_TELEGRAM_SETTINGS = { enabled: false, botToken: '', chatId: '', onNewBooking: true, onPayment: true, onCheckInOut: true, onCancel: true, onShiftClose: true, onExpense: true };
     let telegramSettings = { ...DEFAULT_TELEGRAM_SETTINGS };
+    const DEFAULT_TAX_SETTINGS = { on: false, touristFee: 0, vatPct: 0, vatIncluded: true };
+    let taxSettings = { ...DEFAULT_TAX_SETTINGS };
     let activeDrawerBookingId = null, isSyncingNow = false, isPushingNow = false, lastLocalWriteAt = 0, activeTabName = 'matrix', isDragging = false, dragRoomId = null, dragStartDate = null, dragEndDate = null, payChartInstance = null, sourceChartInstance = null, dailyTrendChartInstance = null, currentMatrixScale = 64, activeDailyShift = 1, hotelShiftCount = 2;
 
     function isCeoCreator() {
@@ -4993,6 +5226,7 @@
       hotelShiftCount = Math.min(4, Math.max(1, Number(localStorage.getItem(storageKey('shift_count'))) || 2));
       const cachedTg = safeJsonParse(localStorage.getItem(storageKey('telegram_settings')) || 'null');
       telegramSettings = cachedTg && typeof cachedTg === 'object' ? { ...DEFAULT_TELEGRAM_SETTINGS, ...cachedTg } : { ...DEFAULT_TELEGRAM_SETTINGS };
+      { const cachedTx = safeJsonParse(localStorage.getItem(storageKey('tax_settings')) || 'null'); taxSettings = cachedTx && typeof cachedTx === 'object' ? { ...DEFAULT_TAX_SETTINGS, ...cachedTx } : { ...DEFAULT_TAX_SETTINGS }; }
       const cachedMbe = safeJsonParse(localStorage.getItem(storageKey('mbe_settings')) || 'null');
       mbeSettings = cachedMbe && typeof cachedMbe === 'object' ? { ...DEFAULT_MBE_SETTINGS, ...cachedMbe } : { ...DEFAULT_MBE_SETTINGS };
       if (upgradeLegacyUserPins()) saveAllLocal();
@@ -5009,6 +5243,7 @@
       localStorage.setItem(storageKey('audit_logs'), JSON.stringify(auditLogs));
       localStorage.setItem(storageKey('shift_count'), String(hotelShiftCount));
       localStorage.setItem(storageKey('telegram_settings'), JSON.stringify(telegramSettings || DEFAULT_TELEGRAM_SETTINGS));
+      localStorage.setItem(storageKey('tax_settings'), JSON.stringify(taxSettings || DEFAULT_TAX_SETTINGS));
     }
 
     function formatMoney(num) { return Number(num || 0).toLocaleString('ru-RU') + ' so‘m'; }
@@ -5213,6 +5448,7 @@
             const cloudAudits = parseCloudCollection(data.auditLogs, (a, k) => a.id || ('aud_' + k), 'auditLogs');
             auditLogs = cloudAudits.sort((a, b) => String(b.time || '').localeCompare(String(a.time || '')) || String(b.id || '').localeCompare(String(a.id || ''))).slice(0, 300);
             if (data.hotelShiftCount) hotelShiftCount = Math.min(4, Math.max(1, Number(data.hotelShiftCount) || 2));
+            if (data.taxSettings && typeof data.taxSettings === 'object') taxSettings = { ...DEFAULT_TAX_SETTINGS, ...data.taxSettings };
             if (data.telegramSettings && typeof data.telegramSettings === 'object') {
               telegramSettings = { ...DEFAULT_TELEGRAM_SETTINGS, ...data.telegramSettings };
             }
@@ -5265,6 +5501,7 @@
           auditLogs: collectionToKeyedMap((auditLogs || []).slice(0, 300), (a, k) => a.id || ('aud_' + k)),
           hotelShiftCount,
           telegramSettings: telegramSettings || DEFAULT_TELEGRAM_SETTINGS,
+          taxSettings: taxSettings || DEFAULT_TAX_SETTINGS,
           updatedAt: new Date().toISOString()
         };
         const res = await dbPut(`/hotels/${currentHotelId}.json`, payload);
@@ -5291,7 +5528,7 @@
       const p = String(hotel.plan || '').toLowerCase();
       if (p.includes('umrbod')) return false;
       if (hotel.trialExpiresAt) return true;
-      return p.includes('sinov') || p.includes('tekin') || p.includes('demo') || p.includes('yillik');
+      return p.includes('sinov') || p.includes('tekin') || p.includes('demo') || p.includes('yillik') || p.includes('oylik');
     }
 
     function openTariffOfferModal() {
@@ -5391,16 +5628,17 @@
           banner.innerHTML = `
             <div>⚠️ <b>${escHtml(hotel.name)}</b> sinov muddati <b>${expDate}</b> kuni tugagan (mijozlar kira olmaydi, ma’lumotlari saqlangan).</div>
             <div class="flex items-center gap-2">
-              <button onclick="upgradeHotelToLifetime('${hotel.id}')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px]">💎 Umrbodga o‘tkazish</button>
+              <button onclick="upgradeHotelToMonthly('${hotel.id}')" class="px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-bold text-[11px]">📆 Oylik ($20)</button>
+              <button onclick="upgradeHotelToYearly('${hotel.id}')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px]">📅 Yillik ($200)</button>
               <button onclick="extendHotelTrial('${hotel.id}', 7)" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-bold text-[11px]">+7 kun uzaytirish</button>
             </div>`;
         } else if (left <= 2) {
           const leftTxt = left === 0 ? 'bugun oxirgi kun!' : `${left} kun qoldi!`;
           banner.classList.add('bg-amber-50', 'text-amber-900', 'border-amber-200');
           banner.innerHTML = `
-            <div>⏳ Diqqat! Bepul sinov tugashiga <b>${leftTxt}</b> (${expDate} gacha). 1 yillik ($99) yoki Umrbod ($299) tarifga o‘ting.</div>
+            <div>⏳ Diqqat! Bepul sinov tugashiga <b>${leftTxt}</b> (${expDate} gacha). Oylik ($20) yoki Yillik ($200) tarifga o‘ting.</div>
             <div class="flex items-center gap-2">
-              <button type="button" onclick="openTariffOfferModal()" class="px-3 py-1 rounded-lg bg-[#5b54e6] hover:bg-[#4942d4] text-white font-bold text-[11px]">💎 Tariflarni ko‘rish ($99 / $299)</button>
+              <button type="button" onclick="openTariffOfferModal()" class="px-3 py-1 rounded-lg bg-[#5b54e6] hover:bg-[#4942d4] text-white font-bold text-[11px]">💎 Tariflarni ko‘rish ($20 / $200)</button>
             </div>`;
           if (!isCeoCreator() && !sessionStorage.getItem('rh_tariff_offer_shown')) {
             sessionStorage.setItem('rh_tariff_offer_shown', '1');
@@ -5410,42 +5648,34 @@
           banner.classList.add('bg-indigo-50', 'text-indigo-900', 'border-indigo-200');
           banner.innerHTML = `
             <div>⏳ ${hotel.plan || '14 kunlik bepul sinov'}: <b>${left} kun qoldi</b> (${expDate} gacha). Barcha funksiyalar to‘liq ochiq.</div>
-            <button type="button" onclick="openTariffOfferModal()" class="px-3 py-1 rounded-lg bg-[#5b54e6] hover:bg-[#4942d4] text-white font-bold text-[11px]">💎 Tariflar ($99 / $299)</button>`;
+            <button type="button" onclick="openTariffOfferModal()" class="px-3 py-1 rounded-lg bg-[#5b54e6] hover:bg-[#4942d4] text-white font-bold text-[11px]">💎 Tariflar ($20 / $200)</button>`;
         }
       } else {
         banner.classList.add('hidden');
       }
     }
 
-    async function upgradeHotelToLifetime(hotelId) {
+    async function upgradeHotelToPlan(hotelId, kind) {
       if (!isMasterAdmin()) return;
       const h = saasRegistry.hotels && saasRegistry.hotels[hotelId];
       if (!h) return;
-      if (!(await rhConfirm(`"${h.name}" mehmonxonasini Umrbod litsenziyaga ($299) o‘tkazmoqchimisiz?`, { title: "Umrbod litsenziya", okText: "💎 O‘tkazish" }))) return;
-      h.plan = 'Umrbod litsenziya ($299)';
-      h.trialExpiresAt = '';
-      h.trialDays = 0;
+      const yearly = kind === 'yearly';
+      const days = yearly ? 365 : 30, label = yearly ? '1 yillik obuna ($200)' : 'Oylik obuna ($20)';
+      if (!(await rhConfirm(`"${h.name}" mehmonxonasini ${yearly ? '1 yillik obunaga ($200 / 365 kun)' : 'oylik obunaga ($20 / 30 kun)'} o‘tkazmoqchimisiz? Agar obunasi hali tugamagan bo‘lsa, muddat shundan davom etadi.`, { title: yearly ? '1 yillik obuna' : 'Oylik obuna', okText: yearly ? '📅 O‘tkazish' : '📆 O‘tkazish' }))) return;
+      const todayIso = toIsoDate(new Date());
+      const cur = (String(h.plan || '').toLowerCase().match(/oylik|yillik/) && h.trialExpiresAt) ? toIsoDate(h.trialExpiresAt) : '';
+      const base = (cur && cur > todayIso) ? cur : todayIso;
+      h.plan = label;
+      h.trialDays = days;
+      h.trialExpiresAt = addDays(base, days);
       h.active = true;
       await saveSaasRegistry();
       renderSaasHotels();
       updateHotelSwitcherUI();
-      showToast(`✅ "${h.name}" muvaffaqiyatli Umrbod litsenziyaga ($299) o‘tkazildi!`, 'success');
+      showToast(`✅ "${h.name}" ${label} ga o‘tkazildi (${h.trialExpiresAt} gacha)!`, 'success');
     }
-
-    async function upgradeHotelToYearly(hotelId) {
-      if (!isMasterAdmin()) return;
-      const h = saasRegistry.hotels && saasRegistry.hotels[hotelId];
-      if (!h) return;
-      if (!(await rhConfirm(`"${h.name}" mehmonxonasini 1 yillik obunaga ($99 / 365 kun) o‘tkazmoqchimisiz?`, { title: "1 yillik obuna", okText: "📅 O‘tkazish" }))) return;
-      h.plan = '1 yillik obuna ($99)';
-      h.trialDays = 365;
-      h.trialExpiresAt = addDays(toIsoDate(new Date()), 365);
-      h.active = true;
-      await saveSaasRegistry();
-      renderSaasHotels();
-      updateHotelSwitcherUI();
-      showToast(`✅ "${h.name}" 1 yillik obunaga (${h.trialExpiresAt} gacha) o‘tkazildi!`, 'success');
-    }
+    function upgradeHotelToMonthly(hotelId) { return upgradeHotelToPlan(hotelId, 'monthly'); }
+    function upgradeHotelToYearly(hotelId) { return upgradeHotelToPlan(hotelId, 'yearly'); }
 
     async function extendHotelTrial(hotelId, extraDays = 7) {
       if (!isMasterAdmin()) return;
@@ -5815,8 +6045,8 @@
 
       const lp = plan.toLowerCase();
       const isDemoPlan = lp.includes('sinov') || lp.includes('tekin') || lp.includes('demo');
-      const isYearlyPlan = lp.includes('yillik');
-      const trialDays = isDemoPlan ? Math.max(1, Number(document.getElementById('newHotelTrialDays').value) || 7) : (isYearlyPlan ? 365 : 0);
+      const isYearlyPlan = lp.includes('yillik'), isMonthlyPlan = lp.includes('oylik');
+      const trialDays = isDemoPlan ? Math.max(1, Number(document.getElementById('newHotelTrialDays').value) || 7) : (isYearlyPlan ? 365 : (isMonthlyPlan ? 30 : 0));
       const trialExpiresAt = trialDays > 0 ? addDays(toIsoDate(new Date()), trialDays) : '';
       await firebaseAuthSignUp(ownerEmail, ownerPin, false);
       const ownerPinHash = await hashPin(ownerPin);
@@ -6084,7 +6314,7 @@ Davom etasizmi?`, {
     // Mijozlar bo'limi: KPI kartalar
     function paintSaasKpis(allHotels) {
       // Compute SaaS Analytics KPIs
-      let activeCount = 0, blockedCount = 0, yearlyCount = 0, lifetimeCount = 0, demoActiveCount = 0, demoExpiredCount = 0, expiringSoonCount = 0;
+      let activeCount = 0, blockedCount = 0, yearlyCount = 0, monthlyCount = 0, lifetimeCount = 0, demoActiveCount = 0, demoExpiredCount = 0, expiringSoonCount = 0;
       allHotels.forEach(h => {
         if (h.active === false) blockedCount++; else activeCount++;
         const lp = String(h.plan || '').toLowerCase();
@@ -6094,6 +6324,8 @@ Davom etasizmi?`, {
           if (h.id !== DEFAULT_HOTEL_ID) lifetimeCount++;
         } else if (lp.includes('yillik')) {
           yearlyCount++;
+        } else if (lp.includes('oylik')) {
+          monthlyCount++;
         } else if (isTrial) {
           if (daysLeft !== null && daysLeft < 0) demoExpiredCount++;
           else {
@@ -6102,8 +6334,8 @@ Davom etasizmi?`, {
           }
         }
       });
-      const paidTotal = yearlyCount + lifetimeCount;
-      const estRevenue = (yearlyCount * 99) + (lifetimeCount * 299);
+      const paidTotal = yearlyCount + monthlyCount + lifetimeCount;
+      const estRevenue = (yearlyCount * 200) + (monthlyCount * 20) + (lifetimeCount * 299);
       const convBase = paidTotal + demoActiveCount + demoExpiredCount;
       const convPct = convBase > 0 ? Math.round((paidTotal / convBase) * 100) : 0;
 
@@ -6111,7 +6343,7 @@ Davom etasizmi?`, {
       setTxt('saasKpiTotal', `${allHotels.length} ta`);
       setTxt('saasKpiActiveSub', `Faol: ${activeCount} • Bloklangan: ${blockedCount}`);
       setTxt('saasKpiRevenue', `$${estRevenue.toLocaleString('en-US')}`);
-      setTxt('saasKpiPaidSub', `Yillik ($99): ${yearlyCount} • Umrbod ($299): ${lifetimeCount}`);
+      setTxt('saasKpiPaidSub', `Oylik ($20): ${monthlyCount} • Yillik ($200): ${yearlyCount}${lifetimeCount ? ' • Eski umrbod: ' + lifetimeCount : ''}`);
       setTxt('saasKpiConversion', `${convPct}%`);
       setTxt('saasKpiDemoSub', `Faol demo: ${demoActiveCount} • Tugagan: ${demoExpiredCount}`);
       setTxt('saasKpiExpiring', `${expiringSoonCount} ta`);
@@ -6138,7 +6370,7 @@ Davom etasizmi?`, {
             ? `<div class="text-[10px] font-bold text-rose-600 mt-0.5">Tugagan: ${expDate}</div>`
             : `<div class="text-[10px] font-bold ${daysLeft <= 2 ? 'text-amber-600' : 'text-[#5b54e6]'} mt-0.5">${daysLeft === 0 ? 'Bugun tugaydi' : daysLeft + ' kun qoldi'} (${expDate} gacha)</div>`;
           const selfTag = h.selfRegistered ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-sky-100 text-sky-700 font-extrabold text-[9.5px]">Self</span>` : '';
-          planHtml = `<div class="font-semibold text-amber-700">⏳ Demo ${selfTag}</div>${subBadge}`;
+          planHtml = /oylik|yillik/i.test(h.plan || '') ? `<div class="font-semibold text-emerald-700">📅 ${h.plan}</div>${subBadge}` : `<div class="font-semibold text-amber-700">⏳ Demo ${selfTag}</div>${subBadge}`;
         }
 
         const cleanPhone = String(h.ownerPhone || '').replace(/[^\d+]/g, '');
@@ -6186,7 +6418,7 @@ Davom etasizmi?`, {
           </td>
           <td class="p-3 text-right space-x-1 whitespace-nowrap">
             <button onclick="switchActiveHotel('${h.id}'); switchTab('matrix');" class="px-2.5 py-1 rounded bg-[#5b54e6] text-white font-bold hover:bg-[#4942d4] text-[10.5px]">Kirish →</button>
-            ${(!isMain && isTrial) ? `<button onclick="upgradeHotelToYearly('${h.id}')" class="px-2 py-1 rounded bg-sky-600 hover:bg-sky-700 text-white font-bold text-[10.5px]">$99</button><button onclick="upgradeHotelToLifetime('${h.id}')" class="px-2 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10.5px]">$299</button><button onclick="extendHotelTrial('${h.id}', 7)" class="px-2 py-1 rounded bg-indigo-50 text-[#5b54e6] border border-[#5b54e6]/30 font-bold text-[10.5px]">+7k</button>` : ''}
+            ${(!isMain && isTrial) ? `<button onclick="upgradeHotelToMonthly('${h.id}')" class="px-2 py-1 rounded bg-sky-600 hover:bg-sky-700 text-white font-bold text-[10.5px]">$20</button><button onclick="upgradeHotelToYearly('${h.id}')" class="px-2 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10.5px]">$200</button><button onclick="extendHotelTrial('${h.id}', 7)" class="px-2 py-1 rounded bg-indigo-50 text-[#5b54e6] border border-[#5b54e6]/30 font-bold text-[10.5px]">+7k</button>` : ''}
             <button onclick="toggleTenantHotelActive('${h.id}')" class="px-2 py-1 rounded ${h.active !== false ? 'bg-amber-50 hover:bg-amber-100 text-amber-700 border-amber-200' : 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600'} border font-bold text-[10.5px]">${h.active !== false ? '🔒 Bloklash' : '🔓 Ochish'}</button>${isMain ? '' : `<button onclick="deleteTenantHotelPermanently('${h.id}')" title="Bazani butunlay o‘chirish" class="px-2 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold text-[10.5px]">🗑</button>`}
           </td>
         </tr>`;
@@ -6262,6 +6494,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       document.getElementById('dailyReportDate').value = activeTargetInit.date;
       syncDailyFormDefaultDates(activeTargetInit.date, true);
       setFinanceCurrentMonth(); populateRoomSelect(); refreshAllViews(true);
+      try { tdLand(); } catch (e) {}
       if (!bookings.length) renderMatrixSkeleton(7);
       syncFromCloud(false);
       fetchIncomingOnlineRequests(false);
@@ -7257,7 +7490,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       });
       const activeBtn = document.getElementById('nav-' + tabName);
       activeBtn.classList.add('bg-[#5b54e6]', 'text-white'); activeBtn.classList.remove('text-indigo-100/85', 'text-amber-300');
-      const titles = { matrix: 'Bronlar kalendari', daily: 'Kunlik hisobot', bookings: 'Bronlar va Mehmonlar', finance: 'Moliya va Kassa', rates: 'Xonalar va Narxlar', online: 'Onlayn bron (Mini Booking Engine)', support: 'Qo‘llab-quvvatlash (QR-murojaatlar)', users: 'Xodimlar ruxsati', payroll: 'Xodimlar va Oylik', saas: 'Master-Admin • Mijozlar' };
+      const titles = { today: 'Bugun', matrix: 'Bronlar kalendari', daily: 'Kunlik hisobot', bookings: 'Bronlar va Mehmonlar', finance: 'Moliya va Kassa', rates: 'Xonalar va Narxlar', online: 'Onlayn bron (Mini Booking Engine)', support: 'Qo‘llab-quvvatlash (QR-murojaatlar)', users: 'Xodimlar ruxsati', payroll: 'Xodimlar va Oylik', saas: 'Master-Admin • Mijozlar' };
       document.getElementById('pageTitle').textContent = titles[tabName];
       document.querySelectorAll('[data-mob-nav]').forEach(btn => {
         const isAct = btn.getAttribute('data-mob-nav') === tabName;
@@ -7622,7 +7855,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
         const floorColor = floorAccents[flIdx % floorAccents.length];
         const floorRooms = rooms.filter(r => (r.floor || '1-qavat') === fl);
         tbodyHtml += `<tr class="bg-[#f2f4ff]"><td class="sticky-col-room bg-[#f2f4ff] font-bold text-xs text-[#131b3a] px-3 py-2 border-b border-slate-300 truncate" style="border-left:4px solid ${floorColor};">▼ ${fl} <span class="hidden sm:inline">(${floorRooms.length} ta)</span></td><td class="sticky-col-clean bg-[#f2f4ff] border-b border-slate-300"></td>`;
-        dates.forEach(dt => { const freeCount = floorRooms.filter(r => !isRoomOccupiedOnDate(r.id, dt.iso, bookings)).length; tbodyHtml += `<td class="text-center text-[10px] font-bold text-slate-600 border-r border-b border-slate-300 py-1.5" style="width:${scale}px; min-width:${scale}px; max-width:${scale}px;">${freeCount} bo‘sh</td>`; });
+        dates.forEach(dt => { const freeCount = floorRooms.filter(r => !isRoomOccupiedOnDate(r.id, dt.iso, occupancyListFor(dt.iso))).length; tbodyHtml += `<td class="text-center text-[10px] font-bold text-slate-600 border-r border-b border-slate-300 py-1.5" style="width:${scale}px; min-width:${scale}px; max-width:${scale}px;">${freeCount} bo‘sh</td>`; });
         tbodyHtml += `</tr>`;
 
         floorRooms.forEach(room => {
@@ -7697,7 +7930,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
 
       let tfootHtml = `<tr><td colspan="2" class="sticky-col-room sticky-footer-bottom font-bold text-xs text-[#131b3a] px-3 py-2 border-r-2 border-slate-400">Band xonalar (Jami: ${rooms.length})</td>`;
       dates.forEach(dt => {
-        const occ = rooms.filter(r => isRoomOccupiedOnDate(r.id, dt.iso, bookings)).length, pct = rooms.length ? Math.round((occ / rooms.length) * 100) : 0;
+        const occ = rooms.filter(r => isRoomOccupiedOnDate(r.id, dt.iso, occupancyListFor(dt.iso))).length, pct = rooms.length ? Math.round((occ / rooms.length) * 100) : 0;
         const bg = dt.isToday ? 'bg-[#5b54e6]/15 text-[#5b54e6]' : 'bg-[#f8f9ff] text-[#131b3a]';
         tfootHtml += `<td class="sticky-footer-bottom ${bg} text-center border-r border-slate-300 py-1.5" style="width:${scale}px; min-width:${scale}px; max-width:${scale}px;"><div class="text-[11px] font-extrabold">${occ} ta</div><div class="text-[10px] text-slate-500">${pct}%</div></td>`;
       });
@@ -7850,6 +8083,16 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
     function jumpDailyToday() { const target = getActiveShiftTargetForNow(); activeDailyShift = target.shift; document.getElementById('dailyReportDate').value = target.date; syncDailyFormDefaultDates(target.date, true); renderDailyReport(); }
     function selectDailyDate(iso) { document.getElementById('dailyReportDate').value = iso; syncDailyFormDefaultDates(iso, true); renderDailyReport(); }
 
+    // Statistika uchun ro'yxat: o'tgan kunlar hisobida chiqib ketgan (Chiqdi) mehmonlar ham o'sha kunlarda yashagan hisoblanadi.
+    // Bugun va kelajak kunlar uchun oddiy ro'yxat (erta chiqib ketgan xona bo'sh bo'ladi).
+    let _histCache = { t: 0, src: null, n: -1, v: null };
+    function occupancyListFor(dateIso) {
+      if (dateIso >= toIsoDate(new Date())) return bookings;
+      const now = Date.now();
+      if (_histCache.src === bookings && _histCache.n === bookings.length && now - _histCache.t < 400) return _histCache.v;
+      _histCache = { t: now, src: bookings, n: bookings.length, v: bookings.map(b => (b && b.status === 'Chiqdi') ? Object.assign({}, b, { status: 'Band' }) : b) };
+      return _histCache.v;
+    }
     function isRoomOccupiedOnDate(roomId, dateIso, list) {
       // Mehmonxona hisob-kitob kuni: tanlangan sana 12:00 dan keyingi kun 12:00 gacha.
       // Ya'ni 23.11.2026 soat 12:00 gacha kirgan mehmonlar 22.11.2026 hisobiga kiradi;
@@ -11024,7 +11267,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
     let showcaseActiveTab = 0;
     let showcaseIsPaused = false;
     let showcaseCycleTimeout = null;
-    const SHOWCASE_TAB_COUNT = 5;
+    const SHOWCASE_TAB_COUNT = 6;
 
     const SHOWCASE_COPY = {
       uz: {
@@ -14056,10 +14299,612 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       ['ru', 'en'].forEach(L => I18N_PATTERNS[L].unshift(...PP2[L]));
     }
     const TR = [["Xodimlar vazifasi va oylik", "Задачи и зарплата сотрудников", "Staff tasks & payroll"], ["Vazifa va Oylik", "Задачи и Зарплата", "Tasks & Payroll"], ["Vazifalar va Oylik", "Задачи и Зарплата", "Tasks & Payroll"], ["Vazifalar, davomat va oylik hisob — bitta joyda", "Задачи, посещаемость и расчёт зарплаты — в одном месте", "Tasks, attendance and payroll — in one place"], ["+ Vazifa", "+ Задача", "+ Task"], ["+ Xodim", "+ Сотрудник", "+ Staff"], ["Vazifalar", "Задачи", "Tasks"], ["Davomat", "Посещаемость", "Attendance"], ["Oylik hisob", "Расчёт зарплаты", "Payroll"], ["Xodimlar", "Сотрудники", "Staff"], ["Saqlandi", "Сохранено", "Saved"], ["Saqlanmoqda...", "Сохранение...", "Saving..."], ["Xatolik", "Ошибка", "Error"], ["Ruxsat yo‘q", "Нет доступа", "No access"], ["Offlayn (lokal)", "Офлайн (локально)", "Offline (local)"], ["Vazifa qidirish...", "Поиск задачи...", "Search tasks..."], ["Barcha xodimlar", "Все сотрудники", "All staff"], ["+ Yangi vazifa", "+ Новая задача", "+ New task"], ["Kutilmoqda", "Ожидает", "To do"], ["Jarayonda", "В процессе", "In progress"], ["Bajarildi", "Выполнено", "Done"], ["Bu yerda hozircha vazifa yo‘q", "Здесь пока нет задач", "No tasks here yet"], ["Yuqori", "Высокий", "High"], ["O‘rta", "Средний", "Medium"], ["Past", "Низкий", "Low"], ["Muddati o‘tgan", "Просрочено", "Overdue"], ["Bugun", "Сегодня", "Today"], ["Biriktirilmagan", "Не назначено", "Unassigned"], ["Orqaga", "Назад", "Back"], ["Oldinga", "Вперёд", "Forward"], ["Tahrirlash", "Редактировать", "Edit"], ["O‘chirish", "Удалить", "Delete"], ["Xodimlar samaradorligi", "Эффективность сотрудников", "Staff performance"], ["Vazifalar bajarilishi", "Выполнение задач", "Task completion"], ["Hozircha vazifa yo‘q", "Задач пока нет", "No tasks yet"], ["Faol xodimlar", "Активные сотрудники", "Active staff"], ["Ochiq vazifalar", "Открытые задачи", "Open tasks"], ["Oylik fondi", "Фонд зарплаты", "Payroll fund"], ["To‘langan", "Выплачено", "Paid"], ["Qolgan to‘lov", "Остаток к выплате", "Remaining to pay"], ["✓ Bugun hammasi ishda", "✓ Сегодня все на работе", "✓ Everyone present today"], ["Ish", "Раб.", "Work"], ["Kelmadi", "Не пришёл", "Absent"], ["Yarim kun", "Полдня", "Half day"], ["Ishda", "На работе", "Present"], ["Dam olish", "Выходной", "Day off"], ["Kasal", "Больничный", "Sick"], ["Belgilanmagan", "Не отмечено", "Not marked"], ["Oy bo‘yicha ishda deb belgilash", "Отметить весь месяц как рабочий", "Mark the whole month as present"], ["Katakchani bosing — holat almashadi. Oylik xodim uchun belgilanmagan kunlar ishlangan hisoblanadi, kunbay va smenabay xodim uchun esa faqat belgilangan kunlar hisoblanadi.", "Нажимайте на клетку — статус меняется. Для месячных сотрудников неотмеченные дни считаются отработанными, для посуточных и посменных учитываются только отмеченные дни.", "Click a cell to change the status. For monthly staff, unmarked days count as worked; for daily and per-shift staff only marked days are counted."], ["Xodimlar bo‘yicha taqsimot", "Распределение по сотрудникам", "Distribution by staff"], ["So‘nggi 6 oy oylik fondi", "Фонд зарплаты за 6 месяцев", "Payroll fund, last 6 months"], ["Ma‘lumot hali yo‘q", "Данных пока нет", "No data yet"], ["Stavka", "Ставка", "Rate"], ["Kun", "День", "Day"], ["Smena", "Смена", "Shift"], ["Asosiy", "Основная", "Base"], ["Bonus", "Бонус", "Bonus"], ["Jarima", "Штраф", "Fine"], ["Avans", "Аванс", "Advance"], ["Qo‘lga tegadigan", "К выплате", "Net pay"], ["✔ To‘langan", "✔ Выплачено", "✔ Paid"], ["Oylik", "Месячная", "Monthly"], ["Kunbay", "Посуточная", "Daily"], ["Smenabay", "Посменная", "Per shift"], ["↩ To‘lovni bekor qilish", "↩ Отменить выплату", "↩ Undo payment"], ["💸 To‘lash", "💸 Выплатить", "💸 Pay"], ["± Bonus / Jarima / Avans", "± Бонус / Штраф / Аванс", "± Bonus / Fine / Advance"], ["🧾 Varaqa", "🧾 Расчётный лист", "🧾 Payslip"], ["▾ Tafsilot", "▾ Подробнее", "▾ Details"], ["▴ Yopish", "▴ Свернуть", "▴ Collapse"], ["Oylik stavka", "Месячная ставка", "Monthly rate"], ["Oydagi kunlar", "Дней в месяце", "Days in month"], ["Hisobga olingan kunlar", "Учтённые дни", "Counted days"], ["Kelmadi (kun)", "Не пришёл (дней)", "Absent (days)"], ["Ishlangan hisob", "Отработано (расчёт)", "Worked (calculated)"], ["Bir kun uchun", "За один день", "Per day"], ["Bir smena uchun", "За одну смену", "Per shift"], ["To‘liq ishlangan", "Полностью отработано", "Fully worked"], ["Hisoblangan birlik", "Расчётных единиц", "Counted units"], ["Asosiy hisob", "Основной расчёт", "Base pay"], ["+ Bonus", "+ Бонус", "+ Bonus"], ["− Jarima", "− Штраф", "− Fine"], ["− Avans", "− Аванс", "− Advance"], ["Jami", "Итого", "Total"], ["Qo‘shimchalar", "Дополнительно", "Adjustments"], ["Jami oylik fondi", "Общий фонд зарплаты", "Total payroll fund"], ["Qolgan", "Остаток", "Remaining"], ["Hammasini to‘lash", "Выплатить всем", "Pay all"], ["💸 Hammasini to‘lash", "💸 Выплатить всем", "💸 Pay all"], ["✔ Hammasi to‘langan", "✔ Всё выплачено", "✔ All paid"], ["To‘langandan keyin o‘zgargan", "Изменено после выплаты", "Changed after payment"], ["Hali xodim qo‘shilmagan", "Сотрудники ещё не добавлены", "No staff added yet"], ["Avval xodimlarni qo‘shing — keyin ularga vazifa berish, davomat belgilash va oylik hisoblash mumkin bo‘ladi.", "Сначала добавьте сотрудников — потом можно давать задачи, отмечать посещаемость и считать зарплату.", "Add your staff first — then you can assign tasks, mark attendance and calculate payroll."], ["+ Xodim qo‘shish", "+ Добавить сотрудника", "+ Add staff"], ["Tizim foydalanuvchilaridan olish", "Взять из пользователей системы", "Import from system users"], ["Ishdan ketgan", "Уволен", "Left"], ["Faol", "Активен", "Active"], ["Turi", "Тип", "Type"], ["Telefon", "Телефон", "Phone"], ["Ishga kirgan", "Принят", "Hired"], ["Yangi vazifa", "Новая задача", "New task"], ["Vazifani tahrirlash", "Редактировать задачу", "Edit task"], ["Vazifa nomi *", "Название задачи *", "Task name *"], ["Izoh", "Комментарий", "Note"], ["Kimga biriktiriladi", "Кому назначить", "Assign to"], ["Muhimligi", "Приоритет", "Priority"], ["Muddati", "Срок", "Due date"], ["Holati", "Статус", "Status"], ["— Biriktirilmagan —", "— Не назначено —", "— Unassigned —"], ["Saqlash", "Сохранить", "Save"], ["Bekor qilish", "Отмена", "Cancel"], ["Xodim", "Сотрудник", "Staff"], ["Yangi xodim", "Новый сотрудник", "New staff member"], ["Xodimni tahrirlash", "Редактировать сотрудника", "Edit staff member"], ["Ismi (F.I.SH) *", "Имя (ФИО) *", "Name (full) *"], ["Lavozimi", "Должность", "Position"], ["Maosh turi", "Тип оплаты", "Pay type"], ["Oylik (oyiga)", "Месячная (за месяц)", "Monthly (per month)"], ["Kunbay (kuniga)", "Посуточная (за день)", "Daily (per day)"], ["Smenabay (smena uchun)", "Посменная (за смену)", "Per shift"], ["Stavka (so‘m) *", "Ставка (сум) *", "Rate (UZS) *"], ["Ishga kirgan sana", "Дата приёма", "Hire date"], ["Ishdan ketgan sana", "Дата увольнения", "Leave date"], ["Bonus / Jarima / Avans", "Бонус / Штраф / Аванс", "Bonus / Fine / Advance"], ["Bonus (+)", "Бонус (+)", "Bonus (+)"], ["Jarima (−)", "Штраф (−)", "Fine (−)"], ["Avans (−)", "Аванс (−)", "Advance (−)"], ["Summa (so‘m) *", "Сумма (сум) *", "Amount (UZS) *"], ["Sana", "Дата", "Date"], ["Qo‘shish", "Добавить", "Add"], ["Summani kiriting", "Введите сумму", "Enter an amount"], ["Avval xodim qo‘shing", "Сначала добавьте сотрудника", "Add a staff member first"], ["Qo‘shiladigan yangi foydalanuvchi yo‘q", "Нет новых пользователей для добавления", "No new users to add"], ["Bugungi sana tanlangan oyda emas", "Сегодняшняя дата не в выбранном месяце", "Today is not in the selected month"], ["Vazifa o‘chirilsinmi?", "Удалить задачу?", "Delete this task?"], ["🎉 Vazifa bajarildi!", "🎉 Задача выполнена!", "🎉 Task completed!"], ["🔄 Yangilanmoqda...", "🔄 Обновление...", "🔄 Refreshing..."], ["⚠️ Firebase Rules da payroll ruxsatini tekshiring", "⚠️ Проверьте права payroll в Firebase Rules", "⚠️ Check payroll permissions in Firebase Rules"], ["Oynani ochishga ruxsat bering", "Разрешите открытие окон", "Allow pop-ups"], ["Oylik varaqasi", "Расчётный лист", "Payslip"], ["Rahbar imzosi", "Подпись руководителя", "Manager signature"], ["Xodim imzosi", "Подпись сотрудника", "Employee signature"], ["Hammasi allaqachon belgilangan", "Все уже отмечены", "Everyone is already marked"], ["Ya", "Вс", "Su"], ["Du", "Пн", "Mo"], ["Se", "Вт", "Tu"], ["Ch", "Ср", "We"], ["Pa", "Чт", "Th"], ["Ju", "Пт", "Fr"], ["Sh", "Сб", "Sa"]];
-    TR.push(...([["Xodimlar va Oylik", "Сотрудники и зарплата", "Staff & Payroll"], ["Xodimlar va oylik", "Сотрудники и зарплата", "Staff & Payroll"], ["Smena, vazifa, KPI bonus va oylik — bitta joyda", "Смены, задачи, KPI-бонусы и зарплата — в одном месте", "Shifts, tasks, KPI bonuses and payroll — in one place"], ["Ovozli bildirishnoma", "Звуковое уведомление", "Sound notification"], ["Excel vedomost yuklab olish", "Скачать Excel-ведомость", "Download Excel payroll sheet"], ["Hozir smenada", "Сейчас на смене", "On shift now"], ["Qolgan to‘lov balansi", "Баланс к выплате", "Remaining balance"], ["Hozircha hech kim smenada emas — xodim kartochkasidagi tugma orqali smenani boshlang", "Пока никого нет на смене — начните смену кнопкой на карточке сотрудника", "Nobody is on shift yet — start a shift with the button on the staff card"], ["Avans va oylik shu smena chiqimiga yoziladi", "Аванс и зарплата записываются в расходы этой смены", "Advances and salaries are posted to this shift's expenses"], ["💵 Kassa", "💵 Касса", "💵 Cash"], ["Smenada", "На смене", "On shift"], ["Smenani boshlash", "Начать смену", "Start shift"], ["Vazifa biriktirilmagan", "Задачи не назначены", "No tasks assigned"], ["Qoldiq", "Остаток", "Balance due"], ["Bu oyda hisoblanmaydi", "В этом месяце не начисляется", "Not counted this month"], ["💸 Avans", "💸 Аванс", "💸 Advance"], ["Avans va oylik Kassaga chiqim bo‘lib yozilsin", "Записывать аванс и зарплату в расходы Кассы", "Post advances and salaries as Cash expenses"], ["📊 Excel vedomost (.xlsx)", "📊 Excel-ведомость (.xlsx)", "📊 Excel payroll sheet (.xlsx)"], ["Oddiy", "Обычная", "Normal"], ["Shoshilinch", "Срочная", "Urgent"], ["VIP Nazorat", "VIP-контроль", "VIP control"], ["Nazorat darajasi", "Уровень контроля", "Control level"], ["Mukofot summasi (so‘m)", "Сумма награды (сум)", "Reward amount (UZS)"], ["Vazifa bajarilganda summa xodim oyligiga bonus bo‘lib avtomatik qo‘shiladi", "При выполнении задачи сумма автоматически добавляется к зарплате сотрудника как бонус", "When the task is done, the amount is added to the staff member's pay as a bonus automatically"], ["Mukofot", "Награда", "Reward"], ["Kassa chiqimiga yozish (faqat avans uchun)", "Записать в расходы Кассы (только для аванса)", "Post to Cash expenses (advance only)"], ["💵 Kassa chiqimiga yozildi", "💵 Записано в расходы Кассы", "💵 Posted to Cash expenses"], ["⚠️ Kassa smenasi yopilgan — chiqim yozilmadi", "⚠️ Смена кассы закрыта — расход не записан", "⚠️ Cash shift is closed — expense not posted"], ["⚠️ Kassa chiqimi yopiq smenada — Kassa bo‘limidan o‘zingiz o‘chiring", "⚠️ Расход в закрытой смене — удалите его вручную в разделе Касса", "⚠️ The expense is in a closed shift — delete it manually in the Cash section"], ["↩ Kassa chiqimi o‘chirildi", "↩ Расход Кассы удалён", "↩ Cash expense removed"], ["📊 Vedomost yuklab olindi", "📊 Ведомость скачана", "📊 Payroll sheet downloaded"], ["Vedomostga xodim yo‘q", "Нет сотрудников для ведомости", "No staff for the payroll sheet"], ["Oylik fiks + Bonus", "Оклад + бонус", "Fixed salary + bonus"], ["Smenabay (stavka × smena soni)", "Посменная (ставка × число смен)", "Per shift (rate × shifts)"], ["F.I.SH", "ФИО", "Full name"], ["Lavozim", "Должность", "Position"], ["Hisoblangan kun/smena", "Отработано (дни/смены)", "Counted days/shifts"], ["Asosiy maosh", "Основная зарплата", "Base pay"], ["KPI bonus", "KPI-бонус", "KPI bonus"], ["Boshqa bonus", "Прочие бонусы", "Other bonuses"], ["To‘lov holati", "Статус выплаты", "Payment status"], ["Oylik vedomost", "Зарплатная ведомость", "Payroll sheet"], ["Tarix", "История", "History"], ["Hozircha o‘zgarishlar yo‘q. Xodim, bonus, jarima, avans yoki to‘lov o‘zgarsa, shu yerda ko‘rinadi.", "Изменений пока нет. Здесь появятся правки сотрудников, бонусов, штрафов, авансов и выплат.", "No changes yet. Edits to staff, bonuses, fines, advances and payments will appear here."], ["📡 Internet yo‘q. Ma’lumotlar telefonda saqlanadi, ulanganda yuboriladi.", "📡 Нет интернета. Данные сохранены на телефоне и отправятся при подключении.", "📡 No internet. Data is kept on your phone and will be sent when you reconnect."], ["⚠️ Kutilmagan xato yuz berdi. Sahifani yangilab ko‘ring; muammo takrorlansa, adminga ayting.", "⚠️ Произошла непредвиденная ошибка. Обновите страницу; если повторится, сообщите администратору.", "⚠️ An unexpected error occurred. Refresh the page; if it repeats, tell your admin."], ["✨ Ko‘rinish", "✨ Внешний вид", "✨ Appearance"], ["Yangi dizayn", "Новый дизайн", "New design"], ["Barcha bo‘limlar yagona uslubda", "Все разделы в едином стиле", "All sections in one style"], ["Shisha effekti", "Стеклянный эффект", "Glass effect"], ["Ko‘rinish: dizayn va shisha effekti", "Внешний вид: дизайн и стеклянный эффект", "Appearance: design and glass effect"], ["✨ Shisha uslub (Liquid Glass)", "✨ Стеклянный стиль (Liquid Glass)", "✨ Glass style (Liquid Glass)"], ["Shisha uslub (Liquid Glass)", "Стеклянный стиль (Liquid Glass)", "Glass style (Liquid Glass)"], ["Yoqilgan", "Включено", "Enabled"], ["Shaffoflik", "Прозрачность", "Transparency"], ["Matn o‘qishga qiyin bo‘lsa, shaffoflikni pasaytiring yoki o‘chirib qo‘ying.", "Если текст читается плохо, уменьшите прозрачность или выключите стиль.", "If text is hard to read, lower the transparency or turn the style off."]]));
+    TR.push(...([["Xodimlar va Oylik", "Сотрудники и зарплата", "Staff & Payroll"], ["Xodimlar va oylik", "Сотрудники и зарплата", "Staff & Payroll"], ["Smena, vazifa, KPI bonus va oylik — bitta joyda", "Смены, задачи, KPI-бонусы и зарплата — в одном месте", "Shifts, tasks, KPI bonuses and payroll — in one place"], ["Ovozli bildirishnoma", "Звуковое уведомление", "Sound notification"], ["Excel vedomost yuklab olish", "Скачать Excel-ведомость", "Download Excel payroll sheet"], ["Hozir smenada", "Сейчас на смене", "On shift now"], ["Qolgan to‘lov balansi", "Баланс к выплате", "Remaining balance"], ["Hozircha hech kim smenada emas — xodim kartochkasidagi tugma orqali smenani boshlang", "Пока никого нет на смене — начните смену кнопкой на карточке сотрудника", "Nobody is on shift yet — start a shift with the button on the staff card"], ["Avans va oylik shu smena chiqimiga yoziladi", "Аванс и зарплата записываются в расходы этой смены", "Advances and salaries are posted to this shift's expenses"], ["💵 Kassa", "💵 Касса", "💵 Cash"], ["Smenada", "На смене", "On shift"], ["Smenani boshlash", "Начать смену", "Start shift"], ["Vazifa biriktirilmagan", "Задачи не назначены", "No tasks assigned"], ["Qoldiq", "Остаток", "Balance due"], ["Bu oyda hisoblanmaydi", "В этом месяце не начисляется", "Not counted this month"], ["💸 Avans", "💸 Аванс", "💸 Advance"], ["Avans va oylik Kassaga chiqim bo‘lib yozilsin", "Записывать аванс и зарплату в расходы Кассы", "Post advances and salaries as Cash expenses"], ["📊 Excel vedomost (.xlsx)", "📊 Excel-ведомость (.xlsx)", "📊 Excel payroll sheet (.xlsx)"], ["Oddiy", "Обычная", "Normal"], ["Shoshilinch", "Срочная", "Urgent"], ["VIP Nazorat", "VIP-контроль", "VIP control"], ["Nazorat darajasi", "Уровень контроля", "Control level"], ["Mukofot summasi (so‘m)", "Сумма награды (сум)", "Reward amount (UZS)"], ["Vazifa bajarilganda summa xodim oyligiga bonus bo‘lib avtomatik qo‘shiladi", "При выполнении задачи сумма автоматически добавляется к зарплате сотрудника как бонус", "When the task is done, the amount is added to the staff member's pay as a bonus automatically"], ["Mukofot", "Награда", "Reward"], ["Kassa chiqimiga yozish (faqat avans uchun)", "Записать в расходы Кассы (только для аванса)", "Post to Cash expenses (advance only)"], ["💵 Kassa chiqimiga yozildi", "💵 Записано в расходы Кассы", "💵 Posted to Cash expenses"], ["⚠️ Kassa smenasi yopilgan — chiqim yozilmadi", "⚠️ Смена кассы закрыта — расход не записан", "⚠️ Cash shift is closed — expense not posted"], ["⚠️ Kassa chiqimi yopiq smenada — Kassa bo‘limidan o‘zingiz o‘chiring", "⚠️ Расход в закрытой смене — удалите его вручную в разделе Касса", "⚠️ The expense is in a closed shift — delete it manually in the Cash section"], ["↩ Kassa chiqimi o‘chirildi", "↩ Расход Кассы удалён", "↩ Cash expense removed"], ["📊 Vedomost yuklab olindi", "📊 Ведомость скачана", "📊 Payroll sheet downloaded"], ["Vedomostga xodim yo‘q", "Нет сотрудников для ведомости", "No staff for the payroll sheet"], ["Oylik fiks + Bonus", "Оклад + бонус", "Fixed salary + bonus"], ["Smenabay (stavka × smena soni)", "Посменная (ставка × число смен)", "Per shift (rate × shifts)"], ["F.I.SH", "ФИО", "Full name"], ["Lavozim", "Должность", "Position"], ["Hisoblangan kun/smena", "Отработано (дни/смены)", "Counted days/shifts"], ["Asosiy maosh", "Основная зарплата", "Base pay"], ["KPI bonus", "KPI-бонус", "KPI bonus"], ["Boshqa bonus", "Прочие бонусы", "Other bonuses"], ["To‘lov holati", "Статус выплаты", "Payment status"], ["Oylik vedomost", "Зарплатная ведомость", "Payroll sheet"], ["Tarix", "История", "History"], ["Hozircha o‘zgarishlar yo‘q. Xodim, bonus, jarima, avans yoki to‘lov o‘zgarsa, shu yerda ko‘rinadi.", "Изменений пока нет. Здесь появятся правки сотрудников, бонусов, штрафов, авансов и выплат.", "No changes yet. Edits to staff, bonuses, fines, advances and payments will appear here."], ["📡 Internet yo‘q. Ma’lumotlar telefonda saqlanadi, ulanganda yuboriladi.", "📡 Нет интернета. Данные сохранены на телефоне и отправятся при подключении.", "📡 No internet. Data is kept on your phone and will be sent when you reconnect."], ["⚠️ Kutilmagan xato yuz berdi. Sahifani yangilab ko‘ring; muammo takrorlansa, adminga ayting.", "⚠️ Произошла непредвиденная ошибка. Обновите страницу; если повторится, сообщите администратору.", "⚠️ An unexpected error occurred. Refresh the page; if it repeats, tell your admin."], ["✨ Ko‘rinish", "✨ Внешний вид", "✨ Appearance"], ["Yangi dizayn", "Новый дизайн", "New design"], ["Barcha bo‘limlar yagona uslubda", "Все разделы в едином стиле", "All sections in one style"], ["Shisha effekti", "Стеклянный эффект", "Glass effect"], ["Ko‘rinish: dizayn va shisha effekti", "Внешний вид: дизайн и стеклянный эффект", "Appearance: design and glass effect"], ["✨ Shisha uslub (Liquid Glass)", "✨ Стеклянный стиль (Liquid Glass)", "✨ Glass style (Liquid Glass)"], ["Shisha uslub (Liquid Glass)", "Стеклянный стиль (Liquid Glass)", "Glass style (Liquid Glass)"], ["Yoqilgan", "Включено", "Enabled"], ["Shaffoflik", "Прозрачность", "Transparency"], ["Matn o‘qishga qiyin bo‘lsa, shaffoflikni pasaytiring yoki o‘chirib qo‘ying.", "Если текст читается плохо, уменьшите прозрачность или выключите стиль.", "If text is hard to read, lower the transparency or turn the style off."], ["Bugun", "Сегодня", "Today"], ["Bugungi ish", "Работа на сегодня", "Today's work"], ["Bugun nima qilish kerak", "Что сделать сегодня", "What to do today"], ["Nima sozlash kerak", "Что настроить", "What to set up"], ["Kirishi kerak", "Должны заехать", "Arrivals"], ["Chiqishi kerak", "Должны выехать", "Departures"], ["Qarzdorlar", "Должники", "Debtors"], ["Tozalash", "Уборка", "Cleaning"], ["E-mehmon", "E-mehmon", "E-mehmon"], ["Joylashtirish", "Заселить", "Check in"], ["Hisob-kitob", "Расчёт", "Settle"], ["Ochish", "Открыть", "Open"], ["Bandlik", "Загрузка", "Occupancy"], ["Bo‘sh xona", "Свободно", "Free rooms"], ["Qisqa o‘rgatish", "Краткий обзор", "Quick tour"], ["📖 Qisqa o‘rgatish", "📖 Краткий обзор", "📖 Quick tour"], ["Keyingi", "Далее", "Next"], ["Orqaga", "Назад", "Back"], ["Tayyor", "Готово", "Done"], ["O‘tkazib yuborish", "Пропустить", "Skip"], ["Soliq hisobi", "Налоги", "Taxes"], ["🧾 Soliq hisobi", "🧾 Налоги", "🧾 Taxes"], ["Turist yig‘imi", "Туристический сбор", "Tourist tax"], ["QQS", "НДС", "VAT"], ["Saqlash", "Сохранить", "Save"], ["📝 Davr xulosasi", "📝 Итог периода", "📝 Period summary"], ["✓ Yuborildi", "✓ Отправлено", "✓ Sent"], ["📋 Nusxa", "📋 Копия", "📋 Copy"], ["Soliq sozlamalari saqlandi", "Налоговые настройки сохранены", "Tax settings saved"], ["Moslashuvchan", "Гибкий", "Flexible"], ["📆 Oylik Obuna", "📆 Месячная подписка", "📆 Monthly plan"], ["/ oy", "/ мес", "/ month"], ["✅ Majburiyatsiz: istalgan oyda to‘xtatish mumkin", "✅ Без обязательств: можно остановить в любом месяце", "✅ No commitment: stop any month"], ["✈️ Oylik tarifni ulash", "✈️ Подключить месячный тариф", "✈️ Activate monthly plan"], ["✈️ Oylik ($20) ulash", "✈️ Подключить месячный ($20)", "✈️ Activate monthly ($20)"], ["📅 Yillik Obuna", "📅 Годовая подписка", "📅 Yearly plan"], ["/ yil (~$16.7 / oy)", "/ год (~$16.7 / мес)", "/ year (~$16.7 / month)"], ["✅ Oylikka nisbatan $40 tejaysiz (2 oy bepul)", "✅ Экономия $40 по сравнению с месячным (2 месяца бесплатно)", "✅ Save $40 vs monthly (2 months free)"], ["✅ Narx butun yil davomida o‘zgarmaydi", "✅ Цена не меняется весь год", "✅ Price stays fixed all year"], ["📅 Yillik tarifni ulash", "📅 Подключить годовой тариф", "📅 Activate yearly plan"], ["📅 Yillik ($200) ulash", "📅 Подключить годовой ($200)", "📅 Activate yearly ($200)"]]));
     if (typeof I18N_MAP !== 'undefined') { ['ru', 'en'].forEach((L, i) => { TR.forEach(r => { if (I18N_MAP[L][r[0]] === undefined) I18N_MAP[L][r[0]] = r[i + 1]; }); }); }
   })();
   </script>
+<script>
+/* ===== Kirish oynasi: yangi taqdimot matnlari, yangi tab'lar, ro'yxatsiz Demo ===== */
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const lang = () => (typeof currentLang !== 'undefined' && ['uz', 'ru', 'en'].includes(currentLang)) ? currentLang : 'uz';
+  const L = (u, r, e) => ({ uz: u, ru: r, en: e }[lang()]);
+  const PILL = 'bg-white/[0.04] border-white/10 text-slate-200';
+
+  /* ---------- 1) Matnlar (3 tilda) ---------- */
+  const COPY = {
+    uz: {
+      headline: 'Mehmonxonangiz foydasini himoya qiling — <span class="text-indigo-300">bugun nima qilish kerakligini dastur o‘zi aytadi</span>',
+      subheadline: 'Kim keladi, kim ketadi, kim qarzdor — bitta ekranda. Bron, kassa, xodimlar oyligi va soliq hisobi bir joyda, Telegramga jonli hisobot bilan.',
+      pills: ['14 kun bepul', 'Demo: ro‘yxatsiz', '$20/oy • $200/yil'],
+      tabs: ['Bugun', 'Kalendar', 'Nazorat', 'Xodimlar', 'Moliya', 'Foyda'],
+      stage: {
+        tdTitle: 'Bugungi ish', tdLive: 'JONLI', tdK1: 'Kirishi kerak', tdK2: 'Chiqishi kerak', tdK3: 'Qarz',
+        tdOver: 'Overbooking: № 104 da ikki bron', tdMove: 'Ko‘chirish:', tdBtn: 'Joylashtirish',
+        tdRows: [['101', 'Karimov A.', '14:00'], ['205', 'Smith J.', '15:30']],
+        tdCaption: 'Har kuni ertalab dastur o‘zi aytadi: kimni joylashtirish, kimdan pul olish, qaysi xonani tozalash. Overbooking bo‘lsa, bo‘sh xonani taklif qiladi.',
+        sfTitle: 'Xodimlar va oylik', sfBadge: 'KPI bonus avtomatik',
+        sfRows: [['JM', 'Jasur M.', 'Vazifa bajarildi: 5-xonani tayyorlash', '+50 000'], ['DS', 'Dilshod S.', 'Davomat: 24 / 26 kun', ''], ['MA', 'Madina A.', 'Oylik kassaga chiqim bo‘lib yozildi', '−3 400 000']],
+        sfCaption: 'Vazifa bering, bajarilganda bonus o‘zi oyligiga qo‘shiladi. Davomat, avans va oylik hisobi — qo‘lda hisoblashsiz, har bir o‘zgarish tarixda.',
+        stCaption: 'Har bir to‘lov, smena yopilishi va tahrir muhrlanadi. Z-hisobot 2 soniyada Telegramingizda. Yopilgan bron va smenalarni faqat bosh administrator ochadi.',
+        finCaption: 'Tushum, qarz, ADR/RevPAR, turist yig‘imi va QQS hisobi. “Davr xulosasi” raqamlarni oddiy so‘z bilan aytib beradi: nima o‘zgardi va kim qarzdor.',
+        roiOldList: ['Ustma-ust bron va mijoz yo‘qotish', 'Kassadagi kamomad, nazoratsiz xarajat', 'Oylik va soliqni qo‘lda hisoblash', 'Unutilgan qarzlar'],
+        roiNewList: ['Oyiga $20 yoki yiliga $200 (2 oy bepul)', '“Bugun” sahifasi: ish, qarz va overbooking o‘zi chiqadi', 'Oylik, KPI bonus, turist yig‘imi va QQS avtomatik', 'E-mehmon uchun ma’lumot bir bosishda'],
+        roiCaption: 'Dastur xarajat emas: u mehmonxonangiz foydasini xato va yo‘qotishlardan saqlaydi. Avval ro‘yxatsiz Demo’da ko‘ring, keyin 14 kun bepul sinang.'
+      }
+    },
+    ru: {
+      headline: 'Защитите прибыль вашего отеля — <span class="text-indigo-300">программа сама подскажет, что делать сегодня</span>',
+      subheadline: 'Кто заезжает, кто выезжает, кто должен — на одном экране. Брони, касса, зарплата сотрудников и налоги в одном месте, отчёты в Telegram в реальном времени.',
+      pills: ['14 дней бесплатно', 'Демо без регистрации', '$20/мес • $200/год'],
+      tabs: ['Сегодня', 'Календарь', 'Контроль', 'Команда', 'Финансы', 'Выгода'],
+      stage: {
+        tdTitle: 'Работа на сегодня', tdLive: 'LIVE', tdK1: 'Заезд', tdK2: 'Выезд', tdK3: 'Долг',
+        tdOver: 'Овербукинг: два брони в № 104', tdMove: 'Перенести:', tdBtn: 'Заселить',
+        tdRows: [['101', 'Каримов А.', '14:00'], ['205', 'Смит Дж.', '15:30']],
+        tdCaption: 'Каждое утро программа сама показывает: кого заселить, с кого взять оплату, какой номер убрать. При овербукинге предложит свободный номер.',
+        sfTitle: 'Сотрудники и зарплата', sfBadge: 'KPI-бонус автоматически',
+        sfRows: [['JM', 'Жасур М.', 'Задача выполнена: подготовка номера 5', '+50 000'], ['DS', 'Дилшод С.', 'Посещаемость: 24 / 26 дней', ''], ['MA', 'Мадина А.', 'Зарплата записана расходом кассы', '−3 400 000']],
+        sfCaption: 'Ставьте задачи, и бонус сам добавится к зарплате после выполнения. Посещаемость, авансы и зарплата без ручных расчётов, любое изменение в истории.',
+        stCaption: 'Каждая оплата, закрытие смены и правка фиксируются. Z-отчёт приходит в Telegram за 2 секунды. Закрытые брони и смены открывает только главный администратор.',
+        finCaption: 'Выручка, долги, ADR/RevPAR, туристический сбор и НДС. «Итог периода» простыми словами: что изменилось и кто должен.',
+        roiOldList: ['Двойные брони и потеря гостей', 'Недостачи в кассе, траты без контроля', 'Ручной расчёт зарплаты и налогов', 'Забытые долги'],
+        roiNewList: ['$20 в месяц или $200 в год (2 месяца бесплатно)', 'Страница «Сегодня»: дела, долги и овербукинг сами на виду', 'Зарплата, KPI-бонус, турсбор и НДС автоматически', 'Данные для E-mehmon в один клик'],
+        roiCaption: 'Программа — не расход: она бережёт прибыль отеля от ошибок и потерь. Сначала посмотрите Демо без регистрации, потом 14 дней бесплатно.'
+      }
+    },
+    en: {
+      headline: 'Protect your hotel’s profit — <span class="text-indigo-300">the app tells you what to do today</span>',
+      subheadline: 'Who arrives, who leaves, who owes money — on one screen. Bookings, cash desk, staff payroll and tax in one place, with live Telegram reports.',
+      pills: ['14 days free', 'Demo, no sign-up', '$20/mo • $200/yr'],
+      tabs: ['Today', 'Calendar', 'Control', 'Team', 'Finance', 'Value'],
+      stage: {
+        tdTitle: 'Today’s work', tdLive: 'LIVE', tdK1: 'Arrivals', tdK2: 'Departures', tdK3: 'Debt',
+        tdOver: 'Overbooking: two bookings in № 104', tdMove: 'Move to:', tdBtn: 'Check in',
+        tdRows: [['101', 'Karimov A.', '14:00'], ['205', 'Smith J.', '15:30']],
+        tdCaption: 'Every morning the app shows who to check in, who still owes money and which room to clean. On overbooking it suggests a free room.',
+        sfTitle: 'Staff & payroll', sfBadge: 'KPI bonus automatic',
+        sfRows: [['JM', 'Jasur M.', 'Task done: prepare room 5', '+50 000'], ['DS', 'Dilshod S.', 'Attendance: 24 / 26 days', ''], ['MA', 'Madina A.', 'Salary posted as a cash expense', '−3 400 000']],
+        sfCaption: 'Assign a task and the bonus is added to the salary when it is done. Attendance, advances and payroll without manual math, every change kept in history.',
+        stCaption: 'Every payment, shift close and edit is recorded. The Z-report reaches your Telegram in 2 seconds. Only the chief admin can reopen closed bookings and shifts.',
+        finCaption: 'Revenue, debts, ADR/RevPAR, tourist tax and VAT. The “Period summary” explains the numbers in plain words: what changed and who owes.',
+        roiOldList: ['Double bookings and lost guests', 'Cash shortages, unchecked spending', 'Payroll and taxes done by hand', 'Forgotten debts'],
+        roiNewList: ['$20/month or $200/year (2 months free)', '“Today” page: tasks, debts and overbooking shown for you', 'Payroll, KPI bonus, tourist tax and VAT automatic', 'E-mehmon data in one click'],
+        roiCaption: 'It is not a cost: it protects your profit from mistakes and losses. Try the no-sign-up Demo first, then 14 days free.'
+      }
+    }
+  };
+  ['uz', 'ru', 'en'].forEach(l => {
+    const c = COPY[l], t = SHOWCASE_COPY[l];
+    t.headline = c.headline; t.subheadline = c.subheadline;
+    t.trustPills = c.pills.map(x => ({ icon: '', text: x, cls: PILL }));
+    t.tabs = c.tabs.map(x => ({ short: x }));
+    Object.assign(t.stage, c.stage);
+  });
+
+  /* ---------- 2) Yangi tab'lar: Bugun va Xodimlar ---------- */
+  function todayHtml(s) {
+    const chip = r => `<span class="inline-flex items-center justify-center min-w-[34px] px-1.5 py-0.5 rounded-md bg-white/10 border border-white/15 text-[11px] font-extrabold text-white">${r}</span>`;
+    return `<div class="panel-enter space-y-2.5">
+      <div class="flex items-center justify-between"><span class="text-[11.5px] font-extrabold text-white">${s.tdTitle}</span><span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 text-[9px] font-extrabold">${s.tdLive}</span></div>
+      <div class="grid grid-cols-3 gap-1.5 text-center">
+        <div class="rounded-xl bg-white/[0.06] border border-sky-400/25 p-1.5"><div class="text-[9px] text-indigo-200/75">${s.tdK1}</div><div id="tdA" class="text-base font-black text-sky-300">0</div></div>
+        <div class="rounded-xl bg-white/[0.06] border border-amber-400/25 p-1.5"><div class="text-[9px] text-indigo-200/75">${s.tdK2}</div><div id="tdB" class="text-base font-black text-amber-300">0</div></div>
+        <div class="rounded-xl bg-rose-500/15 border border-rose-400/30 p-1.5"><div class="text-[9px] text-rose-200/80">${s.tdK3}</div><div id="tdC" class="text-[13px] font-black text-rose-300 mt-0.5">0</div></div>
+      </div>
+      <div class="rounded-xl bg-rose-500/[0.14] border border-rose-400/35 px-2.5 py-2 flex flex-wrap items-center gap-1.5 text-[10.5px] text-rose-100">
+        <span class="font-extrabold">⛔ ${s.tdOver}</span><span class="text-rose-200/80">${s.tdMove}</span>
+        <span class="px-1.5 py-0.5 rounded-md bg-white/15 font-extrabold text-white">203</span><span class="px-1.5 py-0.5 rounded-md bg-white/15 font-extrabold text-white">102</span></div>
+      ${s.tdRows.map(r => `<div class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 text-[10.5px]">${chip(r[0])}<span class="font-bold text-white flex-1 truncate">${r[1]}</span><span class="text-indigo-200/70">${r[2]}</span><span class="px-2 py-0.5 rounded-lg bg-emerald-500 text-white font-extrabold text-[9.5px]">${s.tdBtn}</span></div>`).join('')}
+      <p class="text-[11px] text-indigo-100/80 leading-relaxed">${s.tdCaption}</p></div>`;
+  }
+  function staffHtml(s) {
+    return `<div class="panel-enter space-y-2.5">
+      <div class="flex items-center justify-between"><span class="text-[11.5px] font-extrabold text-white">${s.sfTitle}</span><span class="px-2 py-0.5 rounded-full bg-indigo-500/25 border border-indigo-300/35 text-indigo-100 text-[9px] font-extrabold">${s.sfBadge}</span></div>
+      ${s.sfRows.map((r, i) => `<div class="flex items-center gap-2 px-2.5 py-2 rounded-xl bg-white/[0.05] border border-white/10" style="animation-delay:${i * 0.08}s">
+        <span class="w-7 h-7 rounded-full bg-gradient-to-br from-indigo-400 to-sky-400 text-[#0b1024] text-[10px] font-black flex items-center justify-center">${r[0]}</span>
+        <div class="min-w-0 flex-1"><div class="text-[11px] font-extrabold text-white">${r[1]}</div><div class="text-[10px] text-indigo-200/75 truncate">${r[2]}</div></div>
+        ${r[3] ? `<span class="text-[11px] font-black ${r[3][0] === '+' ? 'text-emerald-300' : 'text-amber-300'}">${r[3]}</span>` : ''}</div>`).join('')}
+      <div class="h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-indigo-400 to-emerald-400" style="width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)" id="sfBar"></div></div>
+      <p class="text-[11px] text-indigo-100/80 leading-relaxed">${s.sfCaption}</p></div>`;
+  }
+  const origBody = renderShowcaseStageBody;
+  renderShowcaseStageBody = function () {
+    const body = $('stageDynamicBody'); if (!body) return;
+    const s = SHOWCASE_COPY[lang()].stage, t = showcaseActiveTab;
+    if (t === 0 || t === 3) {
+      body.innerHTML = t === 0 ? todayHtml(s) : staffHtml(s);
+      if (t === 0) { animateShowcaseValue($('tdA'), 3, '', 600); animateShowcaseValue($('tdB'), 2, '', 600); animateShowcaseValue($('tdC'), 1250000, '', 900); }
+      else setTimeout(() => { const b = $('sfBar'); if (b) b.style.width = '92%'; }, 60);
+      restartShowcaseProgress();
+      return;
+    }
+    const map = { 1: 1, 2: 2, 4: 3, 5: 4 }, keep = showcaseActiveTab;
+    showcaseActiveTab = map[t] === undefined ? 1 : map[t];
+    try { origBody(); } finally { showcaseActiveTab = keep; }
+  };
+  try { renderAppleLoginBento(); } catch (e) { console.error(e); }
+
+  /* ---------- 3) Ro'yxatsiz Demo (xotirada, bulutga yozilmaydi) ---------- */
+  const HID = 'demo_sandbox';
+  const _fetch = window.fetch.bind(window);
+  window.fetch = function (url, opts) {
+    if (window.RH_DEMO) {
+      const m = String((opts && opts.method) || 'GET').toUpperCase();
+      return Promise.resolve(new Response(m === 'GET' ? 'null' : '{}', { status: 200, headers: { 'Content-Type': 'application/json' } }));
+    }
+    return _fetch(url, opts);
+  };
+  ['syncFromCloud', 'patchHotelCloud', 'fetchIncomingOnlineRequests', 'fetchSupportTickets', 'runAutoCleanupOldPublicRecords'].forEach(n => {
+    const o = window[n]; if (typeof o !== 'function') return;
+    window[n] = function () { return window.RH_DEMO ? Promise.resolve() : o.apply(this, arguments); };
+  });
+
+  function seed() {
+    const add = n => { const d = new Date(); d.setDate(d.getDate() + n); return toIsoDate(d); };
+    const R = [['101', 1, 'Single', 1, 200000], ['102', 1, 'Double', 2, 300000], ['103', 1, 'Twin', 2, 300000], ['104', 1, 'Double', 2, 300000], ['105', 1, 'Family', 4, 450000],
+      ['201', 2, 'Single', 1, 200000], ['202', 2, 'Double', 2, 300000], ['203', 2, 'Family', 4, 450000], ['204', 2, 'Twin', 2, 300000], ['205', 2, 'Suite', 2, 600000]];
+    const rms = R.map(r => ({ id: r[0], floor: r[1] + '-qavat', name: r[2], beds: r[3], price: r[4], clean: 'Toza' }));
+    const pay = (a, m) => a > 0 ? [{ id: 'p' + Math.random().toString(36).slice(2, 7), method: m || 'Naqd pul', amount: a, date: toIsoDate(new Date()), time: '12:00' }] : [];
+    const B = [
+      ['101', 'Karimov Alisher', add(-1), add(2), 'Band', 1, 150000, 'Naqd pul', 'Direct'],
+      ['102', 'Nazarova Elena', add(-2), add(0), 'Band', 2, 600000, 'Karta', 'Booking.com'],
+      ['103', 'Sultanov Alisher', add(-1), add(3), 'Band', 2, 0, 'Naqd pul', 'Telegram'],
+      ['104', 'Ahmedov Ivan', add(-3), add(1), 'Band', 1, 500000, 'Naqd pul', 'Direct'],
+      ['104', 'Abdullaev Anna', add(0), add(2), 'Bron', 2, 0, 'Naqd pul', 'Booking.com'],
+      ['105', 'Ivanova Elena', add(0), add(4), 'Bron', 4, 300000, 'Karta', 'Direct'],
+      ['201', 'Toshmatov Sardor', add(-4), add(1), 'Band', 1, 100000, 'Naqd pul', 'Telegram'],
+      ['202', 'Toshmatov Anna', add(-2), add(2), 'Band', 2, 600000, 'Karta', 'Direct'],
+      ['204', 'Kim Timur', add(1), add(4), 'Bron', 2, 0, 'Naqd pul', 'Booking.com'],
+      ['205', 'Smith John', add(0), add(2), 'Bron', 2, 0, 'Karta', 'Booking.com'],
+      ['203', 'Petrov Aziz', add(5), add(8), 'Bron', 3, 0, 'Naqd pul', 'Direct'],
+      ['101', 'Yusupov Olga', add(4), add(7), 'Bron', 1, 0, 'Naqd pul', 'Telegram'],
+      ['102', 'Mirzaev Bobur', add(-9), add(-6), 'Chiqdi', 2, 900000, 'Naqd pul', 'Direct'],
+      ['201', 'Hasanov Jahongir', add(-12), add(-9), 'Chiqdi', 1, 600000, 'Karta', 'Direct']
+    ];
+    const bks = B.map((b, i) => {
+      const n = Math.max(1, Math.round((new Date(b[3]) - new Date(b[2])) / 864e5)), price = (R.find(r => r[0] === b[0]) || [0, 0, 0, 0, 250000])[4], total = n * price;
+      return { id: 'bk_demo' + i, room: b[0], checkIn: b[2], checkInTime: '14:00', checkOut: b[3], checkOutTime: '12:00', nights: n, guestName: b[1], phone: '+99890' + String(1234500 + i * 37),
+        passport: i === 2 ? '' : 'AB' + (1200000 + i * 913), guestsCount: b[5], source: b[8], rate: price, extra: 0, extraServices: [], total, paid: b[6], payments: pay(b[6], b[7]), payType: b[7], status: b[4], notes: '', createdBy: 'demo@reservhotel.uz' };
+    });
+    rms.forEach(r => { if (bks.some(b => b.room === r.id && b.status === 'Band')) r.clean = 'Band'; });
+    ['102', '203'].forEach(id => { const r = rms.find(x => x.id === id); if (r) r.clean = 'Tozalash kerak'; });
+    const k = s => `rh_${HID}_${s}`, put = (s, v) => localStorage.setItem(k(s), JSON.stringify(v));
+    put('rooms', rms); put('bookings', bks);
+    put('users', [{ email: 'demo@reservhotel.uz', name: 'Demo Egasi', role: 'Admin', active: true, isOwner: true }, { email: 'madina@demo.uz', name: 'Madina', role: 'Resepshn', active: true, isOwner: false }]);
+    put('tax_settings', { on: true, touristFee: 10000, vatPct: 12, vatIncluded: true });
+    const ym = toIsoDate(new Date()).slice(0, 7);
+    const emp = (id, name, pos, rate) => ({ id, name, position: pos, type: 'monthly', rate });
+    const tk = (id, title, as, rw, st, due) => ({ id, title, desc: '', assignee: as, level: 'normal', priority: 'mid', reward: rw, due, status: st, createdAt: new Date().toISOString(), doneAt: st === 'done' ? new Date().toISOString() : '' });
+    const E = [emp('e_d1', 'Jasur Mirzaev', 'Administrator', 3000000), emp('e_d2', 'Madina Azimova', 'Resepshn', 2800000), emp('e_d3', 'Dilshod Sobirov', 'Tozalovchi', 2200000)];
+    const T = [tk('t_d1', '5-xonani tayyorlash', 'e_d3', 50000, 'done', add(0)), tk('t_d2', 'Kechki smenada kassani yopish', 'e_d1', 80000, 'doing', add(0)), tk('t_d3', 'Mehmon bronlarini tasdiqlash', 'e_d2', 40000, 'todo', add(1))];
+    const ob = o => o.reduce((a, x) => (a[x.id] = x, a), {});
+    put('payroll', { employees: ob(E), tasks: ob(T), attendance: {}, adjustments: {}, payments: {}, settings: { cashSync: true }, updatedAt: ym });
+  }
+
+  function bar() {
+    const old = $('rhDemoBar'); if (old) old.remove();
+    const el = document.createElement('div'); el.id = 'rhDemoBar';
+    el.innerHTML = `<span>🎮 ${L('Demo rejim: mehmonxona va mehmonlar o‘ylab topilgan, hech narsa saqlanmaydi.', 'Демо-режим: отель и гости выдуманы, ничего не сохраняется.', 'Demo mode: hotel and guests are made up, nothing is saved.')}</span>
+      <span style="display:flex;gap:6px;flex-wrap:wrap"><button class="sw" type="button" onclick="rhDemoPick()">${L('Rolni almashtirish', 'Сменить роль', 'Switch role')}</button>
+      <button class="go" type="button" onclick="rhDemoExit()">🚀 ${L('14 kun bepul boshlash', 'Начать 14 дней бесплатно', 'Start 14 days free')}</button></span>`;
+    const ref = $('trialStatusBanner');
+    if (ref && ref.parentNode) ref.parentNode.insertBefore(el, ref);
+  }
+  function clearDemoKeys() { Object.keys(localStorage).filter(k => k.startsWith('rh_' + HID + '_')).forEach(k => localStorage.removeItem(k)); }
+
+  function start(role) {
+    clearDemoKeys(); seed();
+    window.RH_DEMO = true;
+    saasRegistry.hotels = saasRegistry.hotels || {};
+    saasRegistry.hotels[HID] = { name: 'Silk Road Hotel', plan: 'Namuna ko‘rinish', active: true };
+    const own = role === 'owner';
+    const m = $('rhDemoModal'); if (m) m.classList.remove('on');
+    startSession({ email: own ? 'demo@reservhotel.uz' : 'madina@demo.uz', name: own ? 'Demo Egasi' : 'Madina (Resepshn)', role: own ? 'Admin' : 'Resepshn', hotelId: HID, isOwner: own, isDemo: true }, HID);
+    sessionStorage.removeItem('rh_saas_session'); sessionStorage.removeItem('rh_active_hotel');
+    bar();
+    try { switchTab('today'); } catch (e) {}
+  }
+  function pick() {
+    let m = $('rhDemoModal');
+    if (!m) { m = document.createElement('div'); m.id = 'rhDemoModal'; document.body.appendChild(m); m.addEventListener('click', e => { if (e.target === m) m.classList.remove('on'); }); }
+    m.innerHTML = `<div class="card"><h3>${L('Demo mehmonxona', 'Демо-отель', 'Demo hotel')}</h3>
+      <p>${L('Ro‘yxatdan o‘tmasdan sinab ko‘ring. Ma’lumotlar o‘ylab topilgan. Kim sifatida kirasiz?', 'Попробуйте без регистрации. Данные выдуманные. Войти как:', 'Try it without signing up. The data is made up. Enter as:')}</p>
+      <button type="button" class="role" onclick="rhDemoStart('owner')"><span class="ic">📊</span><span><b>${L('Mehmonxona egasi', 'Владелец', 'Owner')}</b><span class="s">${L('Statistika, pul, sozlamalar, xodimlar va oylik', 'Статистика, деньги, настройки, сотрудники', 'Stats, money, settings, staff and payroll')}</span></span></button>
+      <button type="button" class="role" onclick="rhDemoStart('reception')"><span class="ic">🛎️</span><span><b>${L('Resepshn', 'Ресепшн', 'Reception')}</b><span class="s">${L('Kalendar, joylashtirish, kassa va smena', 'Шахматка, заселение, касса и смена', 'Calendar, check-in, cash desk and shift')}</span></span></button>
+      <button type="button" class="x" onclick="document.getElementById('rhDemoModal').classList.remove('on')">${L('Yopish', 'Закрыть', 'Close')}</button></div>`;
+    m.classList.add('on');
+  }
+  function exit() {
+    clearDemoKeys(); window.RH_DEMO = false;
+    try { sessionStorage.setItem('rh_open_register', '1'); } catch (e) {}
+    location.reload();
+  }
+  window.rhDemoStart = start; window.rhDemoPick = pick; window.rhDemoExit = exit;
+
+  function injectButton() {
+    const form = $('authLoginForm'); if (!form || $('rhDemoBtn')) return;
+    const reg = form.querySelector('button[onclick*="switchAuthMode(\'register\')"]'), host = reg && reg.parentElement;
+    const wrap = document.createElement('div'); wrap.className = 'space-y-2.5';
+    wrap.innerHTML = `<div id="rhDemoOr">${L('yoki', 'или', 'or')}</div><button type="button" id="rhDemoBtn" onclick="rhDemoPick()"><span class="dot"></span>${L('Demo ko‘rish — ro‘yxatsiz', 'Демо без регистрации', 'Try the demo — no sign-up')}</button>`;
+    if (host) host.parentNode.insertBefore(wrap, host); else form.appendChild(wrap);
+  }
+  injectButton();
+  // til almashganda tugma matnini yangilash
+  const _sal = window.setAppLanguage;
+  if (typeof _sal === 'function') window.setAppLanguage = function () {
+    const r = _sal.apply(this, arguments);
+    const b = $('rhDemoBtn'), o = $('rhDemoOr');
+    if (b) b.lastChild.textContent = L('Demo ko‘rish — ro‘yxatsiz', 'Демо без регистрации', 'Try the demo — no sign-up');
+    if (o) o.textContent = L('yoki', 'или', 'or');
+    return r;
+  };
+  try { if (sessionStorage.getItem('rh_open_register') === '1') { sessionStorage.removeItem('rh_open_register'); switchAuthMode('register'); } } catch (e) {}
+})();
+
+</script>
+<script>
+/* ===== Bugun sahifasi, E-mehmon yordamchisi, Soliq hisobi, Davr xulosasi ===== */
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const money = n => formatMoney(Math.round(Number(n) || 0));
+  const today = () => toIsoDate(new Date());
+  const addD = (iso, n) => { const d = new Date(iso + 'T00:00:00'); d.setDate(d.getDate() + n); return toIsoDate(d); };
+  const TD = { seg: 'arr', tf: '', tt: '' };
+
+  /* ---------- umumiy yordamchilar ---------- */
+  function money3(b) {
+    const cIn = toIsoDate(b.checkIn), cOut = toIsoDate(b.checkOut);
+    const n = Math.max(1, Number(b.nights) || diffNights(cIn, cOut));
+    const t = Number(b.total) || (n * (Number(b.rate) || 0) + (Number(b.extra) || 0));
+    const pl = getBookingPayments(b);
+    const p = pl.length ? pl.reduce((s, x) => s + Number(x.amount || 0), 0) : (Number(b.paid) || 0);
+    return { n, t, p, debt: Math.max(0, t - p) };
+  }
+  function live() {
+    return (bookings || []).filter(b => isValidBookingRecord(b) && b.status !== 'Bekor qilingan' && b.status !== "Ta'mirda");
+  }
+  function isOwner() { try { return isHotelOwnerOrMaster(); } catch (e) { return false; } }
+  function patchBk(b, extraRoom) {
+    const p = {};
+    addCollectionPatchItem(p, 'bookings', b.id, b);
+    if (extraRoom) addCollectionPatchItem(p, 'rooms', extraRoom.id, extraRoom);
+    saveAllLocal(); refreshAllViews(false); patchHotelCloud(p);
+  }
+
+  /* ---------- hisoblar ---------- */
+  function compute() {
+    const t = today(), tm = addD(t, 1), L = live();
+    const arr = L.filter(b => b.status === 'Bron' && toIsoDate(b.checkIn) <= t && toIsoDate(b.checkOut) >= t)
+      .sort((a, b) => String(a.checkInTime || '').localeCompare(String(b.checkInTime || '')));
+    const dep = L.filter(b => b.status === 'Band' && toIsoDate(b.checkOut) <= t)
+      .sort((a, b) => String(a.checkOutTime || '').localeCompare(String(b.checkOutTime || '')));
+    const inHouse = L.filter(b => b.status === 'Band' && toIsoDate(b.checkIn) <= t);
+    const occ = new Set(inHouse.map(b => b.room));
+    const debtors = L.filter(b => (b.status === 'Band' || b.status === 'Chiqdi' || toIsoDate(b.checkIn) <= t) && money3(b).debt > 0)
+      .sort((a, b) => money3(b).debt - money3(a).debt);
+    const dirty = (rooms || []).filter(r => { try { return getEffectiveRoomStatus(r) === 'Tozalash kerak'; } catch (e) { return false; } });
+    const since = addD(t, -3);
+    const emh = L.filter(b => (b.status === 'Band' || b.status === 'Chiqdi') && !b.emehmon && toIsoDate(b.checkIn) >= since && toIsoDate(b.checkIn) <= t);
+    const arrTomorrow = L.filter(b => b.status === 'Bron' && toIsoDate(b.checkIn) === tm).length;
+    const total = (rooms || []).length;
+    // overbooking: bir xonada sanalari kesishgan ikki bron
+    const over = [];
+    const act = L.filter(b => b.status === 'Bron' || b.status === 'Band');
+    const byRoom = {};
+    act.forEach(b => (byRoom[b.room] = byRoom[b.room] || []).push(b));
+    Object.keys(byRoom).forEach(rid => {
+      const arr2 = byRoom[rid].sort((a, b) => toIsoDate(a.checkIn).localeCompare(toIsoDate(b.checkIn)));
+      for (let i = 0; i < arr2.length; i++) for (let j = i + 1; j < arr2.length; j++) {
+        const a = arr2[i], c = arr2[j];
+        if (toIsoDate(a.checkIn) < toIsoDate(c.checkOut) && toIsoDate(c.checkIn) < toIsoDate(a.checkOut)) over.push({ a, b: c });
+      }
+    });
+    over.forEach(o => {
+      const s = toIsoDate(o.b.checkIn), e = toIsoDate(o.b.checkOut);
+      o.free = (rooms || []).filter(r => r.id !== o.b.room && !act.some(x => x.room === r.id && x.id !== o.b.id && toIsoDate(x.checkIn) < e && s < toIsoDate(x.checkOut))).slice(0, 4);
+    });
+    return { t, arr, dep, inHouse, occ, debtors, dirty, emh, arrTomorrow, total, over };
+  }
+
+  /* ---------- sozlash ro'yxati ---------- */
+  function setupItems() {
+    const tg = (typeof telegramSettings !== 'undefined' && telegramSettings) || {};
+    const mb = (typeof mbeSettings !== 'undefined' && mbeSettings) || {};
+    const tx = (typeof taxSettings !== 'undefined' && taxSettings) || {};
+    const rs = rooms || [];
+    return [
+      { ok: rs.length > 1, t: 'Xonalarni kiriting', d: 'Mehmonxonadagi hamma xonalar, qavatlar bo‘yicha.', go: "switchTab('rates')", b: 'Xonalar' },
+      { ok: rs.length > 0 && rs.every(r => Number(r.price) > 0), t: 'Xona narxlarini qo‘ying', d: '1 tun narxi har bir xona turi uchun.', go: "switchTab('rates')", b: 'Narxlar' },
+      { ok: (bookings || []).length > 0, t: 'Birinchi bronni yarating', d: 'Kalendarda katakni bosing yoki “Yangi bron”.', go: 'openBookingModal()', b: 'Yangi bron' },
+      { ok: (allowedUsers || []).length > 1, t: 'Xodimlarni qo‘shing', d: 'Administrator va tozalovchilar o‘z kirishi bilan.', go: "switchTab('users')", b: 'Xodimlar', own: true },
+      { ok: !!tx.on, t: 'Soliqlarni sozlang', d: 'Turist yig‘imi va QQS (agar to‘lasangiz).', go: "tdGoTax()", b: 'Soliq', own: true },
+      { ok: !!(tg.enabled && tg.botToken), t: 'Telegramni ulang', d: 'Bron va to‘lovlar haqida xabar olasiz.', go: "tdGoTelegram()", b: 'Telegram', own: true },
+      { ok: !!(mb.address || mb.phone), t: 'Onlayn bron sahifasini to‘ldiring', d: 'Manzil va telefon. Mehmonlar o‘zi bron qiladi.', go: "switchTab('online')", b: 'Onlayn bron' }
+    ].filter(x => !x.own || isOwner());
+  }
+
+  /* ---------- chizish ---------- */
+  function chip(room) { return `<span class="inline-flex items-center justify-center min-w-[44px] px-2 py-1 rounded-lg bg-[#eef0ff] text-[#131b3a] font-extrabold text-sm">${E(room)}</span>`; }
+  function btn(label, on, kind) {
+    const c = kind === 'main' ? 'bg-[#5b54e6] hover:bg-[#4942d4] text-white' : (kind === 'ok' ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-white border border-[#d8defa] hover:bg-[#f4f5ff] text-[#131b3a]');
+    return `<button type="button" onclick="${on}" class="px-3 py-1.5 rounded-lg text-xs font-bold ${c}">${label}</button>`;
+  }
+  function row(b, right, sub) {
+    const m = money3(b);
+    return `<div class="flex flex-wrap items-center gap-3 py-2.5 border-b border-slate-100 last:border-0">
+      ${chip(b.room)}
+      <div class="min-w-0 flex-1"><div class="font-bold text-[#131b3a] text-sm truncate">${E(b.guestName)}${b.guestsCount > 1 ? ` <span class="text-slate-400 font-semibold">+${b.guestsCount - 1}</span>` : ''}</div>
+      <div class="text-[11px] text-slate-500">${sub || ''}${m.debt > 0 ? ` <span class="text-rose-600 font-bold">• qarz ${money(m.debt)}</span>` : ''}</div></div>
+      <div class="flex items-center gap-1.5">${right}</div></div>`;
+  }
+  function seg(id, label, n, hot) {
+    const on = TD.seg === id;
+    return `<button type="button" onclick="tdSeg('${id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border ${on ? 'bg-[#5b54e6] text-white border-[#5b54e6]' : 'bg-white border-[#d8defa] text-[#131b3a] hover:bg-[#f4f5ff]'}">${label} <span class="${on ? 'bg-white/25' : (hot && n ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-600')} px-1.5 rounded-md ml-0.5">${n}</span></button>`;
+  }
+  function empty(txt) { return `<div class="py-8 text-center text-sm text-slate-400">${txt}</div>`; }
+
+  function listHtml(C) {
+    const s = TD.seg;
+    if (s === 'arr') {
+      if (!C.arr.length) return empty('Bugun kutilayotgan mehmon yo‘q');
+      return C.arr.map(b => row(b, btn('Joylashtirish', `tdCheckIn('${E(b.id)}')`, 'ok') + btn('Ochish', `openGuestDrawer('${E(b.id)}')`),
+        `Kirish ${E(toIsoDate(b.checkIn) < C.t ? toIsoDate(b.checkIn) + ' (kechikkan)' : (b.checkInTime || '14:00'))}${b.phone ? ' • ' + E(b.phone) : ''}`)).join('');
+    }
+    if (s === 'dep') {
+      if (!C.dep.length) return empty('Bugun chiqadigan mehmon yo‘q');
+      return C.dep.map(b => row(b, btn('Hisob-kitob', `openGuestDrawer('${E(b.id)}')`, 'main'),
+        `Chiqish ${E(toIsoDate(b.checkOut) < C.t ? toIsoDate(b.checkOut) + ' (kechikkan)' : (b.checkOutTime || '12:00'))}${b.phone ? ' • ' + E(b.phone) : ''}`)).join('');
+    }
+    if (s === 'debt') {
+      if (!C.debtors.length) return empty('Qarzdor yo‘q 👍');
+      return C.debtors.map(b => row(b, btn('Ochish', `openGuestDrawer('${E(b.id)}')`, 'main'), `${E(toIsoDate(b.checkIn))} → ${E(toIsoDate(b.checkOut))} • ${E(b.status)}`)).join('');
+    }
+    if (s === 'clean') {
+      if (!C.dirty.length) return empty('Hamma xona toza ✨');
+      return `<div class="flex flex-wrap gap-2 py-3">${C.dirty.map(r => `<span class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm font-bold">${E(r.id)} <span class="font-semibold text-xs text-amber-700/80">${E(r.name || '')}</span></span>`).join('')}</div>
+        <div class="text-[11px] text-slate-400">Tozalangach, xona holatini kalendarda “Toza” qiling.</div>`;
+    }
+    // E-mehmon
+    if (!C.emh.length) return empty('E-mehmon’ga yuboriladigan mehmon yo‘q ✓');
+    const head = `<div class="flex flex-wrap items-center justify-between gap-2 pb-2 text-[11px] text-slate-500"><span>Oxirgi 3 kunda joylashgan, hali yuborilmaganlar. Ma’lumotni nusxalab E-mehmon’ga kiriting, so‘ng “Yuborildi” ni bosing.</span>${btn('⬇ CSV', 'tdEmhCsv()')}</div>`;
+    return head + C.emh.map(b => row(b, btn('📋 Nusxa', `tdEmhCopy('${E(b.id)}')`) + btn('✓ Yuborildi', `tdEmhDone('${E(b.id)}')`, 'ok'),
+      b.passport ? `Pasport: ${E(b.passport)}` : '<span class="text-amber-600 font-bold">⚠ Pasport kiritilmagan</span>')).join('');
+  }
+
+  function render() {
+    const root = $('tdRoot'); if (!root || !currentUser) return;
+    const C = compute();
+    const h = new Date().getHours();
+    const hello = h < 5 ? 'Xayrli tun' : h < 12 ? 'Xayrli tong' : h < 18 ? 'Xayrli kun' : 'Xayrli kech';
+    const pct = C.total ? Math.round(C.occ.size / C.total * 100) : 0;
+    const _n = new Date(), dt = ['Yakshanba', 'Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba'][_n.getDay()] + ', ' + _n.getDate() + ' ' + ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'][_n.getMonth()];
+    const items = setupItems(), done = items.filter(x => x.ok).length;
+    const stat = (l, v, s, c) => `<div class="bg-white/95 rounded-xl border border-[#d8defa] p-3 sm:p-3.5 ${l === 'Qarz' ? 'col-span-2 lg:col-span-1' : ''}"><div class="text-[11px] font-bold uppercase text-slate-500">${l}</div><div class="text-xl sm:text-2xl font-extrabold ${c || 'text-[#131b3a]'} mt-0.5">${v}</div><div class="text-[11px] text-slate-400">${s}</div></div>`;
+    let h2 = `<div class="flex flex-wrap items-end justify-between gap-3">
+      <div><div class="text-xs font-bold text-[#5b54e6]">${hello}${currentUser.name ? ', ' + E(String(currentUser.name).split(' ')[0]) : ''}</div>
+      <h2 class="text-2xl font-extrabold text-[#131b3a]">Bugungi ish</h2><div class="text-xs text-slate-500">${E(dt)}</div></div>
+      <div class="flex flex-wrap gap-2">${btn('📖 Qisqa o‘rgatish', 'tdTour()')}${btn('+ Yangi bron', 'openBookingModal()', 'main')}</div></div>
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+        ${stat('Bandlik', pct + '%', `${C.occ.size} / ${C.total} xona`)}
+        ${stat('Kirishi kerak', C.arr.length, `ertaga: ${C.arrTomorrow}`)}
+        ${stat('Chiqishi kerak', C.dep.length, 'bugun')}
+        ${stat('Bo‘sh xona', Math.max(0, C.total - C.occ.size), `tozalash kerak: ${C.dirty.length}`)}
+        ${stat('Qarz', money(C.debtors.reduce((s, b) => s + money3(b).debt, 0)), `${C.debtors.length} ta bron`, C.debtors.length ? 'text-rose-600' : '')}
+      </div>`;
+    if (C.over.length) {
+      h2 += `<div class="rounded-xl border border-rose-300 bg-rose-50 p-4 space-y-2"><div class="font-extrabold text-rose-700 text-sm">⛔ Overbooking: ${C.over.length} ta xonada ikki bron to‘qnashgan</div>` +
+        C.over.slice(0, 4).map(o => `<div class="flex flex-wrap items-center gap-2 text-xs text-rose-900">${chip(o.b.room)}<span class="font-bold">${E(o.a.guestName)}</span> bilan <span class="font-bold">${E(o.b.guestName)}</span> (${E(toIsoDate(o.b.checkIn))} → ${E(toIsoDate(o.b.checkOut))})
+          <span class="text-rose-700/80">${E(o.b.guestName)} ni ko‘chirish:</span>${o.free.length ? o.free.map(r => btn(E(r.id), `tdMove('${E(o.b.id)}','${E(r.id)}')`)).join('') : '<span class="font-bold">bo‘sh xona yo‘q</span>'}</div>`).join('') + '</div>';
+    }
+    h2 += `<div class="grid grid-cols-1 xl:grid-cols-3 gap-4"><div class="xl:col-span-2 bg-white/95 rounded-xl border border-[#d8defa] p-4">
+        <h3 class="font-extrabold text-[#131b3a] text-base mb-3">Bugun nima qilish kerak</h3>
+        <div class="flex flex-wrap gap-2 mb-2">${seg('arr', 'Kirishi kerak', C.arr.length)}${seg('dep', 'Chiqishi kerak', C.dep.length)}${seg('debt', 'Qarzdorlar', C.debtors.length, 1)}${seg('clean', 'Tozalash', C.dirty.length)}${seg('emh', 'E-mehmon', C.emh.length, 1)}</div>
+        <div id="tdList">${listHtml(C)}</div></div>`;
+    h2 += `<div class="bg-white/95 rounded-xl border border-[#d8defa] p-4"><div class="flex items-center justify-between"><h3 class="font-extrabold text-[#131b3a] text-base">Nima sozlash kerak</h3><span class="text-xs font-bold text-slate-500">${done}/${items.length}</span></div>
+        <div class="h-2 rounded-full bg-slate-100 my-3 overflow-hidden"><div class="h-full rounded-full bg-emerald-500" style="width:${items.length ? Math.round(done / items.length * 100) : 100}%"></div></div>` +
+      items.map(x => `<div class="flex items-start gap-2.5 py-2 border-b border-slate-100 last:border-0"><span class="mt-0.5 w-5 h-5 shrink-0 rounded-full flex items-center justify-center text-[11px] font-black ${x.ok ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-400'}">${x.ok ? '✓' : ''}</span>
+        <div class="min-w-0 flex-1"><div class="text-sm font-bold ${x.ok ? 'text-slate-400 line-through' : 'text-[#131b3a]'}">${x.t}</div>${x.ok ? '' : `<div class="text-[11px] text-slate-500">${x.d}</div>`}</div>
+        ${x.ok ? '' : btn(x.b, x.go)}</div>`).join('') + (done === items.length ? '<div class="text-xs text-emerald-600 font-bold pt-2">Hammasi tayyor 🎉</div>' : '') + '</div></div>';
+    root.innerHTML = h2;
+  }
+
+  /* ---------- amallar ---------- */
+  async function checkIn(id) {
+    const b = (bookings || []).find(x => x.id === id); if (!b) return;
+    const r = (rooms || []).find(x => x.id === b.room);
+    if (r) {
+      let st = ''; try { st = getEffectiveRoomStatus(r); } catch (e) {}
+      if (st === 'Tozalash kerak') {
+        const ch = await confirmDirtyRoomPlacement(r, 'Check-in qilish');
+        if (ch === 'cancel') return;
+        if (ch === 'clean_and_continue') { r.clean = 'Toza'; }
+      }
+    }
+    b.status = 'Band'; b.checkInTime = getCurrentTimeStr();
+    if (r) { r.clean = 'Band'; r.manualStatus = false; }
+    recordAuditAction('Check-in', `№ ${b.room} • ${b.guestName}`);
+    patchBk(b, r);
+    showToast(`№ ${b.room} • ${b.guestName} joylashtirildi`, 'success');
+  }
+  function move(id, rid) {
+    const b = (bookings || []).find(x => x.id === id); if (!b) return;
+    const from = b.room; b.room = rid;
+    recordAuditAction('Bron ko‘chirildi', `${b.guestName}: № ${from} → № ${rid}`);
+    patchBk(b);
+    showToast(`${b.guestName} № ${rid} xonaga ko‘chirildi`, 'success');
+  }
+  function emhText(b) {
+    return [`Mehmon: ${b.guestName || ''}`, `Pasport: ${b.passport || ''}`, `Telefon: ${b.phone || ''}`,
+      `Kirish: ${toIsoDate(b.checkIn)} ${b.checkInTime || ''}`, `Chiqish: ${toIsoDate(b.checkOut)} ${b.checkOutTime || ''}`,
+      `Xona: ${b.room}`, `Mehmonlar soni: ${b.guestsCount || 1}`].join('\n');
+  }
+  function copy(txt, okMsg) {
+    const done = () => showToast(okMsg, 'success');
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, () => fallback());
+    else fallback();
+    function fallback() { const t = document.createElement('textarea'); t.value = txt; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) {} t.remove(); }
+  }
+  function emhCopy(id) { const b = (bookings || []).find(x => x.id === id); if (b) copy(emhText(b), 'E-mehmon uchun ma’lumot nusxalandi'); }
+  function emhDone(id) {
+    const b = (bookings || []).find(x => x.id === id); if (!b) return;
+    b.emehmon = new Date().toISOString();
+    recordAuditAction('E-mehmon yuborildi', `№ ${b.room} • ${b.guestName}`);
+    patchBk(b);
+  }
+  function download(name, text) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' }));
+    a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  const csvCell = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  function emhCsv() {
+    const C = compute();
+    const rows = [['Mehmon', 'Pasport', 'Telefon', 'Kirish', 'Chiqish', 'Xona', 'Mehmonlar']].concat(C.emh.map(b => [b.guestName, b.passport, b.phone, toIsoDate(b.checkIn) + ' ' + (b.checkInTime || ''), toIsoDate(b.checkOut) + ' ' + (b.checkOutTime || ''), b.room, b.guestsCount || 1]));
+    download('e-mehmon_' + today() + '.csv', rows.map(r => r.map(csvCell).join(';')).join('\r\n'));
+  }
+  function goTax() { switchTab('finance'); setTimeout(() => { const c = $('taxCard'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); }
+  function goTelegram() { switchTab('users'); }
+
+  /* ---------- qisqa o'rgatish ---------- */
+  const STEPS = [
+    ['today', 'Bugun', 'Har kunni shu yerdan boshlang: kim kelishi, kim ketishi, kim qarzdor. Hammasi bitta joyda.'],
+    ['matrix', 'Bronlar kalendari', 'Xonalar va kunlar jadvali. Bo‘sh katakni bossangiz yangi bron, bron chizig‘ini bossangiz uni ochasiz.'],
+    ['daily', 'Kunlik hisobot', 'Smena bo‘yicha tushum va xarajat. Smena oxirida kassa hisobini shu yerda yopasiz.'],
+    ['finance', 'Moliya va Soliq', 'Tushum, qarz va soliq hisobi. Tepada davr xulosasi oddiy so‘z bilan yozilgan.'],
+    ['payroll', 'Xodimlar va oylik', 'Vazifa berish, davomat va oylik hisoblash. (Faqat egasi ko‘radi.)']
+  ];
+  function tour(i) {
+    i = i || 0;
+    let o = $('tdTour');
+    if (i >= STEPS.length) { if (o) o.remove(); switchTab('today'); return; }
+    let st = STEPS[i];
+    if (st[0] === 'payroll' && !isOwner()) { return tour(i + 1); }
+    try { switchTab(st[0]); } catch (e) {}
+    if (!o) { o = document.createElement('div'); o.id = 'tdTour'; document.body.appendChild(o); }
+    o.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99990;display:flex;justify-content:center;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom));pointer-events:none';
+    o.innerHTML = `<div style="pointer-events:auto;max-width:460px;width:100%" class="bg-white rounded-2xl border border-[#d8defa] shadow-2xl p-4">
+      <div class="text-[11px] font-bold text-[#5b54e6]">${i + 1} / ${STEPS.length}</div>
+      <div class="font-extrabold text-[#131b3a] text-base mt-0.5">${st[1]}</div>
+      <div class="text-sm text-slate-600 mt-1">${st[2]}</div>
+      <div class="flex items-center justify-between mt-3"><button type="button" onclick="tdTourEnd()" class="text-xs font-bold text-slate-400">O‘tkazib yuborish</button>
+      <div class="flex gap-2">${i > 0 ? `<button type="button" onclick="tdTourGo(${i - 1})" class="px-3 py-1.5 rounded-lg border border-[#d8defa] text-xs font-bold text-[#131b3a]">Orqaga</button>` : ''}<button type="button" onclick="tdTourGo(${i + 1})" class="px-3 py-1.5 rounded-lg bg-[#5b54e6] text-white text-xs font-bold">${i === STEPS.length - 1 ? 'Tayyor' : 'Keyingi'}</button></div></div></div>`;
+  }
+
+  /* ---------- soliq ---------- */
+  function taxRows(from, to) {
+    const tx = taxSettings || {};
+    const fee = Number(tx.touristFee) || 0, vp = Number(tx.vatPct) || 0;
+    const L = live().filter(b => (!from || toIsoDate(b.checkIn) >= from) && (!to || toIsoDate(b.checkIn) <= to));
+    return L.map(b => {
+      const m = money3(b), g = Math.max(1, Number(b.guestsCount) || 1);
+      const tour = fee * g * m.n;
+      const vat = vp ? (tx.vatIncluded ? m.t * vp / (100 + vp) : m.t * vp / 100) : 0;
+      return { b, m, g, tour, vat };
+    }).sort((a, c) => toIsoDate(a.b.checkIn).localeCompare(toIsoDate(c.b.checkIn)));
+  }
+  function paintTax() {
+    const c = $('taxCard'); if (!c) return;
+    const tx = taxSettings || {};
+    if (!TD.tf) { const n = new Date(); TD.tf = toIsoDate(new Date(n.getFullYear(), n.getMonth(), 1)); TD.tt = today(); }
+    const own = isOwner();
+    const rows = taxRows(TD.tf, TD.tt);
+    const sT = rows.reduce((s, r) => s + r.tour, 0), sV = rows.reduce((s, r) => s + r.vat, 0), sS = rows.reduce((s, r) => s + r.m.t, 0);
+    const inp = 'px-2.5 py-1.5 rounded-lg border border-[#d8defa] bg-white text-sm font-semibold text-[#131b3a] w-full';
+    c.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 mb-3"><div><h3 class="font-extrabold text-[#131b3a] text-base">🧾 Soliq hisobi</h3>
+      <p class="text-xs text-slate-500">Turist yig‘imi va QQS ni bronlardan hisoblab beradi. Bu hisobot: mehmon to‘lovi o‘zgarmaydi.</p></div></div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
+        <label class="text-[11px] font-bold text-slate-500">Turist yig‘imi (1 kishi, 1 tun, so‘m)<input id="taxFee" type="number" min="0" class="${inp}" value="${Number(tx.touristFee) || 0}" ${own ? '' : 'disabled'} /></label>
+        <label class="text-[11px] font-bold text-slate-500">QQS (%)<input id="taxVat" type="number" min="0" max="100" class="${inp}" value="${Number(tx.vatPct) || 0}" ${own ? '' : 'disabled'} /></label>
+        <label class="text-[11px] font-bold text-slate-500">QQS narxga<select id="taxIncl" class="${inp}" ${own ? '' : 'disabled'}><option value="1"${tx.vatIncluded !== false ? ' selected' : ''}>kiritilgan</option><option value="0"${tx.vatIncluded === false ? ' selected' : ''}>ustiga qo‘shiladi</option></select></label>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 mb-3">${own ? btn('Saqlash', 'tdTaxSave()', 'main') : ''}
+        <input type="date" id="taxFrom" value="${E(TD.tf)}" onchange="tdTaxPeriod()" class="${inp}" style="width:auto" /><span class="text-slate-400">—</span>
+        <input type="date" id="taxTo" value="${E(TD.tt)}" onchange="tdTaxPeriod()" class="${inp}" style="width:auto" />${btn('⬇ CSV', 'tdTaxCsv()')}</div>
+      <div class="grid grid-cols-3 gap-3 mb-3 text-center">
+        <div class="rounded-xl bg-[#f4f5ff] p-2.5"><div class="text-[11px] font-bold text-slate-500">Hisoblangan</div><div class="font-extrabold text-[#131b3a] text-sm">${money(sS)}</div></div>
+        <div class="rounded-xl bg-[#f4f5ff] p-2.5"><div class="text-[11px] font-bold text-slate-500">Turist yig‘imi</div><div class="font-extrabold text-[#131b3a] text-sm">${money(sT)}</div></div>
+        <div class="rounded-xl bg-[#f4f5ff] p-2.5"><div class="text-[11px] font-bold text-slate-500">QQS</div><div class="font-extrabold text-[#131b3a] text-sm">${money(sV)}</div></div></div>
+      <div class="overflow-x-auto"><table class="w-full text-xs"><thead><tr class="text-left text-slate-500"><th class="py-1.5 pr-2">Sana</th><th class="pr-2">Xona</th><th class="pr-2">Mehmon</th><th class="pr-2">Tun</th><th class="pr-2">Kishi</th><th class="pr-2 text-right">Jami</th><th class="pr-2 text-right">Yig‘im</th><th class="text-right">QQS</th></tr></thead><tbody>` +
+      (rows.length ? rows.slice(0, 200).map(r => `<tr class="border-t border-slate-100"><td class="py-1.5 pr-2">${E(toIsoDate(r.b.checkIn))}</td><td class="pr-2">${E(r.b.room)}</td><td class="pr-2">${E(r.b.guestName)}</td><td class="pr-2">${r.m.n}</td><td class="pr-2">${r.g}</td><td class="pr-2 text-right">${money(r.m.t)}</td><td class="pr-2 text-right">${money(r.tour)}</td><td class="text-right">${money(r.vat)}</td></tr>`).join('') : '<tr><td colspan="8" class="py-6 text-center text-slate-400">Bu davrda bron yo‘q</td></tr>') + '</tbody></table></div>';
+  }
+  function taxSave() {
+    if (!isOwner()) return;
+    taxSettings = { on: true, touristFee: Math.max(0, Number($('taxFee').value) || 0), vatPct: Math.min(100, Math.max(0, Number($('taxVat').value) || 0)), vatIncluded: $('taxIncl').value !== '0' };
+    saveAllLocal(); patchHotelCloud({ taxSettings }); paintTax(); refreshAllViews(false);
+    showToast('Soliq sozlamalari saqlandi', 'success');
+  }
+  function taxPeriod() { TD.tf = $('taxFrom').value; TD.tt = $('taxTo').value; paintTax(); }
+  function taxCsv() {
+    const rows = [['Sana', 'Xona', 'Mehmon', 'Tun', 'Kishi', 'Jami', 'Turist yigimi', 'QQS']].concat(taxRows(TD.tf, TD.tt).map(r => [toIsoDate(r.b.checkIn), r.b.room, r.b.guestName, r.m.n, r.g, Math.round(r.m.t), Math.round(r.tour), Math.round(r.vat)]));
+    download('soliq_' + TD.tf + '_' + TD.tt + '.csv', rows.map(r => r.map(csvCell).join(';')).join('\r\n'));
+  }
+
+  /* ---------- davr xulosasi (Moliya) ---------- */
+  function pstats(from, to) {
+    const L = live().filter(b => toIsoDate(b.checkIn) >= from && toIsoDate(b.checkIn) <= to);
+    let exp = 0, paid = 0, nights = 0; const debtors = [];
+    L.forEach(b => { const m = money3(b); exp += m.t; paid += m.p; nights += m.n; if (m.debt > 0) debtors.push({ n: b.guestName, room: b.room, d: m.debt }); });
+    debtors.sort((a, c) => c.d - a.d);
+    return { exp, paid, nights, cnt: L.length, debt: debtors.reduce((s, x) => s + x.d, 0), top: debtors[0] };
+  }
+  const pc = (a, b) => b > 0 ? Math.round((a - b) / b * 100) : null;
+  function paintInsight() {
+    const box = $('finInsight'); if (!box) return;
+    const f = $('finFrom') && $('finFrom').value, t = $('finTo') && $('finTo').value;
+    if (!f || !t || t < f) { box.classList.add('hidden'); return; }
+    const days = Math.round((new Date(t + 'T00:00:00') - new Date(f + 'T00:00:00')) / 86400000) + 1;
+    const cur = pstats(f, t), prev = pstats(addD(f, -days), addD(f, -1));
+    const ln = [];
+    if (!cur.cnt) ln.push('Bu davrda bron yo‘q.');
+    else {
+      const ch = pc(cur.exp, prev.exp);
+      ln.push(ch === null ? `Hisoblangan tushum <b>${money(cur.exp)}</b> (oldingi shu uzunlikdagi davrda bron bo‘lmagan).`
+        : `Hisoblangan tushum <b>${money(cur.exp)}</b>: oldingi shu uzunlikdagi davrdan <b class="${ch >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${Math.abs(ch)}% ${ch >= 0 ? 'ko‘p' : 'kam'}</b> (oldin ${money(prev.exp)}).`);
+      const cp = cur.exp ? Math.round(cur.paid / cur.exp * 100) : 0;
+      ln.push(`Shundan <b>${money(cur.paid)}</b> (${cp}%) yig‘ilgan.`);
+      ln.push(cur.debt > 0 ? `Qarz: <b class="text-rose-600">${money(cur.debt)}</b>${cur.top ? `, eng kattasi: ${E(cur.top.n)} (№ ${E(cur.top.room)}) ${money(cur.top.d)}` : ''}.` : 'Qarz yo‘q 👍');
+      const avg = cur.nights ? Math.round(cur.exp / cur.nights) : 0, ap = prev.nights ? Math.round(prev.exp / prev.nights) : 0;
+      const cn = pc(cur.nights, prev.nights);
+      ln.push(`Sotilgan tunlar: <b>${cur.nights}</b>${cn === null ? '' : ` (${cn >= 0 ? '+' : ''}${cn}%)`}, 1 tun o‘rtacha narxi <b>${money(avg)}</b>${ap ? ` (oldin ${money(ap)})` : ''}.`);
+    }
+    box.classList.remove('hidden');
+    box.innerHTML = '<div class="font-extrabold text-[#131b3a] text-sm mb-1.5">📝 Davr xulosasi</div>' + ln.map(x => `<div class="text-sm text-slate-700 leading-relaxed">${x}</div>`).join('');
+  }
+
+  /* ---------- ulash ---------- */
+  Object.assign(window, {
+    tdSeg: s => { TD.seg = s; render(); },
+    tdCheckIn: checkIn, tdMove: move, tdEmhCopy: emhCopy, tdEmhDone: emhDone, tdEmhCsv: emhCsv,
+    tdGoTax: goTax, tdGoTelegram: goTelegram, tdTour: () => tour(0), tdTourGo: tour,
+    tdTourEnd: () => { const o = $('tdTour'); if (o) o.remove(); },
+    tdTaxSave: taxSave, tdTaxPeriod: taxPeriod, tdTaxCsv: taxCsv, tdRender: render
+  });
+  const _rav = refreshAllViews;
+  refreshAllViews = function () {
+    const r = _rav.apply(this, arguments);
+    try { if (activeTabName === 'today') render(); } catch (e) {}
+    return r;
+  };
+  const _rf = renderFinance;
+  renderFinance = function () {
+    const r = _rf.apply(this, arguments);
+    try { paintInsight(); paintTax(); } catch (e) { console.error(e); }
+    return r;
+  };
+  window.tdLand = function () {
+    const key = (currentUser && currentUser.email || '') + '|' + currentHotelId;
+    if (window._tdLanded === key) return;
+    window._tdLanded = key;
+    switchTab('today');
+  };
+})();
+
+</script>
 <script>
 (function () {
   'use strict';
