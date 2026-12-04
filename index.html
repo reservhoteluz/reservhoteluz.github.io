@@ -2421,6 +2421,98 @@
     body.rh-ui #tdRoot .grid > div { transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s; }
     body.rh-ui #tdRoot .grid > div:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -18px rgba(49, 46, 129, .45); }
     @media (prefers-reduced-motion: reduce) { body.rh-ui #tdRoot > div { animation: none; } body.rh-ui button:active { transform: none; } }
+
+    .mbe8-steps{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:#94a3b8}
+    .mbe8-steps i{width:22px;height:2px;border-radius:2px;background:#e2e8f0;display:block}
+    .mbe8-step{display:flex;align-items:center;gap:6px;transition:color .25s}
+    .mbe8-step b{width:22px;height:22px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:#e2e8f0;color:#64748b;font-size:11px;transition:all .25s}
+    .mbe8-step.on{color:#131b3a}.mbe8-step.on b{background:#5b54e6;color:#fff;box-shadow:0 4px 12px rgba(91,84,230,.35)}
+    .mbe8-step.done b{background:#10b981;color:#fff}.mbe8-step.done{color:#047857}
+    .mbe8-nchip{padding:5px 10px;border-radius:999px;border:1px solid #e2e8f0;background:#fff;font-size:11px;font-weight:700;color:#475569;transition:all .15s}
+    .mbe8-nchip:hover{border-color:#5b54e6;color:#5b54e6}.mbe8-nchip.on{background:#5b54e6;border-color:#5b54e6;color:#fff}
+    .mbe8-dot{width:18px;height:18px;border-radius:999px;background:#5b54e6;color:#fff;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+    .mbe8-card{background:#fff;border:1px solid #e2e8f0;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(15,23,42,.04);transition:transform .2s,box-shadow .2s,border-color .2s}
+    .mbe8-card:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(67,56,202,.25);border-color:#c7d2fe}
+    .mbe8-card.off{opacity:.6}.mbe8-card.off:hover{transform:none;box-shadow:none;border-color:#e2e8f0}
+    .mbe8-badge{position:absolute;top:10px;left:10px;padding:3px 9px;border-radius:999px;background:#fff;color:#4338ca;font-size:10.5px;font-weight:800;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+    body.dark-mode .mbe8-card{background:#12183a;border-color:#2a3266}
+    body.dark-mode .mbe8-nchip{background:#12183a;border-color:#2a3266;color:#cbd5e1}
+
+    /* ===== v9: ommaviy sahifalar (bron + yordam) — Liquid Glass ===== */
+    #publicBookingRoot, #publicSupportRoot {
+      background:
+        radial-gradient(110% 60% at 8% 0%, rgba(99,102,241,.18), transparent 60%),
+        radial-gradient(90% 55% at 100% 8%, rgba(56,189,248,.16), transparent 60%),
+        radial-gradient(80% 60% at 85% 100%, rgba(236,72,153,.10), transparent 60%),
+        radial-gradient(70% 50% at 0% 100%, rgba(16,185,129,.10), transparent 60%), #f3f5ff !important;
+    }
+    #publicBookingRoot .mbe-hero, #publicSupportRoot .mbe-hero {
+      background: radial-gradient(120% 90% at 8% 0%, #2a2f8c 0%, rgba(11,16,36,0) 60%), linear-gradient(160deg, #0b1024 0%, #101a45 55%, #0b1024 100%) !important;
+      isolation: isolate;
+    }
+    #publicBookingRoot .mbe-hero::after, #publicSupportRoot .mbe-hero::after {
+      content: ''; position: absolute; inset: -25%; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(34% 34% at 18% 30%, rgba(99,102,241,.8), transparent 70%),
+        radial-gradient(30% 30% at 84% 20%, rgba(56,189,248,.55), transparent 70%),
+        radial-gradient(34% 34% at 76% 90%, rgba(236,72,153,.42), transparent 70%),
+        radial-gradient(30% 30% at 12% 90%, rgba(16,185,129,.38), transparent 70%);
+      filter: blur(30px) saturate(1.25); animation: lgAurora 24s ease-in-out infinite alternate; opacity: .9;
+    }
+    #publicBookingRoot .mbe-hero > *, #publicSupportRoot .mbe-hero > * { position: relative; z-index: 2; }
+    #publicBookingRoot .mbe-hero .rh-brand-orb, #publicSupportRoot .mbe-hero .rh-brand-orb { display: none; }
+    #publicBookingRoot .mbe-glass-bar {
+      background: linear-gradient(160deg, rgba(255,255,255,.88), rgba(244,246,255,.74)) !important;
+      -webkit-backdrop-filter: blur(26px) saturate(1.7); backdrop-filter: blur(26px) saturate(1.7);
+      border: 1px solid rgba(255,255,255,.75) !important; border-radius: 24px !important;
+      box-shadow: inset 0 1.5px 0 rgba(255,255,255,.9), 0 24px 50px -22px rgba(30,41,100,.45) !important;
+      animation: lgRise .7s cubic-bezier(.2,.8,.2,1) both;
+    }
+    #publicBookingRoot .mbe-trust-card, #publicSupportRoot #supPubWifiCard {
+      background: rgba(255,255,255,.62) !important; border: 1px solid rgba(255,255,255,.8) !important; border-radius: 16px !important;
+      -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 8px 22px -14px rgba(30,41,100,.35) !important;
+    }
+    #publicBookingRoot .mbe8-card {
+      background: linear-gradient(165deg, rgba(255,255,255,.86), rgba(246,248,255,.7)); border: 1px solid rgba(255,255,255,.85); border-radius: 26px;
+      -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
+      box-shadow: inset 0 1.5px 0 rgba(255,255,255,.95), 0 18px 40px -22px rgba(30,41,100,.4);
+      animation: lgItem .6s cubic-bezier(.2,.8,.2,1) both;
+    }
+    #publicBookingRoot .mbe8-card:nth-child(2) { animation-delay: .06s; } #publicBookingRoot .mbe8-card:nth-child(3) { animation-delay: .12s; }
+    #publicBookingRoot .mbe8-card:nth-child(4) { animation-delay: .18s; } #publicBookingRoot .mbe8-card:nth-child(n+5) { animation-delay: .24s; }
+    #publicBookingRoot .mbe8-card:hover { transform: translateY(-3px); box-shadow: inset 0 1.5px 0 #fff, 0 26px 50px -24px rgba(67,56,202,.5); }
+    #publicBookingRoot .mbe8-card button:not([disabled]), #mbeSubmitBtn, #supPubSubmitBtn, #mbeSuccTgBtn + button {
+      background: linear-gradient(135deg, #6d66f2 0%, #5b54e6 55%, #4943d4 100%) !important; color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 12px 24px -10px rgba(91,84,230,.7) !important; border: 0;
+      transition: transform .18s, box-shadow .18s;
+    }
+    #publicBookingRoot .mbe8-card button:not([disabled]):hover, #mbeSubmitBtn:hover, #supPubSubmitBtn:hover { transform: translateY(-2px); }
+    #publicBookingRoot .mbe8-card button:not([disabled]):active, #mbeSubmitBtn:active, #supPubSubmitBtn:active { transform: scale(.97); }
+    #mbeCheckoutModal > div, #publicSupportRoot #supPubForm {
+      background: linear-gradient(165deg, rgba(255,255,255,.93), rgba(244,246,255,.86)) !important;
+      -webkit-backdrop-filter: blur(28px) saturate(1.7); backdrop-filter: blur(28px) saturate(1.7);
+      border: 1px solid rgba(255,255,255,.85) !important; border-radius: 28px !important;
+      box-shadow: inset 0 1.5px 0 #fff, 0 30px 70px -26px rgba(30,41,100,.55) !important;
+    }
+    #mbeCheckoutModal > div { border-radius: 28px 28px 0 0 !important; } @media (min-width:640px){ #mbeCheckoutModal > div { border-radius: 28px !important; } }
+    #publicBookingRoot input, #publicSupportRoot input, #publicSupportRoot textarea { background: rgba(255,255,255,.75); }
+    #publicSupportRoot .sup-cat-btn { border-radius: 18px; background: rgba(255,255,255,.7); transition: transform .18s, box-shadow .18s, border-color .18s; }
+    #publicSupportRoot .sup-cat-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -14px rgba(67,56,202,.5); }
+    #publicSupportRoot .sup-cat-btn.active { background: linear-gradient(160deg, #eef0ff, #e4e7ff); box-shadow: inset 0 1px 0 #fff, 0 10px 22px -12px rgba(91,84,230,.7); }
+    #publicSupportRoot #supPubWifiCard { background: rgba(255,255,255,.92) !important; }
+    .sup8-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .sup8-steps > div { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 10px 6px; border-radius: 16px; background: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.85); font-size: 10.5px; font-weight: 700; color: #475569; box-shadow: inset 0 1px 0 #fff; }
+    .sup8-steps b { width: 24px; height: 24px; border-radius: 99px; background: #5b54e6; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 11px; }
+    /* admin: murojaatlar */
+    .sup8-tk { border-left-width: 5px !important; border-radius: 18px !important; transition: box-shadow .2s, transform .2s; }
+    .sup8-tk:hover { box-shadow: 0 16px 34px -20px rgba(30,41,100,.45); }
+    .sup8-tk.s-new { border-left-color: #f43f5e !important; } .sup8-tk.s-in_progress { border-left-color: #f59e0b !important; } .sup8-tk.s-resolved { border-left-color: #10b981 !important; }
+    .sup8-chip { padding: 4px 10px; border-radius: 99px; background: #eef0ff; color: #4338ca; font-size: 10.5px; font-weight: 700; border: 1px solid #d8defa; transition: background .15s; }
+    .sup8-chip:hover { background: #dfe3ff; }
+    .sup8-how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 720px) { .sup8-how { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { #publicBookingRoot *, #publicSupportRoot * { animation: none !important; } }
   </style>
 </head>
 <body class="h-screen flex flex-col">
@@ -3373,6 +3465,15 @@
 
       <!-- TAB 5.6: QO'LLAB-QUVVATLASH (QR SO'ROV VA SHIKOYATLAR) -->
       <main id="tab-support" class="tab-content hidden flex-1 min-w-0 w-full overflow-y-auto p-5 space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div><div class="text-xs font-bold text-[#5b54e6]">Mehmonlar bilan aloqa</div>
+          <h2 class="text-2xl font-extrabold text-[#131b3a]">Qo‘llab-quvvatlash</h2>
+          <div class="text-xs text-slate-500">Mehmon xonadagi QR-kodni skanerlab so‘rov yuboradi — javobni shu yerda berasiz.</div></div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="openSupportQrModal()" class="px-3.5 py-2 rounded-xl bg-white border border-[#d8defa] text-[#131b3a] font-bold text-xs hover:bg-[#f4f5ff]">🖨️ QR-kodni chop etish</button>
+            <button type="button" onclick="fetchSupportTickets(true)" class="px-3.5 py-2 rounded-xl bg-[#5b54e6] hover:bg-[#4942d4] text-white font-bold text-xs shadow-sm">🔄 Yangilash</button>
+          </div>
+        </div>
         <!-- 4 ta Brand KPI Karta -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
           <div class="fin-kpi-card bg-gradient-to-br from-white to-rose-50/60 p-4 rounded-2xl border border-rose-200 shadow-sm">
@@ -3410,6 +3511,12 @@
             <div class="text-lg font-extrabold text-white mt-1.5">30 kun • Faol</div>
             <div class="text-[11px] text-teal-100/80 font-medium mt-1">Eski yopilganlar o‘zi tozalanadi</div>
           </div>
+        </div>
+
+        <div class="sup8-how bg-white/95 rounded-xl border border-[#d8defa] p-4">
+          <div class="flex gap-3"><span class="mbe8-dot" style="width:26px;height:26px;font-size:12px">1</span><div><div class="font-extrabold text-[#131b3a] text-sm">QR-kodni chop eting</div><div class="text-[11.5px] text-slate-500 mt-0.5">Quyidagi “QR-kod” tugmasi orqali. Har bir xonaga alohida QR ham chiqarish mumkin.</div></div></div>
+          <div class="flex gap-3"><span class="mbe8-dot" style="width:26px;height:26px;font-size:12px">2</span><div><div class="font-extrabold text-[#131b3a] text-sm">Mehmon so‘rov yuboradi</div><div class="text-[11.5px] text-slate-500 mt-0.5">Sochiq, tozalash, texnik muammo yoki shikoyat. Ro‘yxatdan o‘tish shart emas.</div></div></div>
+          <div class="flex gap-3"><span class="mbe8-dot" style="width:26px;height:26px;font-size:12px">3</span><div><div class="font-extrabold text-[#131b3a] text-sm">Siz javob berasiz</div><div class="text-[11.5px] text-slate-500 mt-0.5">Javobingiz mehmonning QR sahifasida ko‘rinadi. Hal bo‘lgach belgilab qo‘ying.</div></div></div>
         </div>
 
         <!-- QR-kod va Wi-Fi sozlamalari -->
@@ -4295,7 +4402,7 @@
             <div class="mt-3 flex flex-wrap items-center gap-2 text-[11.5px] font-medium text-indigo-100/90">
               <span id="mbeHotelAddrPill" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 border border-white/10"></span>
               <a id="mbeHotelPhonePill" href="#" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/10 transition"></a>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 border border-white/10">🕒 Check-in 14:00 • Check-out 12:00</span>
+              <span id="mbeTimesPill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 border border-white/10">🕒 Kirish 14:00 dan • Chiqish 12:00 gacha</span>
             </div>
           </div>
         </div>
@@ -4326,24 +4433,39 @@
       </div>
     </section>
 
+    <!-- v8: Qadamlar va tez tanlov -->
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 pt-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="mbe8-steps" aria-label="Qadamlar">
+          <div class="mbe8-step on"><b>1</b><span id="mbeStepT1">Sana</span></div>
+          <i></i>
+          <div class="mbe8-step"><b>2</b><span id="mbeStepT2">Xona</span></div>
+          <i></i>
+          <div class="mbe8-step"><b>3</b><span id="mbeStepT3">Ma’lumot</span></div>
+        </div>
+        <div class="flex items-center gap-1.5" id="mbeNightChips"></div>
+      </div>
+      <p id="mbeHow" class="mt-2.5 text-[11.5px] leading-relaxed text-slate-500"></p>
+    </section>
+
     <!-- Boutique Trust Strip -->
     <section class="max-w-4xl mx-auto px-4 sm:px-6 pt-5">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-[11.5px] font-semibold text-slate-600">
         <div class="mbe-trust-card flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs">
           <span class="w-6 h-6 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">✓</span>
-          <span id="mbeTrust1" class="truncate">0% komissiya</span>
+          <span id="mbeTrust1" class="leading-tight">0% komissiya</span>
         </div>
         <div class="mbe-trust-card flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs">
           <span class="w-6 h-6 rounded-lg bg-indigo-50 text-[#5b54e6] flex items-center justify-center shrink-0">⚡</span>
-          <span id="mbeTrust2" class="truncate">Tezkor tasdiqlash</span>
+          <span id="mbeTrust2" class="leading-tight">Tezkor tasdiqlash</span>
         </div>
         <div class="mbe-trust-card flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs">
           <span class="w-6 h-6 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">📶</span>
-          <span id="mbeTrust3" class="truncate">Bepul Wi-Fi</span>
+          <span id="mbeTrust3" class="leading-tight">Bepul Wi-Fi</span>
         </div>
         <div class="mbe-trust-card flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs">
           <span class="w-6 h-6 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">💳</span>
-          <span id="mbeTrust4" class="truncate">Joyida to‘lov</span>
+          <span id="mbeTrust4" class="leading-tight">Joyida to‘lov</span>
         </div>
       </div>
     </section>
@@ -4422,6 +4544,12 @@
             <div id="mbeSuccTitle" class="text-lg font-extrabold text-[#0f172a]">Bron arizangiz qabul qilindi!</div>
             <p id="mbeSuccSub" class="text-xs text-slate-500 mt-1">Mehmonxona administratori tez orada tasdiqlash uchun bog‘lanadi.</p>
           </div>
+          <div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-100 text-left text-[11.5px] text-slate-700 space-y-1.5">
+            <div id="mbeNextHead" class="font-extrabold text-[#131b3a]">Keyingi qadamlar</div>
+            <div class="flex gap-2"><span class="mbe8-dot">1</span><span id="mbeNext1">Administrator sizga telefon qiladi</span></div>
+            <div class="flex gap-2"><span class="mbe8-dot">2</span><span id="mbeNext2">Bron tasdiqlangach, xona sizniki</span></div>
+            <div class="flex gap-2"><span class="mbe8-dot">3</span><span id="mbeNext3">To‘lov — mehmonxonaga kelganda</span></div>
+          </div>
           <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-left text-xs space-y-1.5">
             <div class="flex justify-between"><span class="text-slate-500">Tasdiq kodi:</span><span id="mbeSuccCode" class="font-mono font-extrabold text-[#5b54e6]">RH-0000</span></div>
             <div class="flex justify-between"><span class="text-slate-500">Xona:</span><span id="mbeSuccRoom" class="font-bold text-[#0f172a]">-</span></div>
@@ -4429,7 +4557,9 @@
             <div class="flex justify-between pt-1.5 border-t border-slate-200"><span class="font-bold text-slate-700">Jami summa:</span><span id="mbeSuccTotal" class="font-extrabold text-emerald-600 tabular-nums">-</span></div>
           </div>
           <div class="flex flex-col gap-2">
-            <a id="mbeSuccTgBtn" href="#" target="_blank" class="hidden w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs transition">✈️ Telegram orqali yozish</a>
+            <a id="mbeSuccCallBtn" href="#" class="hidden w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition text-center">📞 Mehmonxonaga qo‘ng‘iroq</a>
+            <button type="button" id="mbeSuccCopyBtn" onclick="mbeCopyCode()" class="w-full py-2.5 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-[#4338ca] font-bold text-xs transition">📋 Kodni nusxalash</button>
+            <a id="mbeSuccTgBtn" href="#" target="_blank" class="hidden w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs transition text-center">✈️ Telegram orqali yozish</a>
             <button type="button" onclick="closeMbeCheckout()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition">Tayyor</button>
           </div>
         </div>
@@ -4482,6 +4612,12 @@
           </div>
         </div>
         <button type="button" onclick="copyPubWifiPass()" class="px-3 py-1.5 rounded-xl bg-[#eef0ff] hover:bg-[#dfe3ff] text-[#5b54e6] font-bold text-xs shrink-0 transition">Parolni nusxalash</button>
+      </div>
+
+      <div class="sup8-steps" id="supPubSteps">
+        <div><b>1</b><span id="supStep1">Turini tanlang</span></div>
+        <div><b>2</b><span id="supStep2">Yozing va yuboring</span></div>
+        <div><b>3</b><span id="supStep3">Javob shu yerda</span></div>
       </div>
 
       <!-- Request Form Card -->
@@ -12479,6 +12615,56 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       }
     };
 
+    Object.assign(MBE_I18N.uz, {
+      trust1: '0% komissiya', trust2: 'Qo‘ng‘iroq bilan tasdiq', trust3: 'Narx oldindan aniq', trust4: 'Joyida to‘lov',
+      emptyRooms: 'Hozircha xonalar kiritilmagan.', payNote: 'Oldindan to‘lov yo‘q • To‘lov mehmonxonada',
+      submitBtn: 'Bron so‘rovini yuborish →', stepT: ['Sana', 'Xona', 'Ma’lumot'], nightsTxt: n => (n === 1 ? '1 tun' : n + ' tun'),
+      how: 'Sanani tanlang → xonani tanlang → ismingiz va telefoningizni yozing. Bu hozircha so‘rov: administrator sizga telefon qilib tasdiqlaydi. Oldindan pul to‘lamaysiz.',
+      timesFmt: 'Kirish 14:00 dan • Chiqish 12:00 gacha', leftFew: n => `Faqat ${n} ta qoldi`, cheapest: 'Eng arzon', fits: 'Sizga mos', noFit: n => `Bu xona ${n} kishigacha. Mehmonlar ko‘p bo‘lsa, ikkita so‘rov yuboring yoki qo‘ng‘iroq qiling.`,
+      noFitAll: 'Bu mehmonlar soniga bitta xona yetmaydi. Iltimos, mehmonxonaga qo‘ng‘iroq qiling.', callUs: '📞 Qo‘ng‘iroq qilish', wifi: 'Wi-Fi',
+      phoneErr: 'Telefon raqamini to‘liq yozing (kamida 9 ta raqam).', sendErr: 'Yuborishda xatolik yuz berdi. Iltimos, telefon orqali bog‘laning.',
+      nextHead: 'Keyingi qadamlar', next: ['Administrator sizga telefon qiladi', 'Bron tasdiqlangach, xona sizniki', 'To‘lov — mehmonxonaga kelganda'], call: '📞 Mehmonxonaga qo‘ng‘iroq', copy: '📋 Kodni nusxalash', copied: '✓ Nusxalandi',
+      pickRoom: 'Xonani tanlang', codeLbl: 'Tasdiq kodi:', selectBtn: 'Tanlash →', phoneHint: 'Administrator shu raqamga qo‘ng‘iroq qiladi'
+    });
+    Object.assign(MBE_I18N.ru, {
+      trust2: 'Подтверждает администратор', trust3: 'Цена известна заранее', payNote: 'Без предоплаты • Оплата в отеле',
+      submitBtn: 'Отправить заявку →', stepT: ['Даты', 'Номер', 'Данные'], nightsTxt: n => n + ' ноч.',
+      how: 'Выберите даты → номер → укажите имя и телефон. Это пока заявка: администратор позвонит и подтвердит. Предоплаты нет.',
+      timesFmt: 'Заезд с 14:00 • Выезд до 12:00', leftFew: n => `Осталось ${n}`, cheapest: 'Самый выгодный', fits: 'Подходит',
+      noFit: n => `Номер до ${n} чел. Если гостей больше, отправьте две заявки или позвоните.`,
+      noFitAll: 'На такое число гостей одного номера не хватит. Пожалуйста, позвоните в отель.', callUs: '📞 Позвонить', wifi: 'Wi-Fi',
+      phoneErr: 'Введите номер полностью (минимум 9 цифр).', sendErr: 'Не удалось отправить. Пожалуйста, позвоните в отель.',
+      nextHead: 'Что дальше', next: ['Администратор позвонит вам', 'После подтверждения номер за вами', 'Оплата — по приезду в отель'], call: '📞 Позвонить в отель', copy: '📋 Скопировать код', copied: '✓ Скопировано',
+      pickRoom: 'Выберите номер', codeLbl: 'Код брони:', selectBtn: 'Выбрать →', phoneHint: 'Администратор позвонит на этот номер'
+    });
+    Object.assign(MBE_I18N.en, {
+      trust2: 'Confirmed by the hotel', trust3: 'Clear price upfront', payNote: 'No prepayment • Pay at the hotel',
+      submitBtn: 'Send booking request →', stepT: ['Dates', 'Room', 'Details'], nightsTxt: n => (n === 1 ? '1 night' : n + ' nights'),
+      how: 'Pick dates → pick a room → enter your name and phone. This is a request for now: the hotel will call you to confirm. No prepayment.',
+      timesFmt: 'Check-in from 14:00 • Check-out by 12:00', leftFew: n => `Only ${n} left`, cheapest: 'Lowest price', fits: 'Good fit',
+      noFit: n => `This room sleeps up to ${n}. For larger groups, send two requests or call us.`,
+      noFitAll: 'One room cannot fit this many guests. Please call the hotel.', callUs: '📞 Call us', wifi: 'Wi-Fi',
+      phoneErr: 'Please enter the full phone number (at least 9 digits).', sendErr: 'Could not send. Please call the hotel.',
+      nextHead: 'What happens next', next: ['The hotel will call you', 'Once confirmed, the room is yours', 'Pay when you arrive at the hotel'], call: '📞 Call the hotel', copy: '📋 Copy code', copied: '✓ Copied',
+      pickRoom: 'Choose a room', codeLbl: 'Booking code:', selectBtn: 'Select →', phoneHint: 'The hotel will call this number'
+    });
+    let mbeStepNow = 1;
+    function mbeSetStep(n) {
+      mbeStepNow = n;
+      document.querySelectorAll('.mbe8-step').forEach((el, i) => { el.classList.toggle('on', i + 1 === n); el.classList.toggle('done', i + 1 < n); });
+    }
+    function setMbeNights(n) {
+      const inEl = document.getElementById('mbeCheckIn'), outEl = document.getElementById('mbeCheckOut');
+      if (!inEl || !inEl.value) return;
+      outEl.value = addDays(inEl.value, n);
+      renderMbeRooms();
+    }
+    function mbeCopyCode() {
+      const t = MBE_I18N[mbePublicState.lang] || MBE_I18N.uz;
+      const code = (document.getElementById('mbeSuccCode') || {}).textContent || '';
+      const done = () => { const b = document.getElementById('mbeSuccCopyBtn'); if (b) { b.textContent = t.copied; setTimeout(() => { b.textContent = t.copy; }, 1800); } };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, done); else done();
+    }
     function setMbeLang(lang) {
       if (!MBE_I18N[lang]) return;
       mbePublicState.lang = lang;
@@ -12523,6 +12709,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       const today = toIsoDate(new Date());
       if (inEl.value < today) inEl.value = today;
       if (outEl.value <= inEl.value) outEl.value = addDays(inEl.value, 1);
+      mbeSetStep(2);
       renderMbeRooms();
     }
 
@@ -12539,99 +12726,92 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       const nights = diffNights(cIn, cOut);
       const nBadge = document.getElementById('mbeNightsBadge');
       if (nBadge) nBadge.textContent = `${nights} ${t.night}`;
+      // qadamlar, matnlar
+      const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      (t.stepT || []).forEach((v, i) => setT('mbeStepT' + (i + 1), v));
+      setT('mbeHow', t.how || '');
+      setT('mbeNextHead', t.nextHead); (t.next || []).forEach((v, i) => setT('mbeNext' + (i + 1), v));
+      setT('mbeSuccCopyBtn', t.copy); setT('mbeSuccCallBtn', t.call);
+      const chipsEl = document.getElementById('mbeNightChips');
+      if (chipsEl && t.nightsTxt) chipsEl.innerHTML = [1, 2, 3, 5, 7].map(n => `<button type="button" onclick="setMbeNights(${n})" class="mbe8-nchip ${n === nights ? 'on' : ''}">${t.nightsTxt(n)}</button>`).join('');
+      const hp = String((mbePublicState.info && mbePublicState.info.phone) || '');
 
       if (mbePublicState.info && mbePublicState.info.enabled === false) {
         grid.innerHTML = `<div class="md:col-span-2 p-10 rounded-2xl bg-white border border-slate-200 text-center text-sm font-semibold text-slate-500">${t.closedMsg}</div>`;
         return;
       }
 
-      // Group rooms by category (name + beds + price)
       const groupsMap = new Map();
       (mbePublicState.rooms || []).forEach(r => {
         const key = `${r.name}|${r.beds}|${r.price}`;
-        if (!groupsMap.has(key)) {
-          groupsMap.set(key, { name: r.name, beds: Number(r.beds) || 2, price: Number(r.price) || 0, photo: r.photo || '', rooms: [] });
-        } else if (!groupsMap.get(key).photo && r.photo) {
-          groupsMap.get(key).photo = r.photo;
-        }
+        if (!groupsMap.has(key)) groupsMap.set(key, { name: r.name, beds: Number(r.beds) || 2, price: Number(r.price) || 0, photo: r.photo || '', rooms: [] });
+        else if (!groupsMap.get(key).photo && r.photo) groupsMap.get(key).photo = r.photo;
         groupsMap.get(key).rooms.push(r);
       });
-
-      const cats = [...groupsMap.values()].sort((a, b) => a.price - b.price);
+      const guests = mbePublicState.guests;
+      const cats = [...groupsMap.values()].map(c => {
+        c.free = c.rooms.filter(r => isMbeRoomFree(r.id, cIn, cOut));
+        c.fit = c.beds >= guests;
+        return c;
+      }).sort((x, y) => ((y.free.length > 0) - (x.free.length > 0)) || ((y.fit) - (x.fit)) || (x.price - y.price));
       const sumEl = document.getElementById('mbeAvailSummary');
-      if (sumEl) sumEl.textContent = `${cats.length} ${t.availCount}`;
+      if (sumEl) sumEl.textContent = `${cats.filter(c => c.free.length).length} / ${cats.length} ${t.availCount}`;
 
       if (!cats.length) {
-        grid.innerHTML = `<div class="md:col-span-2 p-10 rounded-2xl bg-white border border-slate-200 text-center text-sm text-slate-400">Hozircha xonalar kiritilmagan.</div>`;
+        grid.innerHTML = `<div class="md:col-span-2 p-10 rounded-2xl bg-white border border-slate-200 text-center text-sm text-slate-400">${t.emptyRooms}</div>`;
         return;
       }
+      const availCats = cats.filter(c => c.free.length > 0);
+      const minPrice = availCats.length > 1 ? Math.min(...availCats.map(c => c.price)) : -1;
+      const anyFit = availCats.some(c => c.fit);
+      const callLink = hp ? `<a href="tel:${hp.replace(/[^\d+]/g, '')}" class="inline-flex mt-2 px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">${t.callUs}</a>` : '';
+      const wifiOn = Boolean(mbePublicState.info && mbePublicState.info.wifiName);
+      const pals = ['from-[#1e1b4b] via-[#312e81] to-[#4338ca]', 'from-[#0f172a] via-[#1e293b] to-[#334155]', 'from-[#064e3b] via-[#065f46] to-[#047857]', 'from-[#1e293b] via-[#3b0764] to-[#5b21b6]'];
+      const money = n => Number(n).toLocaleString('ru-RU');
 
-      const cardPalettes = [
-        'from-[#1e1b4b] via-[#312e81] to-[#4338ca]',
-        'from-[#0f172a] via-[#1e293b] to-[#334155]',
-        'from-[#064e3b] via-[#065f46] to-[#047857]',
-        'from-[#1e293b] via-[#3b0764] to-[#5b21b6]'
-      ];
+      const notice = (availCats.length && !anyFit)
+        ? `<div class="md:col-span-2 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-[12px] text-amber-900 font-semibold">⚠️ ${t.noFitAll}<br>${callLink}</div>` : '';
 
-      grid.innerHTML = cats.map((cat, idx) => {
-        const freeRooms = cat.rooms.filter(r => isMbeRoomFree(r.id, cIn, cOut));
-        const fitsGuests = cat.beds >= mbePublicState.guests;
-        const canBook = freeRooms.length > 0;
-        const totalPrice = nights * cat.price;
-        const pal = cardPalettes[idx % cardPalettes.length];
-        const statusPill = canBook
-          ? `<span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-[10.5px] font-bold">${freeRooms.length} ${t.freeLeft}</span>`
-          : `<span class="px-2.5 py-1 rounded-full bg-rose-500/25 text-rose-200 border border-rose-400/30 text-[10.5px] font-bold">${t.soldOut}</span>`;
-
-        const headerBlock = cat.photo
-          ? `<div onclick="openMbePhotoLightbox(this)" data-photo="${cat.photo}" data-caption="${escHtml(cat.name)}" class="relative h-48 bg-slate-900 overflow-hidden cursor-zoom-in group">
-               <img src="${cat.photo}" alt="${escHtml(cat.name)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-               <div class="absolute inset-0 bg-gradient-to-t from-[#0b1024]/85 via-[#0b1024]/20 to-black/25"></div>
-               <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                 <span class="px-2.5 py-0.5 rounded-lg bg-black/45 backdrop-blur-sm text-white text-[10.5px] font-bold">${t.capFmt(cat.beds)}</span>
-                 ${statusPill}
-               </div>
-               <div class="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between gap-2 text-white">
-                 <div>
-                   <h3 class="text-lg font-extrabold tracking-tight drop-shadow-xs">${escHtml(cat.name)}</h3>
-                   <div class="flex flex-wrap gap-1.5 mt-1 text-[10px] font-semibold text-white/90">
-                     <span class="px-2 py-0.5 rounded-md bg-white/15 backdrop-blur-xs">Wi-Fi</span>
-                     <span class="px-2 py-0.5 rounded-md bg-white/15 backdrop-blur-xs">AC</span>
-                     <span class="px-2 py-0.5 rounded-md bg-white/15 backdrop-blur-xs">24/7</span>
-                   </div>
-                 </div>
-                 <span class="px-2 py-1 rounded-lg bg-black/45 backdrop-blur-xs text-[10px] font-bold text-white/90 shrink-0">🔍</span>
-               </div>
+      grid.innerHTML = notice + cats.map((cat, idx) => {
+        const canBook = cat.free.length > 0;
+        const dorm = (cat.price > 0 && cat.price <= 120000) || /hostel|umumiy|dorm|koyka|bunk|obsh|общ|койк/i.test(cat.name || '');
+        const total = nights * cat.price;
+        const pill = !canBook
+          ? `<span class="px-2.5 py-1 rounded-full bg-rose-500/25 text-rose-100 border border-rose-300/30 text-[10.5px] font-bold">${t.soldOut}</span>`
+          : (cat.free.length <= 2
+            ? `<span class="px-2.5 py-1 rounded-full bg-amber-400/90 text-amber-950 text-[10.5px] font-extrabold">🔥 ${t.leftFew(cat.free.length)}</span>`
+            : `<span class="px-2.5 py-1 rounded-full bg-emerald-500/25 text-emerald-100 border border-emerald-300/30 text-[10.5px] font-bold">${cat.free.length} ${t.freeLeft}</span>`);
+        const badge = (canBook && cat.price === minPrice) ? `<span class="mbe8-badge">💰 ${t.cheapest}</span>` : ((canBook && cat.fit && idx === 0 && availCats.length > 1) ? `<span class="mbe8-badge">✨ ${t.fits}</span>` : '');
+        const head = cat.photo
+          ? `<div onclick="openMbePhotoLightbox(this)" data-photo="${cat.photo}" data-caption="${escHtml(cat.name)}" class="relative h-44 bg-slate-900 overflow-hidden cursor-zoom-in group">
+               <img src="${cat.photo}" alt="${escHtml(cat.name)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+               <div class="absolute inset-0 bg-gradient-to-t from-[#0b1024]/80 via-transparent to-black/20"></div>
+               ${badge}
+               <div class="absolute top-3 right-3">${pill}</div>
+               <div class="absolute bottom-3 left-3.5 right-3.5 text-white"><h3 class="text-lg font-extrabold tracking-tight drop-shadow">${escHtml(cat.name)}</h3></div>
              </div>`
-          : `<div class="p-4 bg-gradient-to-br ${pal} text-white relative overflow-hidden">
-               <div class="flex items-center justify-between gap-2">
-                 <span class="px-2.5 py-0.5 rounded-lg bg-white/15 text-[10.5px] font-bold">${t.capFmt(cat.beds)}</span>
-                 ${statusPill}
-               </div>
-               <h3 class="text-lg font-extrabold tracking-tight mt-4">${escHtml(cat.name)}</h3>
-               <div class="flex flex-wrap gap-1.5 mt-2.5 text-[10px] font-semibold text-white/85">
-                 <span class="px-2 py-0.5 rounded-md bg-white/10">Wi-Fi</span>
-                 <span class="px-2 py-0.5 rounded-md bg-white/10">AC</span>
-                 <span class="px-2 py-0.5 rounded-md bg-white/10">24/7 Reception</span>
-               </div>
+          : `<div class="relative p-4 pb-5 bg-gradient-to-br ${pals[idx % pals.length]} text-white">
+               ${badge ? `<div class="mb-3">${badge.replace('class="mbe8-badge"', 'class="mbe8-badge" style="position:static;display:inline-block"')}</div>` : ''}
+               <div class="flex justify-end">${pill}</div>
+               <h3 class="text-lg font-extrabold tracking-tight mt-2">${escHtml(cat.name)}</h3>
              </div>`;
-
-        return `<article class="mbe-room-card flex flex-col justify-between ${!canBook ? 'opacity-65' : ''}">
-          ${headerBlock}
-          <div class="p-4 space-y-2.5">
-            ${(cat.price > 0 && cat.price <= 120000) || /hostel|umumiy|dorm|koyka|bunk|obsh|общ|койк/i.test(cat.name || '')
-              ? `<div class="px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200/90 text-amber-900 text-[11px] font-bold leading-snug">${t.dormBadge}</div>`
-              : ''}
-            <div class="flex items-end justify-between gap-3">
-            <div>
-              <div class="text-base font-extrabold text-[#0f172a] tabular-nums">${cat.price.toLocaleString('ru-RU')} <span class="text-xs font-semibold text-slate-400">${t.currency} ${((cat.price > 0 && cat.price <= 120000) || /hostel|umumiy|dorm|koyka|bunk|obsh|общ|койк/i.test(cat.name || '')) ? t.perBedNight : t.perNight}</span></div>
-              <div class="text-[11px] font-semibold text-[#5b54e6] mt-0.5 tabular-nums">${nights} ${t.totalFor} ${Number(totalPrice).toLocaleString('ru-RU')} ${t.currency}</div>
-              ${!fitsGuests && canBook ? `<div class="text-[10px] text-amber-600 font-semibold mt-0.5">${t.smallRoomWarn(cat.beds)}</div>` : ''}
+        return `<article class="mbe8-card ${canBook ? '' : 'off'}">
+          ${head}
+          <div class="p-4 flex flex-col gap-2.5 grow">
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold text-slate-600">
+              <span class="px-2 py-1 rounded-lg bg-slate-100">👥 ${t.capFmt(cat.beds)}</span>
+              ${wifiOn ? `<span class="px-2 py-1 rounded-lg bg-slate-100">📶 ${t.wifi}</span>` : ''}
+              <span class="px-2 py-1 rounded-lg ${cat.fit ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${cat.fit ? '✓ ' + guests + ' ' + t.guestsUnit : '⚠ ' + guests + ' ' + t.guestsUnit}</span>
             </div>
-            <button type="button" ${canBook ? `onclick="openMbeCheckout('${escHtml(cat.name).replace(/'/g, "\\'")}', '${freeRooms[0].id}', ${cat.price})"` : 'disabled'}
-              class="px-4 py-2.5 rounded-xl text-xs font-bold transition shrink-0 ${canBook ? 'bg-[#5b54e6] hover:bg-[#4942d4] text-white shadow-xs' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}">
-              ${t.selectBtn}
-            </button>
+            ${dorm ? `<div class="px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200/90 text-amber-900 text-[11px] font-bold leading-snug">${t.dormBadge}</div>` : ''}
+            ${(!cat.fit && canBook) ? `<div class="text-[11px] text-amber-700 font-semibold leading-snug">${t.noFit(cat.beds)}</div>` : ''}
+            <div class="mt-auto pt-1 flex items-end justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-xl font-extrabold text-[#0f172a] tabular-nums leading-none">${money(cat.price)} <span class="text-[11px] font-semibold text-slate-400">${t.currency} ${dorm ? t.perBedNight : t.perNight}</span></div>
+                <div class="text-[11.5px] font-bold text-[#5b54e6] mt-1.5 tabular-nums">${t.nightsTxt ? t.nightsTxt(nights) : nights} · ${money(total)} ${t.currency}</div>
+              </div>
+              <button type="button" ${canBook ? `onclick="openMbeCheckout('${escHtml(cat.name).replace(/'/g, "\\'")}', '${cat.free[0].id}', ${cat.price})"` : 'disabled'}
+                class="px-5 py-3 rounded-xl text-xs font-extrabold transition shrink-0 ${canBook ? 'bg-[#5b54e6] hover:bg-[#4942d4] text-white shadow-md' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}">${t.selectBtn}</button>
             </div>
           </div>
         </article>`;
@@ -12658,10 +12838,12 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       document.getElementById('mbeSuccessBox').classList.add('hidden');
       document.getElementById('mbeFormError').classList.add('hidden');
       document.getElementById('mbeCheckoutModal').classList.remove('hidden');
+      mbeSetStep(3);
     }
 
     function closeMbeCheckout() {
       document.getElementById('mbeCheckoutModal').classList.add('hidden');
+      mbeSetStep(2);
     }
 
     function selectMbeArrivalTime(tm, btn) {
@@ -12682,6 +12864,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       const t = MBE_I18N[mbePublicState.lang] || MBE_I18N.uz;
 
       if (!guestName || !phone) return;
+      if (phone.replace(/\D/g, '').length < 9) { errBox.textContent = t.phoneErr; errBox.classList.remove('hidden'); return; }
       errBox.classList.add('hidden');
       btn.disabled = true;
       btn.textContent = t.sending;
@@ -12723,6 +12906,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
         document.getElementById('mbeSuccTotal').textContent = formatMoney(sel.total);
 
         const hPhone = String((mbePublicState.info && mbePublicState.info.phone) || '').replace(/[^\d+]/g, '');
+        { const cb = document.getElementById('mbeSuccCallBtn'); if (cb) { if (hPhone) { cb.href = 'tel:' + hPhone; cb.classList.remove('hidden'); } else cb.classList.add('hidden'); } }
         const tgBtn = document.getElementById('mbeSuccTgBtn');
         if (tgBtn && hPhone) {
           tgBtn.href = `https://t.me/${hPhone}`;
@@ -12730,7 +12914,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
         }
         e.target.reset();
       } catch (err) {
-        errBox.textContent = 'Yuborishda xatolik yuz berdi. Iltimos, telefon orqali bog‘laning.';
+        errBox.textContent = t.sendErr;
         errBox.classList.remove('hidden');
       } finally {
         btn.disabled = false;
@@ -12951,15 +13135,37 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       } catch (e) {}
     }
 
+    function supAge(iso) {
+      const ms = iso ? (Date.now() - new Date(iso).getTime()) : NaN;
+      if (!isFinite(ms) || ms < 0) return { txt: '', min: 0 };
+      const m = Math.floor(ms / 60000);
+      if (m < 1) return { txt: 'hozirgina', min: m };
+      if (m < 60) return { txt: m + ' daq oldin', min: m };
+      if (m < 1440) return { txt: Math.floor(m / 60) + ' soat oldin', min: m };
+      return { txt: Math.floor(m / 1440) + ' kun oldin', min: m };
+    }
+    const SUP_QUICK = ['Hozir yuboramiz 👍', 'Xodimimiz yo‘lda', 'Uzr, tez orada hal qilamiz', 'Rahmat, qabul qildik'];
+    function supQuick(key, text) {
+      const inp = document.getElementById('supReplyInp_' + key);
+      if (inp) { inp.value = text; inp.focus(); }
+    }
     function renderSupportTicketsList() {
       const box = document.getElementById('supportTicketsList');
       if (!box) return;
+      const order = { new: 0, in_progress: 1, resolved: 2 };
+      const isComp = t => String(t.category || '').toLowerCase().includes('shikoyat');
       const filtered = supportTickets.filter(t => {
         const st = t.status || 'new';
         return activeSupportFilter === 'ALL' || st === activeSupportFilter;
-      });
+      }).sort((x, y) => (order[x.status || 'new'] - order[y.status || 'new']) || (isComp(y) - isComp(x)) || String(y.createdAt || '').localeCompare(String(x.createdAt || '')));
       if (!filtered.length) {
-        box.innerHTML = `<div class="p-10 text-center text-slate-400 font-semibold">Ushbu filtr bo‘yicha murojaatlar topilmadi ✓</div>`;
+        const none = !supportTickets.length;
+        box.innerHTML = `<div class="py-10 px-4 text-center">
+          <div class="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-[#eef0ff] to-[#e0f7f3] border border-[#d8defa] flex items-center justify-center text-3xl">${none ? '🛎️' : '✅'}</div>
+          <div class="mt-3 font-extrabold text-[#131b3a] text-base">${none ? 'Hozircha murojaat yo‘q' : 'Bu bo‘limda murojaat yo‘q'}</div>
+          <div class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">${none ? 'Mehmonlar QR-kodni skanerlab so‘rov yuborganda, shu yerda darhol ko‘rinadi. Birinchi navbatda QR-kodni chop etib, xonalarga qo‘ying.' : 'Boshqa bo‘limni tanlang yoki ro‘yxatni yangilang.'}</div>
+          ${none ? '<button type="button" onclick="openSupportQrModal()" class="mt-4 px-4 py-2 rounded-xl bg-[#5b54e6] hover:bg-[#4942d4] text-white font-bold text-xs shadow-sm">🖨️ QR-kodni chop etish</button>' : ''}
+        </div>`;
         return;
       }
 
@@ -12969,58 +13175,62 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
           ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-extrabold text-[10.5px]">✅ Hal qilindi</span>`
           : (st === 'in_progress'
             ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-extrabold text-[10.5px]">⏳ Jarayonda</span>`
-            : `<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 font-extrabold text-[10.5px] animate-pulse">🔴 Yangi</span>`);
-        const isComplaint = String(t.category || '').toLowerCase().includes('shikoyat');
-        const catBadge = `<span class="px-2 py-0.5 rounded-lg ${isComplaint ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-[#eef0ff] text-[#5b54e6] border-indigo-200'} border font-bold text-[10.5px]">${escHtml(t.category || 'Murojaat')}</span>`;
+            : `<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 font-extrabold text-[10.5px]">🔴 Yangi</span>`);
+        const isComplaint = isComp(t);
+        const cat = String(t.category || 'Murojaat');
+        const catIc = /tozal/i.test(cat) ? '🧹' : /sochiq|choyshab/i.test(cat) ? '🧺' : /texnik/i.test(cat) ? '🔧' : /wi-?fi/i.test(cat) ? '📶' : isComplaint ? '⚠️' : '💬';
+        const catBadge = `<span class="px-2 py-0.5 rounded-lg ${isComplaint ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-[#eef0ff] text-[#5b54e6] border-indigo-200'} border font-bold text-[10.5px]">${catIc} ${escHtml(cat)}</span>`;
         const cleanTel = String(t.phone || '').replace(/[^\d+]/g, '');
-        const createdShort = t.createdAt ? String(t.createdAt).slice(0, 16).replace('T', ' ') : '';
+        const age = supAge(t.createdAt);
+        const wait = (st !== 'resolved' && age.min >= 30)
+          ? `<span class="px-2 py-0.5 rounded-full bg-rose-600 text-white font-bold text-[10px]">⏰ ${age.txt} kutmoqda</span>`
+          : (age.txt ? `<span class="text-[11px] text-slate-400 font-semibold">🕒 ${age.txt}</span>` : '');
         const replies = Array.isArray(t.replies) ? t.replies : (t.replies ? Object.values(t.replies) : []);
         const repliesHtml = replies.length
-          ? `<div class="mt-2.5 space-y-1.5 pl-3 border-l-2 border-[#5b54e6]/40">${replies.map(rp => `
-              <div class="p-2 rounded-lg bg-[#f5f6ff] text-[11.5px]">
+          ? `<div class="space-y-1.5 pl-3 border-l-2 border-[#5b54e6]/40">${replies.map(rp => `
+              <div class="p-2 rounded-xl bg-[#f5f6ff] text-[11.5px]">
                 <div class="flex items-center justify-between gap-2 text-[10px] text-slate-500 font-semibold">
                   <span class="text-[#5b54e6] font-bold">👤 ${escHtml(rp.by || 'Admin')}</span>
                   <span>${escHtml(rp.at || '')}</span>
                 </div>
                 <div class="text-[#131b3a] font-medium mt-0.5">${escHtml(rp.text || '')}</div>
-              </div>`).join('')}</div>`
-          : '';
+              </div>`).join('')}</div>` : '';
+        const k = t.ticketKey;
+        const quick = st !== 'resolved' ? `<div class="flex flex-wrap gap-1.5">${SUP_QUICK.map(q => `<button type="button" onclick="supQuick('${k}', '${q.replace(/'/g, "\\'")}')" class="sup8-chip">${q}</button>`).join('')}</div>` : '';
 
-        return `<article class="rh-ticket-card p-4 rounded-2xl border ${st === 'resolved' ? 'border-slate-200 bg-slate-50/50 opacity-90' : (isComplaint ? 'border-rose-300 bg-rose-50/20' : 'border-slate-200 bg-white')} space-y-3">
+        return `<article class="rh-ticket-card sup8-tk s-${st} p-4 border ${st === 'resolved' ? 'border-slate-200 bg-slate-50/60' : (isComplaint ? 'border-rose-200 bg-rose-50/30' : 'border-slate-200 bg-white')} space-y-3">
           <div class="flex flex-wrap items-start justify-between gap-2">
-            <div class="space-y-1">
+            <div class="space-y-1.5">
               <div class="flex flex-wrap items-center gap-1.5">
-                <span class="px-2 py-0.5 rounded-lg bg-[#131b3a] text-white font-extrabold text-[11px]">Xona № ${escHtml(t.room || '-')}</span>
-                ${catBadge}
-                ${stBadge}
-                <span class="text-[10.5px] font-mono text-slate-400 font-bold">${escHtml(t.code || '')}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-[#131b3a] text-white font-extrabold text-xs">Xona ${escHtml(t.room || '-')}</span>
+                ${catBadge}${stBadge}${wait}
               </div>
               <div class="text-[11px] text-slate-500 font-medium">
-                👤 <b class="text-[#131b3a]">${escHtml(t.guestName || 'Mehmon')}</b> • 🕒 ${escHtml(createdShort)}
-                ${t.resolvedBy ? ` • ✅ <b>${escHtml(t.resolvedBy)}</b> (${escHtml(t.resolvedAt || '')})` : ''}
+                👤 <b class="text-[#131b3a]">${escHtml(t.guestName || 'Mehmon')}</b>
+                <span class="text-slate-300">•</span> <span class="font-mono text-slate-400">${escHtml(t.code || '')}</span>
+                ${t.resolvedBy ? ` <span class="text-slate-300">•</span> ✅ <b>${escHtml(t.resolvedBy)}</b> (${escHtml(t.resolvedAt || '')})` : ''}
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
-              ${cleanTel ? `<a href="tel:${cleanTel}" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 font-semibold text-[11px]">📞 ${escHtml(t.phone)}</a>` : ''}
-              ${cleanTel ? `<a href="https://t.me/${cleanTel}" target="_blank" class="px-2.5 py-1 rounded-lg bg-sky-50 border border-sky-200 text-sky-700 font-semibold text-[11px]">✈️ TG</a>` : ''}
+              ${cleanTel ? `<a href="tel:${cleanTel}" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 font-semibold text-[11px]">📞 ${escHtml(t.phone)}</a>` : ''}
+              ${cleanTel ? `<a href="https://t.me/${cleanTel}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-sky-50 border border-sky-200 text-sky-700 font-semibold text-[11px]">✈️ TG</a>` : ''}
             </div>
           </div>
 
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs font-medium text-[#131b3a] leading-relaxed">
-            ${escHtml(t.message || '')}
-          </div>
+          <div class="p-3 rounded-xl bg-white/80 border border-slate-200/80 text-[13px] font-medium text-[#131b3a] leading-relaxed">${escHtml(t.message || '')}</div>
 
           ${repliesHtml}
+          ${quick}
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
-            <form onsubmit="replySupportTicket(event, '${t.ticketKey}')" class="flex-1 min-w-[220px] flex items-center gap-1.5">
-              <input type="text" id="supReplyInp_${t.ticketKey}" required placeholder="Mehmonga javob yozing (QR sahifasida ko‘rinadi)..." class="flex-1 px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-[#5b54e6]/30" />
-              <button type="submit" class="px-3 py-1.5 rounded-xl bg-[#5b54e6] hover:bg-[#4942d4] text-white font-bold text-[11px] shrink-0 transition">📩 Javob qaytarish</button>
+            <form onsubmit="replySupportTicket(event, '${k}')" class="flex-1 min-w-[220px] flex items-center gap-1.5">
+              <input type="text" id="supReplyInp_${k}" required placeholder="Mehmonga javob yozing (QR sahifasida ko‘rinadi)..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-[#5b54e6]/30" />
+              <button type="submit" class="px-3.5 py-2 rounded-xl bg-[#5b54e6] hover:bg-[#4942d4] text-white font-bold text-[11px] shrink-0 transition">📩 Javob</button>
             </form>
             <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-              ${st === 'new' ? `<button type="button" onclick="updateSupportTicketStatus('${t.ticketKey}', 'in_progress')" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold text-[11px] transition">⏳ Jarayonga olish</button>` : ''}
-              ${st !== 'resolved' ? `<button type="button" onclick="updateSupportTicketStatus('${t.ticketKey}', 'resolved')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] shadow-xs transition">✅ Hal qilindi / Bartaraf etildi</button>` : `<button type="button" onclick="updateSupportTicketStatus('${t.ticketKey}', 'in_progress')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] transition">🔄 Qayta ochish</button>`}
-              ${isHotelChiefAdmin() ? `<button type="button" onclick="deleteSupportTicket('${t.ticketKey}')" title="O‘chirish" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold text-[11px]">🗑</button>` : ''}
+              ${st === 'new' ? `<button type="button" onclick="updateSupportTicketStatus('${k}', 'in_progress')" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold text-[11px] transition">⏳ Jarayonga olish</button>` : ''}
+              ${st !== 'resolved' ? `<button type="button" onclick="updateSupportTicketStatus('${k}', 'resolved')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] shadow-xs transition">✅ Hal qilindi</button>` : `<button type="button" onclick="updateSupportTicketStatus('${k}', 'in_progress')" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-600 border border-slate-300 font-bold text-[11px] transition">↩️ Qayta ochish</button>`}
+              ${isHotelChiefAdmin() ? `<button type="button" onclick="deleteSupportTicket('${k}')" title="O‘chirish" class="px-2.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold text-[11px]">🗑</button>` : ''}
             </div>
           </div>
         </article>`;
@@ -13084,6 +13294,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
       info: null
     };
 
+    const SUP8_STEPS = { uz: ['Turini tanlang', 'Yozing va yuboring', 'Javob shu yerda'], ru: ['Выберите тему', 'Напишите и отправьте', 'Ответ появится здесь'], en: ['Pick a topic', 'Write and send', 'Reply appears here'] };
     const SUP_I18N = {
       uz: {
         badge: '24/7 Xona xizmati va Yordam', sub: 'So‘rov yoki shikoyatingizni yuboring — darhol yordam beramiz',
@@ -13120,6 +13331,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
         btn.className = act ? 'px-2 py-1 rounded-md transition bg-white text-[#131b3a]' : 'px-2 py-1 rounded-md transition text-white/80 hover:text-white';
       });
       const t = SUP_I18N[lang];
+      (SUP8_STEPS[lang] || SUP8_STEPS.uz).forEach((v, i) => { const e = document.getElementById('supStep' + (i + 1)); if (e) e.textContent = v; });
       const s = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
       s('supPubBadge', t.badge); s('supPubSub', t.sub); s('supPubLblCat', t.lblCat);
       s('supPubLblRoom', t.lblRoom); s('supPubLblName', t.lblName); s('supPubLblPhone', t.lblPhone);
