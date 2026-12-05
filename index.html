@@ -34,6 +34,15 @@
     #splashScreen { width: 100%; max-width: 100vw; overflow: hidden; box-sizing: border-box; }
     #splashScreen .rh-splash-title { text-align: center; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
     @media (max-width: 480px) { #splashScreen .rh-splash-title.uppercase { font-size: 10px; letter-spacing: 0.1em !important; line-height: 1.5; } }
+    /* iPhone: sahifa kengligi ekrandan oshib ketmasin; yuklanish ekrani va pastki menyu aniq ekran chetiga yopishsin */
+    html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+    #splashScreen { position: fixed !important; top: 0; left: 0; right: auto; bottom: auto; width: 100vw; height: 100vh; height: 100dvh; max-width: 100vw; }
+    @supports (-webkit-touch-callout: none) {
+      #mobileBottomNav { bottom: 0 !important; transform: translateZ(0); }
+      #mobileBottomNav::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 160px; background: rgba(255,255,255,.97); pointer-events: none; }
+      body.dark-mode #mobileBottomNav::after { background: inherit; }
+      body, #appShell { min-height: -webkit-fill-available; }
+    }
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: #eef1ff; }
     ::-webkit-scrollbar-thumb { background: #a5b0f5; border-radius: 4px; }
