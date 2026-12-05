@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ReservHotel PMS — Mehmonxona Boshqaruv Tizimi</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <link rel="shortcut icon" type="image/jpeg" href="logo.jpg" />
@@ -24,6 +24,16 @@
       overflow-x: hidden;
     }
     
+    /* ===== Mobil (iOS / Android) tuzatishlari ===== */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: hidden; max-width: 100%; }
+    /* iPhone: matn maydoniga bosganda sahifa o'z-o'zidan kattalashib ketmasligi uchun (faqat iOS) */
+    @supports (-webkit-touch-callout: none) {
+      input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]), select, textarea { font-size: 16px !important; }
+    }
+    /* Yuklanish ekrani kichik ekranda chetdan chiqib ketmasin */
+    #splashScreen { width: 100%; max-width: 100vw; overflow: hidden; box-sizing: border-box; }
+    #splashScreen .rh-splash-title { text-align: center; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+    @media (max-width: 480px) { #splashScreen .rh-splash-title.uppercase { font-size: 10px; letter-spacing: 0.1em !important; line-height: 1.5; } }
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: #eef1ff; }
     ::-webkit-scrollbar-thumb { background: #a5b0f5; border-radius: 4px; }
@@ -1493,6 +1503,46 @@
       border-color: rgba(244, 63, 94, 0.3) !important;
       color: #fda4af !important;
     }
+    /* ===== Tungi rejim: ko'rinmay qolgan yozuv/ikonka/fon tuzatishlari (avto) ===== */
+    body.dark-mode .bg-amber-100:not(#publicBookingRoot *):not(#publicSupportRoot *) { background-color: rgba(245,158,11, 0.18) !important; }
+    body.dark-mode .bg-emerald-100:not(#publicBookingRoot *):not(#publicSupportRoot *) { background-color: rgba(16,185,129, 0.18) !important; }
+    body.dark-mode .bg-indigo-100:not(#publicBookingRoot *):not(#publicSupportRoot *) { background-color: rgba(99,102,241, 0.18) !important; }
+    body.dark-mode .bg-indigo-50:not(#publicBookingRoot *):not(#publicSupportRoot *) { background-color: rgba(99,102,241, 0.12) !important; }
+    body.dark-mode .bg-purple-50:not(#publicBookingRoot *):not(#publicSupportRoot *) { background-color: rgba(168,85,247, 0.12) !important; }
+    body.dark-mode .bg-rose-100:not(#publicBookingRoot *):not(#publicSupportRoot *) { background-color: rgba(244,63,94, 0.18) !important; }
+    body.dark-mode .bg-sky-100:not(#publicBookingRoot *):not(#publicSupportRoot *) { background-color: rgba(14,165,233, 0.18) !important; }
+    body.dark-mode .hover\:bg-amber-100:hover:not(#publicBookingRoot *):not(#publicSupportRoot *) { background-color: rgba(245,158,11, 0.18) !important; }
+    body.dark-mode .hover\:bg-amber-50:hover:not(#publicBookingRoot *):not(#publicSupportRoot *) { background-color: rgba(245,158,11, 0.12) !important; }
+    body.dark-mode .hover\:bg-emerald-100:hover:not(#publicBookingRoot *):not(#publicSupportRoot *) { background-color: rgba(16,185,129, 0.18) !important; }
+    body.dark-mode .hover\:bg-emerald-50:hover:not(#publicBookingRoot *):not(#publicSupportRoot *) { background-color: rgba(16,185,129, 0.12) !important; }
+    body.dark-mode .hover\:bg-indigo-200:hover:not(#publicBookingRoot *):not(#publicSupportRoot *) { background-color: rgba(99,102,241, 0.26) !important; }
+    body.dark-mode .hover\:bg-purple-100:hover:not(#publicBookingRoot *):not(#publicSupportRoot *) { background-color: rgba(168,85,247, 0.18) !important; }
+    body.dark-mode .hover\:bg-red-100:hover:not(#publicBookingRoot *):not(#publicSupportRoot *) { background-color: rgba(239,68,68, 0.18) !important; }
+    body.dark-mode .hover\:bg-rose-100:hover:not(#publicBookingRoot *):not(#publicSupportRoot *) { background-color: rgba(244,63,94, 0.18) !important; }
+    body.dark-mode .hover\:bg-rose-50:hover:not(#publicBookingRoot *):not(#publicSupportRoot *) { background-color: rgba(244,63,94, 0.12) !important; }
+    body.dark-mode .hover\:bg-sky-100:hover:not(#publicBookingRoot *):not(#publicSupportRoot *) { background-color: rgba(14,165,233, 0.18) !important; }
+    body.dark-mode .text-amber-600:not(#publicBookingRoot *):not(#publicSupportRoot *) { color: #fcd34d !important; }
+    body.dark-mode .text-amber-700:not(#publicBookingRoot *):not(#publicSupportRoot *) { color: #fcd34d !important; }
+    body.dark-mode .text-amber-800:not(#publicBookingRoot *):not(#publicSupportRoot *) { color: #fcd34d !important; }
+    body.dark-mode .text-amber-900:not(#publicBookingRoot *):not(#publicSupportRoot *) { color: #fcd34d !important; }
+    body.dark-mode .text-emerald-600:not(#publicBookingRoot *):not(#publicSupportRoot *) { color: #6ee7b7 !important; }
+    body.dark-mode .text-emerald-700:not(#publicBookingRoot *):not(#publicSupportRoot *) { color: #6ee7b7 !important; }
+    body.dark-mode .text-emerald-800:not(#publicBookingRoot *):not(#publicSupportRoot *) { color: #6ee7b7 !important; }
+    body.dark-mode .text-emerald-900:not(#publicBookingRoot *):not(#publicSupportRoot *) { color: #6ee7b7 !important; }
+    body.dark-mode .text-purple-800:not(#publicBookingRoot *):not(#publicSupportRoot *) { color: #d8b4fe !important; }
+    body.dark-mode .text-red-700:not(#publicBookingRoot *):not(#publicSupportRoot *) { color: #fda4af !important; }
+    body.dark-mode .text-rose-600:not(#publicBookingRoot *):not(#publicSupportRoot *) { color: #fda4af !important; }
+    body.dark-mode .text-rose-700:not(#publicBookingRoot *):not(#publicSupportRoot *) { color: #fda4af !important; }
+    body.dark-mode .text-rose-800:not(#publicBookingRoot *):not(#publicSupportRoot *) { color: #fda4af !important; }
+    body.dark-mode .text-rose-900:not(#publicBookingRoot *):not(#publicSupportRoot *) { color: #fda4af !important; }
+    body.dark-mode .text-sky-600:not(#publicBookingRoot *):not(#publicSupportRoot *) { color: #7dd3fc !important; }
+    body.dark-mode .text-sky-700:not(#publicBookingRoot *):not(#publicSupportRoot *) { color: #7dd3fc !important; }
+    body.dark-mode .text-sky-800:not(#publicBookingRoot *):not(#publicSupportRoot *) { color: #7dd3fc !important; }
+    body.dark-mode .text-slate-900:not(#publicBookingRoot *):not(#publicSupportRoot *) { color: #f1f5f9 !important; }
+    body.dark-mode .text-teal-700:not(#publicBookingRoot *):not(#publicSupportRoot *) { color: #5eead4 !important; }
+    body.dark-mode .text-\[\#5b54e6\]:not(#publicBookingRoot *):not(#publicSupportRoot *) { color: #a5b4fc !important; }
+    body.dark-mode .text-indigo-600:not(#publicBookingRoot *):not(#publicSupportRoot *), body.dark-mode .text-indigo-500:not(#publicBookingRoot *):not(#publicSupportRoot *) { color: #a5b4fc !important; }
+    body.dark-mode select option { background-color: #182238; color: #f1f5f9; }
     /* Keep Public Mini Booking Engine always crisp light-themed for guests */
     body.dark-mode #publicBookingRoot {
       background: #f8f9fc !important;
@@ -2667,13 +2717,13 @@
             <div id="authLoginForm" class="space-y-3.5">
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1.5">Gmail manzilingiz</label>
-                <input type="email" id="loginEmail" autocomplete="off" placeholder="admin@gmail.com"
+                <input type="email" id="loginEmail" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="admin@gmail.com"
                   onkeydown="if(event.key==='Enter') handleLogin()"
                   class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#5b54e6]/30 focus:border-[#5b54e6] transition" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kirish kodi (kamida 6 belgi)</label>
-                <input type="password" id="loginPin" minlength="6" autocomplete="new-password" placeholder="••••••"
+                <input type="password" id="loginPin" minlength="6" autocomplete="current-password" autocapitalize="none" autocorrect="off" enterkeyhint="go" placeholder="••••••"
                   onkeydown="if(event.key==='Enter') handleLogin()"
                   class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#5b54e6]/30 focus:border-[#5b54e6] transition" />
               </div>
@@ -2712,7 +2762,7 @@
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Login (Gmail manzilingiz) *</label>
-                <input type="email" id="regOwnerEmail" required autocomplete="off" placeholder="hotel.admin@gmail.com"
+                <input type="email" id="regOwnerEmail" required autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="hotel.admin@gmail.com"
                   class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#5b54e6]/30 focus:border-[#5b54e6]" />
               </div>
               <div>
@@ -4675,6 +4725,29 @@
       </div>
     </main>
   </div>
+  <script>
+    /* iOS Safari (Cookie bloklangan / Maxfiy rejim) da localStorage yoki sessionStorage xato beradi.
+       Shunda butun dastur ochilmay qolardi. Bu yerda xotiradagi vaqtinchalik zaxira yaratiladi. */
+    (function () {
+      function mem() { var d = {}; return {
+        getItem: function (k) { return Object.prototype.hasOwnProperty.call(d, k) ? d[k] : null; },
+        setItem: function (k, v) { d[k] = String(v); },
+        removeItem: function (k) { delete d[k]; },
+        clear: function () { d = {}; },
+        key: function (i) { return Object.keys(d)[i] || null; },
+        get length() { return Object.keys(d).length; } }; }
+      ['localStorage', 'sessionStorage'].forEach(function (n) {
+        var ok = false;
+        try { var st = window[n]; st.setItem('__rh_t', '1'); st.removeItem('__rh_t'); ok = true; } catch (e) {}
+        if (!ok) { try { Object.defineProperty(window, n, { value: mem(), configurable: true }); } catch (e) {} }
+      });
+      /* Nimadir xato ketsa ham yuklanish ekrani 5 soniyadan keyin albatta yopiladi */
+      setTimeout(function () {
+        var sp = document.getElementById('splashScreen');
+        if (sp && sp.style.display !== 'none') { sp.classList.add('splash-hide'); setTimeout(function () { sp.style.display = 'none'; }, 600); }
+      }, 5000);
+    })();
+  </script>
   <script>
     const MIN_PASSWORD_LENGTH = 6;
     function safeJsonParse(s, fb) { try { return JSON.parse(s); } catch (e) { return (fb === undefined ? null : fb); } }
@@ -7143,6 +7216,10 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       return added;
     }
 
+    function getLockedAutoCashEntries(bookingId) {
+      return (dailyManualEntries || []).filter(m => m && m.autoFromBookingId === bookingId && isShiftLocked(m.date, m.shift));
+    }
+
     function updateAutoDailyEntriesForBooking(bookingObj, patchObj = null, syncPayments = false) {
       if (!bookingObj || !bookingObj.id || !Array.isArray(dailyManualEntries)) return [];
       const cIn = toIsoDate(bookingObj.checkIn) || toIsoDate(new Date());
@@ -7155,10 +7232,13 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
 
       // Agar bron bekor qilingan yoki ta'mirga o'tkazilgan bo'lsa, avto kassa yozuvlarini tozalaymiz
       if (syncPayments && (bookingObj.status === 'Bekor qilingan' || bookingObj.status === "Ta'mirda")) {
-        existingAuto.forEach(m => {
+        // Yopilgan (qulflangan) smenadagi kassa yozuvlariga tegmaymiz — Z-hisobot o‘zgarib qolmasligi uchun
+        const _toDel = existingAuto.filter(m => !isShiftLocked(m.date, m.shift));
+        _toDel.forEach(m => {
           if (patchObj) addCollectionDeleteItem(patchObj, 'dailyManualEntries', m.id);
         });
-        dailyManualEntries = dailyManualEntries.filter(m => !(m && m.autoFromBookingId === bookingObj.id));
+        const _delIds = new Set(_toDel.map(m => m.id));
+        dailyManualEntries = dailyManualEntries.filter(m => !(m && _delIds.has(m.id)));
         return [];
       }
 
@@ -8075,8 +8155,10 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       let tfootHtml = `<tr><td colspan="2" class="sticky-col-room sticky-footer-bottom font-bold text-xs text-[#131b3a] px-3 py-2 border-r-2 border-slate-400">Band xonalar (Jami: ${rooms.length})</td>`;
       dates.forEach(dt => {
         const occ = rooms.filter(r => isRoomOccupiedOnDate(r.id, dt.iso, occupancyListFor(dt.iso))).length, pct = rooms.length ? Math.round((occ / rooms.length) * 100) : 0;
+        const arr = bookings.filter(b => b && b.status !== 'Bekor qilingan' && b.status !== "Ta'mirda" && toIsoDate(b.checkIn) === dt.iso).length;
+        const dep = bookings.filter(b => b && b.status !== 'Bekor qilingan' && b.status !== "Ta'mirda" && toIsoDate(b.checkOut) === dt.iso).length;
         const bg = dt.isToday ? 'bg-[#5b54e6]/15 text-[#5b54e6]' : 'bg-[#f8f9ff] text-[#131b3a]';
-        tfootHtml += `<td class="sticky-footer-bottom ${bg} text-center border-r border-slate-300 py-1.5" style="width:${scale}px; min-width:${scale}px; max-width:${scale}px;"><div class="text-[11px] font-extrabold">${occ} ta</div><div class="text-[10px] text-slate-500">${pct}%</div></td>`;
+        tfootHtml += `<td class="sticky-footer-bottom ${bg} text-center border-r border-slate-300 py-1.5" style="width:${scale}px; min-width:${scale}px; max-width:${scale}px;"><div class="text-[11px] font-extrabold">${occ} ta</div><div class="text-[10px] text-slate-500">${pct}%</div>${(arr || dep) ? `<div class="text-[9.5px] font-bold mt-0.5 whitespace-nowrap" title="Shu kuni keladi / ketadi"><span class="text-emerald-600">↓${arr}</span> <span class="text-rose-600">↑${dep}</span></div>` : ''}</td>`;
       });
       document.getElementById('matrixFoot').innerHTML = tfootHtml + `</tr>`;
     }
@@ -8333,7 +8415,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       const effectiveDeltaDays = Math.round((new Date(candidateCheckOut + 'T00:00:00') - new Date(resizeState.origCheckOut + 'T00:00:00')) / 86400000);
       const newWidth = Math.max(20, resizeState.origWidth + (effectiveDeltaDays * scale));
       const newNights = Math.max(1, diffNights(toIsoDate(b.checkIn), candidateCheckOut));
-      const conflict = checkOverbooking(b.room, toIsoDate(b.checkIn), candidateCheckOut, b.id);
+      const conflict = checkOverbooking(b.room, toIsoDate(b.checkIn), candidateCheckOut, b.id, b.checkInTime || '14:00', b.checkOutTime || '12:00');
 
       resizeState.newCheckOut = candidateCheckOut;
       resizeState.hasConflict = Boolean(conflict);
@@ -8573,7 +8655,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
 
       const newOut = addDays(targetDateIso, st.nights);
       const isPast = (targetDateIso !== st.origCheckIn) && (targetDateIso < st.todayStr);
-      const conflict = isPast || Boolean(checkOverbooking(targetRoomId, targetDateIso, newOut, st.bookingId));
+      const conflict = isPast || Boolean(checkOverbooking(targetRoomId, targetDateIso, newOut, st.bookingId, (st.b && st.b.checkInTime) || '14:00', (st.b && st.b.checkOutTime) || '12:00'));
       st.isValidDrop = !conflict;
 
       const cls = conflict ? 'drop-target-invalid' : 'drop-target-valid';
@@ -8628,7 +8710,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       }
 
       if (!isValidDrop) {
-        const conflict = checkOverbooking(targetRoomId, newCheckIn, newCheckOut, b.id);
+        const conflict = checkOverbooking(targetRoomId, newCheckIn, newCheckOut, b.id, b.checkInTime || '14:00', b.checkOutTime || '12:00');
         const info = conflict ? `${conflict.checkIn} — ${conflict.checkOut}` : `${newCheckIn} — ${newCheckOut}`;
         showToast(`⛔ Sana band! № ${targetRoomId} xonasi ${info} sanalarida band!`, 'error');
         return;
@@ -8645,11 +8727,22 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
         }
       }
 
+      let _newRateAfterMove = 0;
+      if (targetRoomId !== oldRoomId && newRoomObj && (b.status === 'Bron' || b.status === 'Band')) {
+        const _oldR = rooms.find(r => r.id === oldRoomId);
+        const _op = Number(_oldR && _oldR.price) || 0, _np = Number(newRoomObj.price) || 0;
+        if (_np > 0 && _np !== _op && _np !== (Number(b.rate) || 0)) {
+          const _ok = await rhConfirm(`№ ${oldRoomId} → № ${targetRoomId}: xona narxi farq qiladi.\n\nHozirgi bron narxi: ${formatMoney(b.rate)} (1 tun)\nYangi xona narxi: ${formatMoney(_np)} (1 tun)\n\nBron narxini yangi xona narxiga o‘zgartiraymi?`,
+            { title: 'Xona narxi farqi', okText: 'Ha, yangi narx', cancelText: 'Yo‘q, avvalgi narx qolsin', danger: false });
+          if (_ok) _newRateAfterMove = _np;
+        }
+      }
       const oldDates = `${b.checkIn} → ${b.checkOut}`;
       b.room = targetRoomId;
       b.checkIn = newCheckIn;
       b.checkOut = newCheckOut;
       b.nights = nights;
+      if (_newRateAfterMove > 0) { b.rate = _newRateAfterMove; b.total = (nights * _newRateAfterMove) + (Number(b.extra) || 0); }
 
       const oldRoomObj = rooms.find(r => r.id === oldRoomId);
       if (oldRoomObj && !isRoomCheckedInToday(oldRoomId) && !isRoomBookedOrCheckedIn(oldRoomId) && oldRoomObj.clean === 'Band') {
@@ -8917,6 +9010,23 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
         const conflict = checkOverbooking(room, checkIn, checkOut, editId, checkInTime, checkOutTime);
         if (conflict) { alertBox.textContent = `⛔ Sana band! № ${room} xonasi ${conflict.checkIn} dan band!`; alertBox.classList.remove('hidden'); return; }
       }
+      if (status !== 'Bekor qilingan' && status !== "Ta'mirda") {
+        const _rmCap = rooms.find(x => x.id === room);
+        const _gc = Number(document.getElementById('formGuestsCount').value) || 1;
+        const _rate0 = Number(document.getElementById('formRate').value) || 0;
+        const _extra0 = Number(document.getElementById('formExtra').value) || 0;
+        const _paid0 = readModalPayments().reduce((sum, x) => sum + x.amount, 0);
+        const _tot0 = (diffNights(checkIn, checkOut) * _rate0) + _extra0;
+        if (_rmCap && Number(_rmCap.beds) > 0 && _gc > Number(_rmCap.beds)) {
+          if (!(await rhConfirm(`№ ${room} xonasida ${_rmCap.beds} ta o‘rin bor, lekin ${_gc} ta mehmon kiritildi.\n\nShunday davom etasizmi?`, { title: 'O‘rinlar soni oshib ketdi', okText: 'Davom etish', cancelText: 'Tuzatish', danger: false }))) return;
+        }
+        if (_rate0 <= 0) {
+          if (!(await rhConfirm('1 kunlik narx 0 so‘m kiritilgan. Bu bron bepul hisoblanadi.\n\nShunday saqlaymizmi?', { title: 'Narx 0 so‘m', okText: 'Ha, bepul', cancelText: 'Tuzatish', danger: false }))) return;
+        }
+        if (_paid0 > _tot0 && _tot0 > 0) {
+          if (!(await rhConfirm(`To‘langan summa (${formatMoney(_paid0)}) jami hisobdan (${formatMoney(_tot0)}) ko‘p.\n\nShunday saqlaymizmi?`, { title: 'Ortiqcha to‘lov', okText: 'Ha, saqlash', cancelText: 'Tuzatish', danger: false }))) return;
+        }
+      }
       const targetRoomCheck = rooms.find(x => x.id === room);
       if ((status === 'Band' || status === 'Bron') && targetRoomCheck && getEffectiveRoomStatus(targetRoomCheck) === 'Tozalash kerak') {
         const choice = await confirmDirtyRoomPlacement(targetRoomCheck, status === 'Band' ? 'Check-in qilish' : 'bron qo‘yish');
@@ -9084,6 +9194,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       const nowDate = toIsoDate(new Date());
       const nowTime = getCurrentTimeStr();
 
+      let _recalcEarlyOut = false;
       // 1. Check-out dan oldin to'lanmagan qarz bo'lsa ogohlantiramiz
       if (newStatus === 'Chiqdi') {
         const unpaid = getBookingUnpaidAmount(b);
@@ -9095,6 +9206,16 @@ Baribir Check-out qilmoqchimisiz?`,
             { title: 'To‘lanmagan qarz mavjud', okText: '🏁 Baribir Check-out qilish', cancelText: 'Bekor qilish', danger: true }
           );
           if (!okOut) return;
+        }
+        const _pOut = toIsoDate(b.checkOut), _pIn = toIsoDate(b.checkIn);
+        if (_pOut && nowDate < _pOut) {
+          const _effIn = (_pIn && _pIn > nowDate) ? nowDate : _pIn;
+          const _newN = diffNights(_effIn, nowDate);
+          const _newTot = (_newN * (Number(b.rate) || 0)) + (Number(b.extra) || 0);
+          if (_newTot < (Number(b.total) || 0)) {
+            _recalcEarlyOut = await rhConfirm(`Mehmon rejadan oldin chiqyapti.\n\nReja: ${_pOut} gacha (${Number(b.nights) || diffNights(b.checkIn, b.checkOut)} tun)\nHaqiqatda: ${_newN} tun\n\nHisobni ${formatMoney(_newTot)} ga qayta hisoblaymi?\n(Hozirgi hisob: ${formatMoney(b.total)})`,
+              { title: 'Erta chiqish', okText: 'Qayta hisoblash', cancelText: 'Avvalgi summa qolsin', danger: false });
+          }
         }
       }
 
@@ -9151,9 +9272,19 @@ Baribir Check-out qilmoqchimisiz?`,
         } else if (cIn === nowDate && (b.checkInTime || '00:00') > nowTime) {
           b.checkInTime = nowTime;
         }
+        const _plannedOutIso = toIsoDate(b.checkOut);
         b.checkOut = nowDate;
         b.checkOutTime = nowTime;
         b.nights = diffNights(b.checkIn, b.checkOut);
+        {
+          const _recTotal = (b.nights * (Number(b.rate) || 0)) + (Number(b.extra) || 0);
+          if (_plannedOutIso && nowDate > _plannedOutIso && _recTotal > (Number(b.total) || 0)) {
+            b.total = _recTotal;
+            showToast(`⏰ Mehmon rejadan kech chiqdi: hisob ${formatMoney(_recTotal)} ga oshirildi (${b.nights} tun).`, 'info', 6000);
+          } else if (_recalcEarlyOut && _recTotal < (Number(b.total) || 0)) {
+            b.total = _recTotal;
+          }
+        }
         if (r) { r.clean = 'Tozalash kerak'; r.manualStatus = false; }
         recordAuditAction('Check-out qilindi', `№ ${b.room} • ${b.guestName || 'Mehmon'} → Chiqdi (${b.checkOut} ${b.checkOutTime})`);
         sendHotelTelegramNotification('onCheckInOut', `🏁 <b>Check-out (Mehmon chiqib ketdi)</b>
@@ -9193,6 +9324,14 @@ Baribir Check-out qilmoqchimisiz?`,
     function removeSinglePayment(idx) {
       const b = bookings.find(x => x.id === activeDrawerBookingId); if (!b) return;
       if ((b.status === 'Chiqdi' || b.status === 'Bekor qilingan') && !isHotelChiefAdmin()) { showToast('🔒 Yopilgan bron to‘lovini faqat bosh administrator o‘chira oladi!', 'error'); return; }
+      {
+        const _autos = (dailyManualEntries || []).filter(m => m && m.autoFromBookingId === b.id);
+        const _tg = _autos[idx];
+        if (_tg && isShiftLocked(_tg.date, _tg.shift)) {
+          showToast(`🔒 Bu to‘lov ${_tg.date} (${_tg.shift}-smena) kassasiga yozilgan va smena yopilgan. Avval smenani oching, so‘ng o‘chiring.`, 'error', 6000);
+          return;
+        }
+      }
       const p = getBookingPayments(b); p.splice(idx, 1);
       b.payments = p; b.paid = p.reduce((s, x) => s + Number(x.amount || 0), 0); b.payType = getBookingSummaryPayType(p);
       const rpPatch = {};
@@ -9211,8 +9350,10 @@ Baribir Check-out qilmoqchimisiz?`,
 📅 Sana: ${b.checkIn} → ${b.checkOut}`); bookings = bookings.filter(x => x.id !== delBkId);
       const r = rooms.find(x => x.id === roomId); if (r && !isRoomCheckedInToday(roomId) && !isRoomBookedOrCheckedIn(roomId) && r.clean === 'Band') { r.clean = 'Toza'; r.manualStatus = false; }
       const dbkPatch = {};
-      dailyManualEntries.filter(m => m && m.autoFromBookingId === delBkId).forEach(m => addCollectionDeleteItem(dbkPatch, 'dailyManualEntries', m.id));
-      dailyManualEntries = dailyManualEntries.filter(m => !(m && m.autoFromBookingId === delBkId));
+      const _lockedKept = getLockedAutoCashEntries(delBkId).length;
+      dailyManualEntries.filter(m => m && m.autoFromBookingId === delBkId && !isShiftLocked(m.date, m.shift)).forEach(m => addCollectionDeleteItem(dbkPatch, 'dailyManualEntries', m.id));
+      dailyManualEntries = dailyManualEntries.filter(m => !(m && m.autoFromBookingId === delBkId && !isShiftLocked(m.date, m.shift)));
+      if (_lockedKept) showToast(`ℹ️ Yopilgan smenadagi ${_lockedKept} ta kassa yozuvi saqlab qolindi (Z-hisobot o‘zgarmasligi uchun).`, 'info', 6000);
       saveAllLocal(); closeGuestDrawer(); refreshAllViews(false);
       addCollectionDeleteItem(dbkPatch, 'bookings', delBkId); if (r) addCollectionPatchItem(dbkPatch, 'rooms', r.id, r); patchHotelCloud(dbkPatch);
     }
