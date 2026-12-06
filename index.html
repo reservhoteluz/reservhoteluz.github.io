@@ -2582,6 +2582,31 @@
     .sup8-how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     @media (max-width: 720px) { .sup8-how { grid-template-columns: 1fr; } }
     @media (prefers-reduced-motion: reduce) { #publicBookingRoot *, #publicSupportRoot * { animation: none !important; } }
+
+    /* ==================== TUNGI REJIM: QO'SHIMCHA TUZATISHLAR ==================== */
+    /* Brauzerning o'z elementlari (sana/soat tanlagich, kalendar oynasi, ro'yxatlar, aylantirish chizig'i) tungi rangda chiqsin */
+    body.dark-mode { color-scheme: dark; }
+    body.dark-mode #publicBookingRoot, body.dark-mode #publicSupportRoot { color-scheme: light; }
+    body.dark-mode :is(input, select, textarea):not(#publicBookingRoot *):not(#publicSupportRoot *) { color-scheme: dark; }
+    body.dark-mode input::-webkit-datetime-edit, body.dark-mode input::-webkit-datetime-edit-fields-wrapper { color: inherit; }
+    body.dark-mode input::-webkit-calendar-picker-indicator { opacity: .85; cursor: pointer; }
+    body.dark-mode select:not(#publicBookingRoot *):not(#publicSupportRoot *) option { background-color: #121a3a; color: #e2e8f0; }
+    /* Och gradient fonlar tungi rejimda ham och qolib, oq yozuvlar ko'rinmay qolardi */
+    body.dark-mode :is(.from-\[\#eef0ff\], .from-\[\#f8f9ff\]):not(#publicBookingRoot *):not(#publicSupportRoot *) {
+      background: #121a3a !important; background-image: none !important;
+      border-color: rgba(99, 102, 241, 0.32) !important; color: #e2e8f0 !important;
+    }
+    body.dark-mode #tariffOfferModal .border-\[\#5b54e6\].from-\[\#eef0ff\] { background: linear-gradient(180deg, #1f2a5c, #141c40) !important; border-color: #7c75ff !important; }
+    body.dark-mode .dirty-inline-banner { background: rgba(244, 63, 94, 0.12) !important; background-image: none !important; border-color: rgba(251, 113, 133, 0.5) !important; color: #fecdd3 !important; }
+    /* Jadval sarlavhasi: "yangi dizayn" gradienti tungi fonni bosib ketardi */
+    body.dark-mode table thead tr, body.dark-mode.rh-ui :is(#tab-bookings, #tab-finance, #tab-daily, #tab-rates, #tab-users, #tab-saas, #tab-online, #tab-support) table thead tr { background: #18224a !important; color: #cbd5e1 !important; }
+    /* Qidiruv natijasi ustiga kelganda oq fon chiqardi */
+    body.dark-mode .hover\:bg-\[\#eef0ff\]:hover { background-color: #243166 !important; }
+    /* "Bugun" ekranidagi xira qizil yozuv */
+    body.dark-mode .text-rose-700\/80 { color: #fda4af !important; }
+    /* Sariq fondagi yorliqlar: yozuv to'q bo'lib qolsin */
+    body.dark-mode .bg-amber-400.text-\[\#131b3a\] { color: #1c1400 !important; }
+
   </style>
   <!-- Tailwind: oldindan yig'ilgan CSS (CDN o'rniga). Qayta yig'ish: npm run build:css -->
   <link rel="stylesheet" href="assets/tailwind.css" />
