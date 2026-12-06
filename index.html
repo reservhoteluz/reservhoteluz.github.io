@@ -13,7 +13,6 @@
   <meta name="apple-mobile-web-app-title" content="ReservHotel" />
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22ReservHotel%20PMS%20%E2%80%94%20Mehmonxona%20Boshqaruv%20Tizimi%22%2C%20%22short_name%22%3A%20%22ReservHotel%22%2C%20%22description%22%3A%20%22Bulutli%20mehmonxona%20va%20xostel%20boshqaruv%20tizimi%20%28Cloud%20PMS%29%22%2C%20%22start_url%22%3A%20%22./%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%23131b3a%22%2C%20%22theme_color%22%3A%20%22%235b54e6%22%2C%20%22orientation%22%3A%20%22any%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22logo.jpg%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image/jpeg%22%7D%2C%20%7B%22src%22%3A%20%22logo.jpg%22%2C%20%22sizes%22%3A%20%22512x512%22%2C%20%22type%22%3A%20%22image/jpeg%22%7D%5D%7D" />
-  <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -255,8 +254,14 @@
     .booking-bar:hover { transform: translateY(-1px); box-shadow: 0 5px 12px rgba(19, 27, 58, 0.28); z-index: 20; }
     
     .bar-paid { background: linear-gradient(135deg, #10b981, #059669); }
-    .bar-partial { background: linear-gradient(135deg, #f59e0b, #d97706); }
-    .bar-debt { background: linear-gradient(135deg, #f97316, #ea580c); }
+    /* Qisman to'langan: yashil qism = to'langan ulush (--paid), sariq qism = qolgan qarz */
+    .bar-partial { background: linear-gradient(90deg, #059669 0%, #10b981 var(--paid, 50%), #f59e0b var(--paid, 50%), #d97706 100%); }
+    /* Qarzdor (hech narsa to'lanmagan): to'q sariq + chiziqli naqsh, rangni ajrata olmaganlar uchun ham farqlanadi */
+    .bar-debt { background: repeating-linear-gradient(135deg, rgba(255,255,255,.16) 0 6px, transparent 6px 12px), linear-gradient(135deg, #f97316, #ea580c); }
+    .bar-debt-pill { flex-shrink: 0; margin-right: 10px; padding: 2px 6px; border-radius: 5px; background: rgba(255,255,255,.95); color: #e11d48; font-weight: 800; font-size: 10px; line-height: 1; }
+    .bar-debt-dot { flex-shrink: 0; width: 8px; height: 8px; margin: 0 6px 0 4px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #e11d48; }
+    .legend-partial { background: linear-gradient(90deg, #10b981 50%, #f59e0b 50%); }
+    .legend-debt { background: repeating-linear-gradient(135deg, rgba(255,255,255,.35) 0 2px, transparent 2px 4px), #f97316; }
     .bar-booked { background: linear-gradient(135deg, #5b54e6, #4338ca); }
     .bar-out { background: linear-gradient(135deg, #64748b, #475569); opacity: 0.88; }
     .bar-canceled { background: #e2e8f0; color: #475569 !important; border: 1.5px dashed #94a3b8; opacity: 0.92; box-shadow: none; }
@@ -380,9 +385,7 @@
       0%, 100% { box-shadow: 0 2px 6px rgba(249, 115, 22, 0.25); }
       50% { box-shadow: 0 0 14px 2px rgba(249, 115, 22, 0.62); }
     }
-    .bar-debt {
-      animation: debtGlowPulse 2.4s ease-in-out infinite;
-    }
+    /* (Qarzdor plashkalarning doimiy miltillashi olib tashlandi: ekran shovqinini kamaytirish uchun) */
 
     /* Glassmorphism & Premium Elevation */
     .booking-bar:hover {
@@ -2093,15 +2096,18 @@
     #glassPanel .lg-sw.on { background: #34c759; } #glassPanel .lg-sw.on i { transform: translateX(16px); }
     #glassPanel input[type=range] { width: 100%; accent-color: #5b54e6; }
     #glassPanel .lg-hint { font-size: 10.5px; line-height: 1.45; opacity: .7; margin-top: 8px; }
+    .nav-group-label { padding: 12px 12px 4px; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: rgba(199, 210, 254, .55); }
+    #sidebar nav > .nav-group-label:first-child { padding-top: 2px; }
+    #sidebar.w-20 .nav-group-label { display: none; }
     #glassBtn.on { background: linear-gradient(135deg, rgba(91,84,230,.18), rgba(34,211,238,.2)) !important; border-color: rgba(91,84,230,.45) !important; color: #5b54e6 !important; }
 
     /* ==================== LIQUID GLASS (Apple uslubiga yaqin: yorug' qirra, to'yingan xiralik, suzuvchi shakllar) ==================== */
     @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
       @media all {
         body.lg-on::before { content: ''; position: fixed; inset: 0; width: 100%; height: 100%; max-width: 100vw; z-index: -1; pointer-events: none;
-          background: radial-gradient(560px 460px at 6% 10%, rgba(91, 84, 230, .55), transparent 70%), radial-gradient(600px 500px at 94% 14%, rgba(34, 211, 238, .5), transparent 70%),
-            radial-gradient(680px 560px at 82% 94%, rgba(244, 114, 182, .45), transparent 70%), radial-gradient(560px 460px at 10% 92%, rgba(251, 191, 36, .38), transparent 70%),
-            radial-gradient(420px 360px at 50% 48%, rgba(167, 139, 250, .28), transparent 70%);
+          background: radial-gradient(560px 460px at 6% 10%, rgba(91, 84, 230, .32), transparent 70%), radial-gradient(600px 500px at 94% 14%, rgba(34, 211, 238, .22), transparent 70%),
+            radial-gradient(680px 560px at 82% 94%, rgba(244, 114, 182, .16), transparent 70%), radial-gradient(560px 460px at 10% 92%, rgba(251, 191, 36, .12), transparent 70%),
+            radial-gradient(420px 360px at 50% 48%, rgba(167, 139, 250, .16), transparent 70%);
           animation: lgDrift 28s ease-in-out infinite alternate; }
         body.lg-on.dark-mode::before { opacity: .72; }
         @keyframes lgDrift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-1.5%, 1.2%, 0) scale(1.04); } }
@@ -2226,6 +2232,10 @@
       .fixed.inset-0 > div[class*="bg-white"], .fixed.inset-0 > div > div[class*="bg-white"] { max-height: 92vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
       .fixed.inset-0.items-center { align-items: flex-end !important; padding: 0 !important; }
       .fixed.inset-0 > div[class*="bg-white"].rounded-2xl, .fixed.inset-0 > div[class*="bg-white"].rounded-3xl { border-bottom-left-radius: 0; border-bottom-right-radius: 0; width: 100% !important; max-width: 100% !important; }
+      /* Kirish ekrani modal emas: forma to'liq ko'rinsin, ichki aylantirish bo'lmasin */
+      #loginScreen > div[class*="bg-white"] { max-height: none !important; border-radius: 24px !important; }
+      #loginScreen #loginFormCard { max-height: none !important; overflow: visible !important; flex-shrink: 0 !important; }
+      #loginScreen #appleLoginPromoPanel { flex-shrink: 0 !important; }
       #tab-payroll .pr-tabs { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
       #tab-payroll .pr-tabs::-webkit-scrollbar { display: none; }
       #tab-payroll .pr-tabs button { white-space: nowrap; flex: 0 0 auto; }
@@ -2573,6 +2583,8 @@
     @media (max-width: 720px) { .sup8-how { grid-template-columns: 1fr; } }
     @media (prefers-reduced-motion: reduce) { #publicBookingRoot *, #publicSupportRoot * { animation: none !important; } }
   </style>
+  <!-- Tailwind: oldindan yig'ilgan CSS (CDN o'rniga). Qayta yig'ish: npm run build:css -->
+  <link rel="stylesheet" href="assets/tailwind.css" />
 </head>
 <body class="h-screen flex flex-col">
   <div id="rhTopSyncBar" class="hidden"></div>
@@ -2867,6 +2879,7 @@
         </div>
 
         <nav class="p-3 space-y-1 text-[13px]">
+          <div class="nav-group-label">Kundalik ish</div>
           <button onclick="switchTab('today')" id="nav-today" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-indigo-100/85 hover:bg-white/10 font-medium">
             <span class="opacity-85"><svg class="rh-ico" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span> <span>Bugun</span>
           </button>
@@ -2879,6 +2892,7 @@
           <button onclick="switchTab('bookings')" id="nav-bookings" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-indigo-100/85 hover:bg-white/10 font-medium">
             <span class="opacity-85"><svg class="rh-ico" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></span> <span>Bronlar va Mehmonlar</span>
           </button>
+          <div class="nav-group-label">Boshqaruv</div>
           <button onclick="switchTab('finance')" id="nav-finance" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-indigo-100/85 hover:bg-white/10 font-medium">
             <span class="opacity-85"><svg class="rh-ico" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span> <span>Moliya va Kassa</span>
           </button>
@@ -2892,6 +2906,7 @@
             </span>
             <span id="navOnlineBadge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-rose-500 text-white text-[10.5px] font-extrabold leading-none inline-flex items-center justify-center shadow-sm animate-pulse">0</span>
           </button>
+          <div class="nav-group-label">Jamoa va yordam</div>
           <button onclick="switchTab('support')" id="nav-support" class="nav-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-indigo-100/85 hover:bg-white/10 font-medium">
             <span class="flex items-center gap-3 min-w-0">
               <span class="opacity-85"><svg class="rh-ico" viewBox="0 0 24 24"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></span>
@@ -2983,11 +2998,11 @@
             <span class="hidden lg:inline text-slate-500">Qidirish</span>
             <kbd class="hidden 2xl:inline-block px-1.5 py-0.5 text-[10px] font-bold bg-slate-100 border border-slate-200 rounded text-slate-500">Ctrl+K</kbd>
           </button>
-          <button type="button" id="glassBtn" onclick="toggleGlassPanel()" title="Ko‘rinish: dizayn va shisha effekti" class="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 shrink-0 transition flex items-center justify-center"><svg class="rh-ico rh-ico-sm" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg></button>
+          <button type="button" id="glassBtn" onclick="toggleGlassPanel()" title="Ko‘rinish va til" class="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 shrink-0 transition flex items-center justify-center"><svg class="rh-ico rh-ico-sm" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="7" cy="18" r="2" fill="currentColor"/></svg></button>
           <button type="button" id="themeToggleBtn" onclick="toggleDarkMode()" title="Kunduzgi / Tungi smena rejimi" class="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 shrink-0 transition flex items-center justify-center">
             <svg class="rh-ico rh-ico-sm" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
           </button>
-          <div class="hidden sm:flex items-center gap-0.5 bg-slate-100/90 p-0.5 rounded-lg border border-slate-200 text-[11px] font-bold shrink-0">
+          <div class="hidden 2xl:flex items-center gap-0.5 bg-slate-100/90 p-0.5 rounded-lg border border-slate-200 text-[11px] font-bold shrink-0">
             <button type="button" onclick="setAppLanguage('uz')" data-lang-btn="uz" class="lang-btn px-1.5 py-1 rounded transition">UZ</button>
             <button type="button" onclick="setAppLanguage('ru')" data-lang-btn="ru" class="lang-btn px-1.5 py-1 rounded transition">RU</button>
             <button type="button" onclick="setAppLanguage('en')" data-lang-btn="en" class="lang-btn px-1.5 py-1 rounded transition">EN</button>
@@ -3085,8 +3100,8 @@
         <div id="matrixLegendBar" class="hidden md:flex flex-wrap items-center justify-between gap-2 mb-2 px-1 text-[11px] font-medium text-slate-600">
           <div class="flex flex-wrap items-center gap-3">
             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Band (To‘langan)</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-500 inline-block"></span> Qisman to‘langan</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-orange-500 inline-block"></span> Qarzdor</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded legend-partial inline-block"></span> Qisman to‘langan</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded legend-debt inline-block"></span> Qarzdor</span>
             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#5b54e6] inline-block"></span> Bron</span>
             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-500 inline-block"></span> Chiqdi</span>
             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 border border-dashed border-slate-500 inline-block"></span> Bekor qilingan</span>
@@ -7711,6 +7726,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
       if (tabName === 'payroll' && !isHotelOwnerOrMaster()) return;
       if (tabName === 'saas' && !isMasterAdmin()) return;
       activeTabName = tabName;
+      if (typeof window.hideBookingHoverCard === 'function') window.hideBookingHoverCard();
       document.body.classList.toggle('is-saas-tab', tabName === 'saas');
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
       const activeTabEl = document.getElementById('tab-' + tabName);
@@ -8133,9 +8149,14 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
                 const lateBadgeHtml = isLateOut
                   ? `<span class="shrink-0 mr-1.5 px-1.5 py-0.5 rounded bg-white text-rose-700 font-extrabold text-[10px] leading-none shadow-xs">${lateLabels.barBadge}</span>`
                   : '';
+                const compactAmt = unpaidAmt >= 1e6 ? (Math.round(unpaidAmt / 1e5) / 10).toString().replace(/\.0$/, '') + 'M' : (unpaidAmt >= 1000 ? Math.round(unpaidAmt / 1000) + 'k' : String(unpaidAmt));
                 const debtBadgeHtml = (b.status === 'Band' && unpaidAmt > 0)
-                  ? `<span class="shrink-0 mr-2.5 px-1.5 py-0.5 rounded bg-white/95 text-rose-600 font-extrabold text-[10px] leading-none shadow-xs">-${unpaidAmt.toLocaleString('ru-RU')} so‘m</span>`
+                  ? (widthPx >= 150
+                    ? `<span class="bar-debt-pill" title="Qarz: ${unpaidAmt.toLocaleString('ru-RU')} so‘m">−${compactAmt}</span>`
+                    : `<span class="bar-debt-dot" title="Qarz: ${unpaidAmt.toLocaleString('ru-RU')} so‘m"></span>`)
                   : '';
+                const totalDue = paid + unpaidAmt;
+                const paidPctStyle = barClass === 'bar-partial' && totalDue > 0 ? `--paid:${Math.min(92, Math.max(8, Math.round(paid / totalDue * 100)))}%;` : '';
                 const safeName = escHtml(b.guestName || (b.status === "Ta'mirda" ? 'Ta’mirda' : 'Mehmon'));
                 const displayLabel = b.status === 'Bekor qilingan' ? `✕ ${safeName}` : (b.status === "Ta'mirda" ? `🔧 ${safeName}` : (isLateOut ? `⏰ ${safeName}` : safeName));
                 const canDragMove = (b.status === 'Bron' || b.status === 'Band' || b.status === "Ta'mirda");
@@ -8150,7 +8171,7 @@ Bloklangach, ushbu mehmonxonaning barcha xodimlari va rahbari tizimdan chiqarila
                 const srcShort = srcRaw.includes('Onlayn') ? 'WEB' : (srcRaw.includes('Booking') ? 'B.' : (srcRaw.includes('Instagram') || srcRaw.includes('Telegram') ? 'IG' : (srcRaw.includes('Olx') ? 'OLX' : '')));
                 const srcTagHtml = (srcShort && widthPx >= 72 && b.status !== "Ta'mirda") ? `<span class="bar-src-tag" title="${escHtml(srcRaw)}">${srcShort}</span>` : '';
                 const lateTitlePart = isLateOut ? ` • ⏰ ${lateLabels.tooltip}` : '';
-                barHtml += `<div draggable="false" ${downHandler} oncontextmenu="openBookingContextMenu(event, '${b.id}')" onclick="event.stopPropagation(); if(!justFinishedResizing && !justFinishedMoving) openGuestDrawer('${b.id}')" style="left:${startOffsetPx}px; width:${widthPx}px;" title="${safeName}${lateTitlePart}${unpaidAmt > 0 ? ' • Qarz: ' + formatMoney(unpaidAmt) : ''}${canDragMove ? ' (Surib ko‘chirish, cho‘zish yoki o‘ng tugma bilan tezkor amal)' : ''}" class="booking-bar ${barClass} ${canDragMove ? 'is-draggable' : ''}" data-booking-id="${b.id}"><span class="flex items-center min-w-0 truncate">${srcTagHtml}<span class="truncate ${b.status === 'Bekor qilingan' ? 'line-through' : ''}">${displayLabel}</span></span><span class="flex items-center shrink-0">${lateBadgeHtml}${debtBadgeHtml}</span>${resizeHandleHtml}</div>`;
+                barHtml += `<div draggable="false" ${downHandler} oncontextmenu="openBookingContextMenu(event, '${b.id}')" onclick="event.stopPropagation(); if(!justFinishedResizing && !justFinishedMoving) openGuestDrawer('${b.id}')" style="left:${startOffsetPx}px; width:${widthPx}px;${paidPctStyle}" title="${safeName}${lateTitlePart}${unpaidAmt > 0 ? ' • Qarz: ' + formatMoney(unpaidAmt) : ''}${canDragMove ? ' (Surib ko‘chirish, cho‘zish yoki o‘ng tugma bilan tezkor amal)' : ''}" class="booking-bar ${barClass} ${canDragMove ? 'is-draggable' : ''}" data-booking-id="${b.id}"><span class="flex items-center min-w-0 truncate">${srcTagHtml}<span class="truncate ${b.status === 'Bekor qilingan' ? 'line-through' : ''}">${displayLabel}</span></span><span class="flex items-center shrink-0">${lateBadgeHtml}${debtBadgeHtml}</span>${resizeHandleHtml}</div>`;
               }
             });
             const todayLine = dt.isToday ? `<div class="today-line" style="left:${todayPct}%;">${flIdx === 0 && room === floorRooms[0] ? `<span class="today-live-clock-pill">${getCurrentTimeStr()}</span>` : ''}</div>` : '';
@@ -13868,7 +13889,9 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
         if (e.pointerType === 'touch') return;
         const bar = e.target && e.target.closest ? e.target.closest('.booking-bar') : null;
         if (bar) showBookingHoverCard(bar, e);
+        else if (hoverBookingId) { clearTimeout(hoverHideTimer); hoverHideTimer = setTimeout(hideBookingHoverCard, 80); }
       }, { passive: true });
+      window.hideBookingHoverCard = hideBookingHoverCard;
 
       document.addEventListener('pointerout', (e) => {
         const bar = e.target && e.target.closest ? e.target.closest('.booking-bar') : null;
@@ -13884,6 +13907,11 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
   <!-- Xodimlar vazifasi va oylik: oyna -->
   <div id="glassPanel" class="hidden" role="dialog" aria-label="Ko‘rinish">
     <h5>✨ Ko‘rinish</h5>
+    <div class="lg-row"><span>Til</span><span class="inline-flex items-center gap-0.5 bg-slate-100/90 p-0.5 rounded-lg border border-slate-200 text-[11px] font-bold">
+      <button type="button" onclick="setAppLanguage('uz')" data-lang-btn="uz" class="lang-btn px-2 py-1 rounded transition">UZ</button>
+      <button type="button" onclick="setAppLanguage('ru')" data-lang-btn="ru" class="lang-btn px-2 py-1 rounded transition">RU</button>
+      <button type="button" onclick="setAppLanguage('en')" data-lang-btn="en" class="lang-btn px-2 py-1 rounded transition">EN</button>
+    </span></div>
     <div class="lg-row"><span>Yangi dizayn<small>Barcha bo‘limlar yagona uslubda</small></span><button type="button" class="lg-sw" id="uiSw" onclick="glassSet({ ui: !glassState().ui })" aria-label="Yangi dizayn"><i></i></button></div>
     <div class="lg-row"><span>Shisha effekti<small>Liquid Glass</small></span><button type="button" class="lg-sw" id="glassSw" onclick="glassSet({ on: !glassState().on })" aria-label="Shisha effekti"><i></i></button></div>
     <div class="lg-row" style="margin-bottom:4px"><span>Shaffoflik</span><b id="glassVal">40%</b></div>
@@ -14670,6 +14698,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
     }
     const TR = [["Xodimlar vazifasi va oylik", "Задачи и зарплата сотрудников", "Staff tasks & payroll"], ["Vazifa va Oylik", "Задачи и Зарплата", "Tasks & Payroll"], ["Vazifalar va Oylik", "Задачи и Зарплата", "Tasks & Payroll"], ["Vazifalar, davomat va oylik hisob — bitta joyda", "Задачи, посещаемость и расчёт зарплаты — в одном месте", "Tasks, attendance and payroll — in one place"], ["+ Vazifa", "+ Задача", "+ Task"], ["+ Xodim", "+ Сотрудник", "+ Staff"], ["Vazifalar", "Задачи", "Tasks"], ["Davomat", "Посещаемость", "Attendance"], ["Oylik hisob", "Расчёт зарплаты", "Payroll"], ["Xodimlar", "Сотрудники", "Staff"], ["Saqlandi", "Сохранено", "Saved"], ["Saqlanmoqda...", "Сохранение...", "Saving..."], ["Xatolik", "Ошибка", "Error"], ["Ruxsat yo‘q", "Нет доступа", "No access"], ["Offlayn (lokal)", "Офлайн (локально)", "Offline (local)"], ["Vazifa qidirish...", "Поиск задачи...", "Search tasks..."], ["Barcha xodimlar", "Все сотрудники", "All staff"], ["+ Yangi vazifa", "+ Новая задача", "+ New task"], ["Kutilmoqda", "Ожидает", "To do"], ["Jarayonda", "В процессе", "In progress"], ["Bajarildi", "Выполнено", "Done"], ["Bu yerda hozircha vazifa yo‘q", "Здесь пока нет задач", "No tasks here yet"], ["Yuqori", "Высокий", "High"], ["O‘rta", "Средний", "Medium"], ["Past", "Низкий", "Low"], ["Muddati o‘tgan", "Просрочено", "Overdue"], ["Bugun", "Сегодня", "Today"], ["Biriktirilmagan", "Не назначено", "Unassigned"], ["Orqaga", "Назад", "Back"], ["Oldinga", "Вперёд", "Forward"], ["Tahrirlash", "Редактировать", "Edit"], ["O‘chirish", "Удалить", "Delete"], ["Xodimlar samaradorligi", "Эффективность сотрудников", "Staff performance"], ["Vazifalar bajarilishi", "Выполнение задач", "Task completion"], ["Hozircha vazifa yo‘q", "Задач пока нет", "No tasks yet"], ["Faol xodimlar", "Активные сотрудники", "Active staff"], ["Ochiq vazifalar", "Открытые задачи", "Open tasks"], ["Oylik fondi", "Фонд зарплаты", "Payroll fund"], ["To‘langan", "Выплачено", "Paid"], ["Qolgan to‘lov", "Остаток к выплате", "Remaining to pay"], ["✓ Bugun hammasi ishda", "✓ Сегодня все на работе", "✓ Everyone present today"], ["Ish", "Раб.", "Work"], ["Kelmadi", "Не пришёл", "Absent"], ["Yarim kun", "Полдня", "Half day"], ["Ishda", "На работе", "Present"], ["Dam olish", "Выходной", "Day off"], ["Kasal", "Больничный", "Sick"], ["Belgilanmagan", "Не отмечено", "Not marked"], ["Oy bo‘yicha ishda deb belgilash", "Отметить весь месяц как рабочий", "Mark the whole month as present"], ["Katakchani bosing — holat almashadi. Oylik xodim uchun belgilanmagan kunlar ishlangan hisoblanadi, kunbay va smenabay xodim uchun esa faqat belgilangan kunlar hisoblanadi.", "Нажимайте на клетку — статус меняется. Для месячных сотрудников неотмеченные дни считаются отработанными, для посуточных и посменных учитываются только отмеченные дни.", "Click a cell to change the status. For monthly staff, unmarked days count as worked; for daily and per-shift staff only marked days are counted."], ["Xodimlar bo‘yicha taqsimot", "Распределение по сотрудникам", "Distribution by staff"], ["So‘nggi 6 oy oylik fondi", "Фонд зарплаты за 6 месяцев", "Payroll fund, last 6 months"], ["Ma‘lumot hali yo‘q", "Данных пока нет", "No data yet"], ["Stavka", "Ставка", "Rate"], ["Kun", "День", "Day"], ["Smena", "Смена", "Shift"], ["Asosiy", "Основная", "Base"], ["Bonus", "Бонус", "Bonus"], ["Jarima", "Штраф", "Fine"], ["Avans", "Аванс", "Advance"], ["Qo‘lga tegadigan", "К выплате", "Net pay"], ["✔ To‘langan", "✔ Выплачено", "✔ Paid"], ["Oylik", "Месячная", "Monthly"], ["Kunbay", "Посуточная", "Daily"], ["Smenabay", "Посменная", "Per shift"], ["↩ To‘lovni bekor qilish", "↩ Отменить выплату", "↩ Undo payment"], ["💸 To‘lash", "💸 Выплатить", "💸 Pay"], ["± Bonus / Jarima / Avans", "± Бонус / Штраф / Аванс", "± Bonus / Fine / Advance"], ["🧾 Varaqa", "🧾 Расчётный лист", "🧾 Payslip"], ["▾ Tafsilot", "▾ Подробнее", "▾ Details"], ["▴ Yopish", "▴ Свернуть", "▴ Collapse"], ["Oylik stavka", "Месячная ставка", "Monthly rate"], ["Oydagi kunlar", "Дней в месяце", "Days in month"], ["Hisobga olingan kunlar", "Учтённые дни", "Counted days"], ["Kelmadi (kun)", "Не пришёл (дней)", "Absent (days)"], ["Ishlangan hisob", "Отработано (расчёт)", "Worked (calculated)"], ["Bir kun uchun", "За один день", "Per day"], ["Bir smena uchun", "За одну смену", "Per shift"], ["To‘liq ishlangan", "Полностью отработано", "Fully worked"], ["Hisoblangan birlik", "Расчётных единиц", "Counted units"], ["Asosiy hisob", "Основной расчёт", "Base pay"], ["+ Bonus", "+ Бонус", "+ Bonus"], ["− Jarima", "− Штраф", "− Fine"], ["− Avans", "− Аванс", "− Advance"], ["Jami", "Итого", "Total"], ["Qo‘shimchalar", "Дополнительно", "Adjustments"], ["Jami oylik fondi", "Общий фонд зарплаты", "Total payroll fund"], ["Qolgan", "Остаток", "Remaining"], ["Hammasini to‘lash", "Выплатить всем", "Pay all"], ["💸 Hammasini to‘lash", "💸 Выплатить всем", "💸 Pay all"], ["✔ Hammasi to‘langan", "✔ Всё выплачено", "✔ All paid"], ["To‘langandan keyin o‘zgargan", "Изменено после выплаты", "Changed after payment"], ["Hali xodim qo‘shilmagan", "Сотрудники ещё не добавлены", "No staff added yet"], ["Avval xodimlarni qo‘shing — keyin ularga vazifa berish, davomat belgilash va oylik hisoblash mumkin bo‘ladi.", "Сначала добавьте сотрудников — потом можно давать задачи, отмечать посещаемость и считать зарплату.", "Add your staff first — then you can assign tasks, mark attendance and calculate payroll."], ["+ Xodim qo‘shish", "+ Добавить сотрудника", "+ Add staff"], ["Tizim foydalanuvchilaridan olish", "Взять из пользователей системы", "Import from system users"], ["Ishdan ketgan", "Уволен", "Left"], ["Faol", "Активен", "Active"], ["Turi", "Тип", "Type"], ["Telefon", "Телефон", "Phone"], ["Ishga kirgan", "Принят", "Hired"], ["Yangi vazifa", "Новая задача", "New task"], ["Vazifani tahrirlash", "Редактировать задачу", "Edit task"], ["Vazifa nomi *", "Название задачи *", "Task name *"], ["Izoh", "Комментарий", "Note"], ["Kimga biriktiriladi", "Кому назначить", "Assign to"], ["Muhimligi", "Приоритет", "Priority"], ["Muddati", "Срок", "Due date"], ["Holati", "Статус", "Status"], ["— Biriktirilmagan —", "— Не назначено —", "— Unassigned —"], ["Saqlash", "Сохранить", "Save"], ["Bekor qilish", "Отмена", "Cancel"], ["Xodim", "Сотрудник", "Staff"], ["Yangi xodim", "Новый сотрудник", "New staff member"], ["Xodimni tahrirlash", "Редактировать сотрудника", "Edit staff member"], ["Ismi (F.I.SH) *", "Имя (ФИО) *", "Name (full) *"], ["Lavozimi", "Должность", "Position"], ["Maosh turi", "Тип оплаты", "Pay type"], ["Oylik (oyiga)", "Месячная (за месяц)", "Monthly (per month)"], ["Kunbay (kuniga)", "Посуточная (за день)", "Daily (per day)"], ["Smenabay (smena uchun)", "Посменная (за смену)", "Per shift"], ["Stavka (so‘m) *", "Ставка (сум) *", "Rate (UZS) *"], ["Ishga kirgan sana", "Дата приёма", "Hire date"], ["Ishdan ketgan sana", "Дата увольнения", "Leave date"], ["Bonus / Jarima / Avans", "Бонус / Штраф / Аванс", "Bonus / Fine / Advance"], ["Bonus (+)", "Бонус (+)", "Bonus (+)"], ["Jarima (−)", "Штраф (−)", "Fine (−)"], ["Avans (−)", "Аванс (−)", "Advance (−)"], ["Summa (so‘m) *", "Сумма (сум) *", "Amount (UZS) *"], ["Sana", "Дата", "Date"], ["Qo‘shish", "Добавить", "Add"], ["Summani kiriting", "Введите сумму", "Enter an amount"], ["Avval xodim qo‘shing", "Сначала добавьте сотрудника", "Add a staff member first"], ["Qo‘shiladigan yangi foydalanuvchi yo‘q", "Нет новых пользователей для добавления", "No new users to add"], ["Bugungi sana tanlangan oyda emas", "Сегодняшняя дата не в выбранном месяце", "Today is not in the selected month"], ["Vazifa o‘chirilsinmi?", "Удалить задачу?", "Delete this task?"], ["🎉 Vazifa bajarildi!", "🎉 Задача выполнена!", "🎉 Task completed!"], ["🔄 Yangilanmoqda...", "🔄 Обновление...", "🔄 Refreshing..."], ["⚠️ Firebase Rules da payroll ruxsatini tekshiring", "⚠️ Проверьте права payroll в Firebase Rules", "⚠️ Check payroll permissions in Firebase Rules"], ["Oynani ochishga ruxsat bering", "Разрешите открытие окон", "Allow pop-ups"], ["Oylik varaqasi", "Расчётный лист", "Payslip"], ["Rahbar imzosi", "Подпись руководителя", "Manager signature"], ["Xodim imzosi", "Подпись сотрудника", "Employee signature"], ["Hammasi allaqachon belgilangan", "Все уже отмечены", "Everyone is already marked"], ["Ya", "Вс", "Su"], ["Du", "Пн", "Mo"], ["Se", "Вт", "Tu"], ["Ch", "Ср", "We"], ["Pa", "Чт", "Th"], ["Ju", "Пт", "Fr"], ["Sh", "Сб", "Sa"]];
     TR.push(...([["Xodimlar va Oylik", "Сотрудники и зарплата", "Staff & Payroll"], ["Xodimlar va oylik", "Сотрудники и зарплата", "Staff & Payroll"], ["Smena, vazifa, KPI bonus va oylik — bitta joyda", "Смены, задачи, KPI-бонусы и зарплата — в одном месте", "Shifts, tasks, KPI bonuses and payroll — in one place"], ["Ovozli bildirishnoma", "Звуковое уведомление", "Sound notification"], ["Excel vedomost yuklab olish", "Скачать Excel-ведомость", "Download Excel payroll sheet"], ["Hozir smenada", "Сейчас на смене", "On shift now"], ["Qolgan to‘lov balansi", "Баланс к выплате", "Remaining balance"], ["Hozircha hech kim smenada emas — xodim kartochkasidagi tugma orqali smenani boshlang", "Пока никого нет на смене — начните смену кнопкой на карточке сотрудника", "Nobody is on shift yet — start a shift with the button on the staff card"], ["Avans va oylik shu smena chiqimiga yoziladi", "Аванс и зарплата записываются в расходы этой смены", "Advances and salaries are posted to this shift's expenses"], ["💵 Kassa", "💵 Касса", "💵 Cash"], ["Smenada", "На смене", "On shift"], ["Smenani boshlash", "Начать смену", "Start shift"], ["Vazifa biriktirilmagan", "Задачи не назначены", "No tasks assigned"], ["Qoldiq", "Остаток", "Balance due"], ["Bu oyda hisoblanmaydi", "В этом месяце не начисляется", "Not counted this month"], ["💸 Avans", "💸 Аванс", "💸 Advance"], ["Avans va oylik Kassaga chiqim bo‘lib yozilsin", "Записывать аванс и зарплату в расходы Кассы", "Post advances and salaries as Cash expenses"], ["📊 Excel vedomost (.xlsx)", "📊 Excel-ведомость (.xlsx)", "📊 Excel payroll sheet (.xlsx)"], ["Oddiy", "Обычная", "Normal"], ["Shoshilinch", "Срочная", "Urgent"], ["VIP Nazorat", "VIP-контроль", "VIP control"], ["Nazorat darajasi", "Уровень контроля", "Control level"], ["Mukofot summasi (so‘m)", "Сумма награды (сум)", "Reward amount (UZS)"], ["Vazifa bajarilganda summa xodim oyligiga bonus bo‘lib avtomatik qo‘shiladi", "При выполнении задачи сумма автоматически добавляется к зарплате сотрудника как бонус", "When the task is done, the amount is added to the staff member's pay as a bonus automatically"], ["Mukofot", "Награда", "Reward"], ["Kassa chiqimiga yozish (faqat avans uchun)", "Записать в расходы Кассы (только для аванса)", "Post to Cash expenses (advance only)"], ["💵 Kassa chiqimiga yozildi", "💵 Записано в расходы Кассы", "💵 Posted to Cash expenses"], ["⚠️ Kassa smenasi yopilgan — chiqim yozilmadi", "⚠️ Смена кассы закрыта — расход не записан", "⚠️ Cash shift is closed — expense not posted"], ["⚠️ Kassa chiqimi yopiq smenada — Kassa bo‘limidan o‘zingiz o‘chiring", "⚠️ Расход в закрытой смене — удалите его вручную в разделе Касса", "⚠️ The expense is in a closed shift — delete it manually in the Cash section"], ["↩ Kassa chiqimi o‘chirildi", "↩ Расход Кассы удалён", "↩ Cash expense removed"], ["📊 Vedomost yuklab olindi", "📊 Ведомость скачана", "📊 Payroll sheet downloaded"], ["Vedomostga xodim yo‘q", "Нет сотрудников для ведомости", "No staff for the payroll sheet"], ["Oylik fiks + Bonus", "Оклад + бонус", "Fixed salary + bonus"], ["Smenabay (stavka × smena soni)", "Посменная (ставка × число смен)", "Per shift (rate × shifts)"], ["F.I.SH", "ФИО", "Full name"], ["Lavozim", "Должность", "Position"], ["Hisoblangan kun/smena", "Отработано (дни/смены)", "Counted days/shifts"], ["Asosiy maosh", "Основная зарплата", "Base pay"], ["KPI bonus", "KPI-бонус", "KPI bonus"], ["Boshqa bonus", "Прочие бонусы", "Other bonuses"], ["To‘lov holati", "Статус выплаты", "Payment status"], ["Oylik vedomost", "Зарплатная ведомость", "Payroll sheet"], ["Tarix", "История", "History"], ["Hozircha o‘zgarishlar yo‘q. Xodim, bonus, jarima, avans yoki to‘lov o‘zgarsa, shu yerda ko‘rinadi.", "Изменений пока нет. Здесь появятся правки сотрудников, бонусов, штрафов, авансов и выплат.", "No changes yet. Edits to staff, bonuses, fines, advances and payments will appear here."], ["📡 Internet yo‘q. Ma’lumotlar telefonda saqlanadi, ulanganda yuboriladi.", "📡 Нет интернета. Данные сохранены на телефоне и отправятся при подключении.", "📡 No internet. Data is kept on your phone and will be sent when you reconnect."], ["⚠️ Kutilmagan xato yuz berdi. Sahifani yangilab ko‘ring; muammo takrorlansa, adminga ayting.", "⚠️ Произошла непредвиденная ошибка. Обновите страницу; если повторится, сообщите администратору.", "⚠️ An unexpected error occurred. Refresh the page; if it repeats, tell your admin."], ["✨ Ko‘rinish", "✨ Внешний вид", "✨ Appearance"], ["Yangi dizayn", "Новый дизайн", "New design"], ["Barcha bo‘limlar yagona uslubda", "Все разделы в едином стиле", "All sections in one style"], ["Shisha effekti", "Стеклянный эффект", "Glass effect"], ["Ko‘rinish: dizayn va shisha effekti", "Внешний вид: дизайн и стеклянный эффект", "Appearance: design and glass effect"], ["✨ Shisha uslub (Liquid Glass)", "✨ Стеклянный стиль (Liquid Glass)", "✨ Glass style (Liquid Glass)"], ["Shisha uslub (Liquid Glass)", "Стеклянный стиль (Liquid Glass)", "Glass style (Liquid Glass)"], ["Yoqilgan", "Включено", "Enabled"], ["Shaffoflik", "Прозрачность", "Transparency"], ["Matn o‘qishga qiyin bo‘lsa, shaffoflikni pasaytiring yoki o‘chirib qo‘ying.", "Если текст читается плохо, уменьшите прозрачность или выключите стиль.", "If text is hard to read, lower the transparency or turn the style off."], ["Bugun", "Сегодня", "Today"], ["Bugungi ish", "Работа на сегодня", "Today's work"], ["Bugun nima qilish kerak", "Что сделать сегодня", "What to do today"], ["Nima sozlash kerak", "Что настроить", "What to set up"], ["Kirishi kerak", "Должны заехать", "Arrivals"], ["Chiqishi kerak", "Должны выехать", "Departures"], ["Qarzdorlar", "Должники", "Debtors"], ["Tozalash", "Уборка", "Cleaning"], ["E-mehmon", "E-mehmon", "E-mehmon"], ["Joylashtirish", "Заселить", "Check in"], ["Hisob-kitob", "Расчёт", "Settle"], ["Ochish", "Открыть", "Open"], ["Bandlik", "Загрузка", "Occupancy"], ["Bo‘sh xona", "Свободно", "Free rooms"], ["Qisqa o‘rgatish", "Краткий обзор", "Quick tour"], ["📖 Qisqa o‘rgatish", "📖 Краткий обзор", "📖 Quick tour"], ["Keyingi", "Далее", "Next"], ["Orqaga", "Назад", "Back"], ["Tayyor", "Готово", "Done"], ["O‘tkazib yuborish", "Пропустить", "Skip"], ["Soliq hisobi", "Налоги", "Taxes"], ["🧾 Soliq hisobi", "🧾 Налоги", "🧾 Taxes"], ["Turist yig‘imi", "Туристический сбор", "Tourist tax"], ["QQS", "НДС", "VAT"], ["Saqlash", "Сохранить", "Save"], ["📝 Davr xulosasi", "📝 Итог периода", "📝 Period summary"], ["✓ Yuborildi", "✓ Отправлено", "✓ Sent"], ["📋 Nusxa", "📋 Копия", "📋 Copy"], ["Soliq sozlamalari saqlandi", "Налоговые настройки сохранены", "Tax settings saved"], ["Moslashuvchan", "Гибкий", "Flexible"], ["📆 Oylik Obuna", "📆 Месячная подписка", "📆 Monthly plan"], ["/ oy", "/ мес", "/ month"], ["✅ Majburiyatsiz: istalgan oyda to‘xtatish mumkin", "✅ Без обязательств: можно остановить в любом месяце", "✅ No commitment: stop any month"], ["✈️ Oylik tarifni ulash", "✈️ Подключить месячный тариф", "✈️ Activate monthly plan"], ["✈️ Oylik ($20) ulash", "✈️ Подключить месячный ($20)", "✈️ Activate monthly ($20)"], ["📅 Yillik Obuna", "📅 Годовая подписка", "📅 Yearly plan"], ["/ yil (~$16.7 / oy)", "/ год (~$16.7 / мес)", "/ year (~$16.7 / month)"], ["✅ Oylikka nisbatan $40 tejaysiz (2 oy bepul)", "✅ Экономия $40 по сравнению с месячным (2 месяца бесплатно)", "✅ Save $40 vs monthly (2 months free)"], ["✅ Narx butun yil davomida o‘zgarmaydi", "✅ Цена не меняется весь год", "✅ Price stays fixed all year"], ["📅 Yillik tarifni ulash", "📅 Подключить годовой тариф", "📅 Activate yearly plan"], ["📅 Yillik ($200) ulash", "📅 Подключить годовой ($200)", "📅 Activate yearly ($200)"]]));
+    TR.push(["Kundalik ish", "Ежедневная работа", "Daily work"], ["Boshqaruv", "Управление", "Management"], ["Jamoa va yordam", "Команда и поддержка", "Team & support"], ["Til", "Язык", "Language"], ["Ko‘rinish va til", "Внешний вид и язык", "Appearance & language"]);
     if (typeof I18N_MAP !== 'undefined') { ['ru', 'en'].forEach((L, i) => { TR.forEach(r => { if (I18N_MAP[L][r[0]] === undefined) I18N_MAP[L][r[0]] = r[i + 1]; }); }); }
   })();
   </script>
@@ -15053,7 +15082,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
     const pct = C.total ? Math.round(C.occ.size / C.total * 100) : 0;
     const _n = new Date(), dt = ['Yakshanba', 'Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba'][_n.getDay()] + ', ' + _n.getDate() + ' ' + ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'][_n.getMonth()];
     const items = setupItems(), done = items.filter(x => x.ok).length;
-    const stat = (l, v, s, c) => `<div class="bg-white/95 rounded-xl border border-[#d8defa] p-3 sm:p-3.5 ${l === 'Qarz' ? 'col-span-2 lg:col-span-1' : ''}"><div class="text-[11px] font-bold uppercase text-slate-500">${l}</div><div class="text-xl sm:text-2xl font-extrabold ${c || 'text-[#131b3a]'} mt-0.5">${v}</div><div class="text-[11px] text-slate-400">${s}</div></div>`;
+    const stat = (l, v, s, c) => `<div class="bg-white/95 rounded-xl border border-[#d8defa] p-3 sm:p-3.5 ${l === 'Qarz' ? 'col-span-2 lg:col-span-1' : ''}"><div class="text-[11px] font-bold uppercase text-slate-500">${l}</div><div class="text-xl sm:text-2xl font-extrabold ${c || 'text-[#131b3a]'} mt-0.5">${v}</div><div class="text-[11px] text-slate-500">${s}</div></div>`;
     let h2 = `<div class="flex flex-wrap items-end justify-between gap-3">
       <div><div class="text-xs font-bold text-[#5b54e6]">${hello}${currentUser.name ? ', ' + E(String(currentUser.name).split(' ')[0]) : ''}</div>
       <h2 class="text-2xl font-extrabold text-[#131b3a]">Bugungi ish</h2><div class="text-xs text-slate-500">${E(dt)}</div></div>
@@ -15063,7 +15092,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
         ${stat('Kirishi kerak', C.arr.length, `ertaga: ${C.arrTomorrow}`)}
         ${stat('Chiqishi kerak', C.dep.length, 'bugun')}
         ${stat('Bo‘sh xona', Math.max(0, C.total - C.occ.size), `tozalash kerak: ${C.dirty.length}`)}
-        ${stat('Qarz', money(C.debtors.reduce((s, b) => s + money3(b).debt, 0)), `${C.debtors.length} ta bron`, C.debtors.length ? 'text-rose-600' : '')}
+        ${stat('Qarz', money(C.debtors.reduce((s, b) => s + money3(b).debt, 0)), `${C.debtors.length} ta bron • bugungacha`, C.debtors.length ? 'text-rose-600' : '')}
       </div>`;
     if (C.over.length) {
       h2 += `<div class="rounded-xl border border-rose-300 bg-rose-50 p-4 space-y-2"><div class="font-extrabold text-rose-700 text-sm">⛔ Overbooking: ${C.over.length} ta xonada ikki bron to‘qnashgan</div>` +
@@ -15218,7 +15247,7 @@ Endi barcha muhim bronlar, to‘lovlar va smena hisobotlari shu yerga keladi.`, 
   function pstats(from, to) {
     const L = live().filter(b => toIsoDate(b.checkIn) >= from && toIsoDate(b.checkIn) <= to);
     let exp = 0, paid = 0, nights = 0; const debtors = [];
-    L.forEach(b => { const m = money3(b); exp += m.t; paid += m.p; nights += m.n; if (m.debt > 0) debtors.push({ n: b.guestName, room: b.room, d: m.debt }); });
+    L.forEach(b => { const m = money3(b); exp += m.t; paid += m.p; nights += m.n; const d = getBookingUnpaidAmount(b); if (d > 0) debtors.push({ n: b.guestName, room: b.room, d }); }); // qarz "Umumiy qarzdorlik" kartochkasi bilan bir xil qoidada
     debtors.sort((a, c) => c.d - a.d);
     return { exp, paid, nights, cnt: L.length, debt: debtors.reduce((s, x) => s + x.d, 0), top: debtors[0] };
   }
